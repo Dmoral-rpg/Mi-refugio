@@ -1187,11 +1187,15 @@ document.addEventListener('keydown', (e)=>{
 
 /* ---------- NOTIFICACIONES DE CITAS ---------- */
 function notificacionesSoportadas(){
-  return 'Notification' in window;
+  return 'Notification' in window && 'serviceWorker' in navigator;
 }
 function estadoPermisoNotif(){
   if(!notificacionesSoportadas()) return 'no-soportado';
-  return Notification.permission; // 'granted' | 'denied' | 'default'
+  return Notification.permission;
+}
+function esPWAInstalada(){
+  return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+      || window.navigator.standalone === true;
 }
 function actualizarBannerAvisos(){
   const banner = document.getElementById('avisoCitasBanner');
@@ -1207,14 +1211,14 @@ function actualizarBannerAvisos(){
     btn.textContent = 'Probar aviso';
     btn.onclick = probarNotificacion;
   } else if(permiso === 'denied'){
-    estado.textContent = '🔕 Avisos bloqueados en el navegador';
+    estado.textContent = '🔕 Avisos bloqueados en el sistema';
     btn.textContent = 'Cómo activarlos';
-    btn.onclick = ()=>{
-      alert('Los avisos están bloqueados para esta web.\n\nAbre los ajustes del navegador (icono del candado en la barra de direcciones) → Permisos → Notificaciones → Permitir.\n\nDespués recarga la página.');
-    };
+    btn.onclick = mostrarAyudaBloqueado;
     banner.classList.add('bloqueado');
   } else if(permiso === 'default'){
-    estado.textContent = '🔔 Avisos de citas: sin activar';
+    estado.textContent = esPWAInstalada()
+      ? '🔔 Avisos de citas: pendiente de permiso'
+      : '🔔 Avisos de citas: sin activar';
     btn.textContent = 'Activar avisos';
     btn.onclick = pedirPermisoAvisos;
   } else {
@@ -1224,7 +1228,21 @@ function actualizarBannerAvisos(){
     banner.classList.add('bloqueado');
   }
 }
-
+function mostrarAyudaBloqueado(){
+  const enPWA = esPWAInstalada();
+  let msg = 'Las notificaciones están bloqueadas para Mi Refugio.\n\n';
+  if(enPWA){
+    msg += 'Como la app está instalada:\n\n';
+    msg += '1. Abre los Ajustes del móvil.\n';
+    msg += '2. Ve a Aplicaciones → Mi Refugio → Notificaciones.\n';
+    msg += '3. Activa "Permitir notificaciones".\n';
+    msg += '4. Vuelve a esta pantalla.\n\n';
+    msg += 'Si no aparece Mi Refugio en Aplicaciones, ábrela primero una vez desde el icono de inicio y vuelve a intentarlo.';
+  } else {
+    msg += 'Toca el icono del candado en la barra de direcciones → Permisos → Notificaciones → Permitir.\n\nDespués recarga la página.';
+  }
+  alert(msg);
+}
 async function pedirPermisoAvisos(){
   if(!notificacionesSoportadas()){
     alert('Este navegador no soporta notificaciones del sistema.');
@@ -1233,43 +1251,71 @@ async function pedirPermisoAvisos(){
   try {
     const res = await Notification.requestPermission();
     actualizarBannerAvisos();
+
     if(res === 'granted'){
-      // Aviso de bienvenida para confirmar que funciona
       lanzarNotificacion('Avisos activados', 'Te avisaremos 10 minutos antes de tus citas.');
       revisarCitasProximas();
+      return;
+    }
+
+    if(res === 'default' && esPWAInstalada()){
+      setTimeout(()=>{
+        if(Notification.permission === 'default'){
+          mostrarAyudaBloqueado();
+        } else {
+          actualizarBannerAvisos();
+        }
+      }, 1500);
     }
   } catch(e){
     console.warn('Error pidiendo permiso de notificaciones:', e);
+    if(esPWAInstalada()){
+      mostrarAyudaBloqueado();
+    }
   }
 }
-
 function probarNotificacion(){
   if(estadoPermisoNotif() !== 'granted') return;
   lanzarNotificacion('Prueba de aviso', 'Así se verá el aviso cuando tengas una cita en 10 minutos.');
 }
 
-function lanzarNotificacion(titulo, cuerpo){
+async function lanzarNotificacion(titulo, cuerpo, tag){
   if(estadoPermisoNotif() !== 'granted') return;
+
+  if('serviceWorker' in navigator){
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      if(reg && reg.active){
+        reg.active.postMessage({
+          type: 'MOSTRAR_AVISO',
+          titulo: titulo,
+          cuerpo: cuerpo,
+          tag: tag || ('mi-refugio-' + Date.now())
+        });
+        return;
+      }
+    } catch(e){
+      console.warn('Fallo notificación vía SW, probando directa:', e);
+    }
+  }
+
   try {
-    const opts = {
+    const n = new Notification(titulo, {
       body: cuerpo,
       icon: 'icon-192.png',
       badge: 'icon-192.png',
-      tag: 'mi-refugio-cita',
-      renotify: true,
-      silent: false
-    };
-    const n = new Notification(titulo, opts);
+      tag: tag || ('mi-refugio-' + Date.now()),
+      renotify: true
+    });
     n.onclick = ()=>{
       window.focus();
       n.close();
     };
   } catch(e){
-    console.warn('No se pudo lanzar notificación:', e);
+    console.warn('No se pudo lanzar notificación directa:', e);
   }
 }
 
-/* Revisa las citas de hoy y lanza aviso si faltan <= 10 minutos */
 function revisarCitasProximas(){
   if(estadoPermisoNotif() !== 'granted') return;
 
@@ -1295,8 +1341,7 @@ function revisarCitasProximas(){
     const cita = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate(), hh, mm, 0, 0);
     const diffMin = (cita - ahora) / 60000;
 
-    // Ventana: entre -1 y +10 minutos (permite hasta 1 min de retraso)
-    if(diffMin > 10 || diffMin < -1) return;
+    if(diffMin > AVISO_MINUTOS || diffMin < -1) return;
 
     const clave = `cita_${hoyStr}_${t.hora}_${t.texto.slice(0,40)}_${idx}`;
     if(avisosLanzados[clave]) return;
@@ -1306,14 +1351,13 @@ function revisarCitasProximas(){
     else if(diffMin >= -1) cuerpo = `Ahora mismo · ${t.hora} ${t.texto}`;
     else cuerpo = `${t.hora} ${t.texto}`;
 
-    lanzarNotificacion('⏰ Cita en 10 min', cuerpo);
+    lanzarNotificacion('⏰ Cita en 10 min', cuerpo, `cita-${hoyStr}-${idx}`);
     avisosLanzados[clave] = Date.now();
     cambios = true;
   });
 
   if(cambios){
     try {
-      // Limpieza: borrar claves de días anteriores
       const hace2Dias = Date.now() - 2 * 24 * 60 * 60 * 1000;
       for(const k of Object.keys(avisosLanzados)){
         if(avisosLanzados[k] < hace2Dias) delete avisosLanzados[k];
@@ -1323,16 +1367,13 @@ function revisarCitasProximas(){
   }
 }
 
-/* Comprobación periódica mientras la app está abierta */
 setInterval(()=>{ revisarCitasProximas(); }, 30 * 1000);
-/* Al volver a primer plano */
 document.addEventListener('visibilitychange', ()=>{
   if(document.visibilityState === 'visible'){
     actualizarBannerAvisos();
     revisarCitasProximas();
   }
 });
-/* Al cargar */
 window.addEventListener('load', ()=>{
   actualizarBannerAvisos();
   revisarCitasProximas();
