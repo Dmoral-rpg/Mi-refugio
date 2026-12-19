@@ -38,7 +38,6 @@
     -webkit-text-size-adjust:100%;
   }
   body.calma{ filter:saturate(0.72) brightness(0.97); }
-  body.modal-abierto{ overflow: hidden; }
 
   @media (prefers-reduced-motion: reduce){
     *, *::before, *::after{
@@ -117,12 +116,15 @@
   .card{background:var(--card); border:1px solid var(--line); border-radius:16px;
     padding:16px 18px; margin-bottom:14px; box-shadow:0 2px 8px rgba(0,0,0,.03)}
   h2{font-size:1rem; margin:0 0 10px; color:var(--txt); font-weight:600; display:flex; align-items:center; flex-wrap:wrap; gap:8px}
-  h3.sub, h4.sub{font-size:.9rem; margin:14px 0 6px; color:var(--txt); font-weight:600}
+  h3.sub{font-size:.9rem; margin:14px 0 6px; color:var(--txt); font-weight:600}
   label{font-size:.82rem; color:var(--soft); display:block; margin:8px 0 4px}
   input[type=text], input[type=date], input[type=month], input[type=time], textarea, select{
     width:100%; padding:9px 11px; border:1px solid var(--line); border-radius:10px;
     font-family:inherit; font-size:.9rem; background:#FDFCFA; color:var(--txt);
-    -webkit-appearance:none; appearance:none; min-height:38px;
+    min-height:38px;
+  }
+  select, input[type=date], input[type=month], input[type=time]{
+    -webkit-appearance:none; appearance:none;
   }
   textarea{min-height:70px; resize:vertical}
   .row{display:flex; gap:12px; flex-wrap:wrap}
@@ -193,9 +195,9 @@
   .btn-mini.manana-btn{background:#ECE6F6; color:#3A3A3A; font-weight:600}
   .btn-mini.cal-btn{background:#E3EEF7; color:#2A4E6B; font-weight:600}
   .del{background:transparent; color:var(--bad); box-shadow:none; padding:4px 8px; font-size:.85rem}
-  .addtask{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap}
+  .addtask{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; align-items:center}
   .addtask input[type=text]{flex:2; min-width:180px}
-  .addtask input[type=time], .addtask select{width:auto; min-width:125px}
+  .addtask input[type=time], .addtask select{width:auto; min-width:120px}
   .addtask button{background:var(--accent); color:#26332B; font-weight:600; white-space:nowrap}
   .pill{display:inline-block; padding:2px 10px; border-radius:10px; font-size:.75rem;
     background:var(--accent2); color:#5A464E}
@@ -226,7 +228,7 @@
     background:#FAF8F4; border:1px dashed var(--line);
   }
   .cuadrante-add-rapido input[type=text]{ flex:2; min-width:140px; font-size:.82rem; padding:7px 9px; }
-  .cuadrante-add-rapido select{ width:auto; min-width:100px; font-size:.82rem; padding:7px 9px; }
+  .cuadrante-add-rapido input[type=time], .cuadrante-add-rapido select{ width:auto; min-width:105px; font-size:.82rem; padding:7px 9px; }
   .cuadrante-add-rapido button{
     background:var(--accent); color:#26332B; font-weight:600; padding:7px 12px; font-size:.8rem; white-space:nowrap;
   }
@@ -286,18 +288,18 @@
 
   .panel-dia{margin-top:14px; padding:14px; border-radius:12px; background:#FAF8F5; border:1px solid var(--line)}
 
-  .modal-ayuda-body h3{
+  .ayuda-body h3{
     font-size: 1rem;
     margin: 18px 0 6px;
     color: var(--txt);
     font-weight: 700;
     display: flex; align-items: center; gap: 8px;
   }
-  .modal-ayuda-body h3:first-child{ margin-top: 0; }
-  .modal-ayuda-body p{ margin: 6px 0; font-size: .92rem; }
-  .modal-ayuda-body ul{ margin: 6px 0 10px 18px; padding: 0; font-size: .92rem; }
-  .modal-ayuda-body li{ margin-bottom: 6px; }
-  .modal-ayuda-body .tip{
+  .ayuda-body h3:first-child{ margin-top: 0; }
+  .ayuda-body p{ margin: 6px 0; font-size: .92rem; }
+  .ayuda-body ul{ margin: 6px 0 10px 18px; padding: 0; font-size: .92rem; }
+  .ayuda-body li{ margin-bottom: 6px; }
+  .ayuda-body .tip{
     background: #FAF8F4;
     border-left: 4px solid var(--accent);
     border-radius: 10px;
@@ -305,7 +307,7 @@
     margin: 8px 0 12px;
     font-size: .9rem;
   }
-  .modal-ayuda-body .cajita{
+  .ayuda-body .cajita{
     background: #FDFCFA;
     border: 1px solid var(--line);
     border-radius: 12px;
@@ -313,7 +315,7 @@
     margin: 8px 0;
     font-size: .9rem;
   }
-  .modal-ayuda-body kbd{
+  .ayuda-body kbd{
     background: #F0ECE5;
     border: 1px solid var(--line);
     border-radius: 6px;
@@ -446,7 +448,7 @@
     main{ padding: 12px 12px 20px; }
     .card{ padding: 14px 12px; border-radius: 14px; }
     h2{ font-size: .95rem; }
-    h3.sub, h4.sub{ font-size: .85rem; }
+    h3.sub{ font-size: .85rem; }
 
     .row{ gap: 8px; }
     .row > div{ min-width: 100%; }
@@ -467,6 +469,7 @@
 
     .cuadrante-add-rapido{ flex-direction: column; align-items: stretch; gap: 6px; }
     .cuadrante-add-rapido input[type=text],
+    .cuadrante-add-rapido input[type=time],
     .cuadrante-add-rapido select,
     .cuadrante-add-rapido button{ width: 100%; min-width: 0; }
 
@@ -615,15 +618,16 @@
         <span class="pill pill-pend" id="resumenPendientes"></span>
       </h2>
 
+      <datalist id="sugerenciasHoras"></datalist>
+
       <div class="addtask">
         <input type="text" id="nuevaTarea" placeholder="Añadir tarea o cita..." onkeydown="if(event.key==='Enter')addTareaHoy()">
         <select id="tipoHoy" aria-label="Tipo">
           <option value="tarea">Tarea</option>
           <option value="cita">Cita</option>
         </select>
-        <select id="horaHoy" aria-label="Hora opcional">
-          <option value="">Sin hora</option>
-        </select>
+        <input type="time" id="horaHoy" list="sugerenciasHoras" step="60" placeholder="HH:MM" title="Hora opcional (puedes escribirla a mano, ej. 10:17)" aria-label="Hora opcional (HH:MM)">
+        <button type="button" class="btn-mini" onclick="document.getElementById('horaHoy').value=''" title="Dejar sin hora">Sin hora</button>
         <button type="button" onclick="addTareaHoy()">+ Añadir</button>
       </div>
 
@@ -648,10 +652,8 @@
         </div>
 
         <div class="cuadrante-add-rapido" id="cuadranteAddRapido">
-          <input type="text" id="rapidaTexto" placeholder="Añadir a una hora concreta..." aria-label="Texto de la tarea rápida">
-          <select id="rapidaHora" aria-label="Hora rápida">
-            <option value="">Hora...</option>
-          </select>
+          <input type="text" id="rapidaTexto" placeholder="Añadir a una hora concreta..." aria-label="Texto de la tarea rápida" onkeydown="if(event.key==='Enter')addTareaRapidaHora()">
+          <input type="time" id="rapidaHora" list="sugerenciasHoras" step="60" placeholder="HH:MM" title="Escribe o elige la hora (ej. 10:17)" aria-label="Hora rápida (HH:MM)">
           <button type="button" onclick="addTareaRapidaHora()">+ Añadir</button>
         </div>
 
@@ -724,6 +726,12 @@
       <label for="notasMes">Notas del mes</label>
       <textarea id="notasMes"></textarea>
     </div>
+
+    <div class="card" id="cardEvolucionMes">
+      <h2>📖 Diario y evolución del mes</h2>
+      <p class="muted" style="margin-top:0">Todos los días con notas o dificultades de este mes. Pulsa uno para abrirlo arriba.</p>
+      <div id="evolucionMes"></div>
+    </div>
   </section>
 
   <section id="hogar">
@@ -789,7 +797,7 @@
   <section id="ayuda">
     <div class="card">
       <h2>❓ Cómo usar Mi Refugio</h2>
-      <div class="modal-ayuda-body" style="padding:0; overflow:visible;">
+      <div class="ayuda-body">
         <h3>🌟 ¿Qué es Mi Refugio?</h3>
         <p>Es tu cuaderno amable de autocuidado diario. No es una app de productividad ni un examen: es una herramienta para mirar cómo estás, anotar lo importante y sostener el día sin presión. Todo se guarda solo en tu móvil.</p>
 
@@ -799,12 +807,9 @@
           <li><strong>💧 Beber agua:</strong> pulsa cada vaso que te tomes.</li>
           <li><strong>🍽️ Comidas:</strong> marca desayuno, almuerzo, comida, merienda y cena según lo hagas.</li>
           <li><strong>Cómo me siento / Foco / Notas / Dificultades:</strong> anota lo que necesites, sin filtro.</li>
-          <li><strong>Tareas y citas:</strong> añade con hora (van al cuadrante) o sin hora (van a “Pendientes”).</li>
+          <li><strong>Tareas y citas:</strong> puedes escribir la hora exacta a mano (por ejemplo <code>10:17</code>) o dejarla vacía para “Pendientes”.</li>
           <li><strong>Cuadrante de horas:</strong> solo muestra las horas con algo. Pulsa el botón para ver todas las franjas (07:00–22:00).</li>
         </ul>
-
-        <h3>📅 Calendario mensual y evolución</h3>
-        <p>Al pulsar un día en el calendario mensual puedes ver y editar <strong>sus notas, dificultades, foco, estado y tareas</strong>, y consultar abajo el historial de días anotados del mes para observar tu evolución.</p>
 
         <h3>📅 Pasar tareas y citas al calendario del móvil</h3>
         <p>Todo lo que tenga hora (seas tarea o cita) se puede enviar al calendario del móvil para que te avise el propio calendario, aunque la app esté cerrada.</p>
@@ -817,6 +822,9 @@
 
         <h3>🗓️ Pestaña Semanal</h3>
         <p>Vista de lunes a viernes, con prioridades de la semana y días como columnas. Todo se sincroniza con Diario y Mensual.</p>
+
+        <h3>📅 Pestaña Mensual</h3>
+        <p>Calendario real del mes. Pulsa un día para ver o editar sus tareas, energía, notas y dificultades. Es como abrir una página del diario de ese día.</p>
 
         <h3>🏠 Hogar y Recuerda</h3>
         <ul>
@@ -912,22 +920,28 @@ function esc(s){
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
   }[c]));
 }
-function horaValida(h){
-  return /^([01]\d|2[0-3]):[0-5]\d$/.test(h || '') ? h : '';
+
+/* Normaliza horas escritas a mano como "9:5" -> "09:05" o "10:17" -> "10:17" o "10:17:00" -> "10:17" */
+function normalizarHoraInput(h){
+  if(!h) return '';
+  const limp = String(h).trim();
+  const m = limp.match(/^(\d{1,2}):([0-5]\d)(?::[0-5]\d)?$/);
+  if(!m) return '';
+  const hh = parseInt(m[1], 10);
+  const mm = parseInt(m[2], 10);
+  if(hh < 0 || hh > 23 || mm < 0 || mm > 59) return '';
+  return `${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;
 }
-function rellenarSelectHoras(selectEl){
-  if(!selectEl) return;
-  const valorPrevio = selectEl.value || '';
-  while(selectEl.options.length > 1) selectEl.remove(1);
+function horaValida(h){
+  return normalizarHoraInput(h);
+}
+function rellenarDatalistHoras(datalistEl){
+  if(!datalistEl || datalistEl.children.length) return;
   for(let h = 0; h <= 23; h++){
     const hh = String(h).padStart(2,'0');
     const opt = document.createElement('option');
     opt.value = `${hh}:00`;
-    opt.textContent = `${hh}:00`;
-    selectEl.appendChild(opt);
-  }
-  if(valorPrevio && [...selectEl.options].some(o=>o.value===valorPrevio)){
-    selectEl.value = valorPrevio;
+    datalistEl.appendChild(opt);
   }
 }
 
@@ -1462,12 +1476,12 @@ function addTareaEnHoraHoy(hora, inputEl){
 }
 function addTareaRapidaHora(){
   const inp = document.getElementById('rapidaTexto');
-  const sel = document.getElementById('rapidaHora');
+  const horaEl = document.getElementById('rapidaHora');
   const v = inp.value.trim();
-  const hora = horaValida(sel.value);
-  if(!v || !hora){ if(!v) inp.focus(); else if(!hora) sel.focus(); return; }
+  const hora = horaValida(horaEl.value);
+  if(!v || !hora){ if(!v) inp.focus(); else if(!hora) horaEl.focus(); return; }
   dia().tareas.push({ texto: v, hecha: false, tipo: 'tarea', hora });
-  inp.value = ''; sel.value = '';
+  inp.value = ''; horaEl.value = '';
   guardar(); renderTodo(); flash();
 }
 
@@ -1548,12 +1562,13 @@ function renderListaEnContenedor(cont, lista, opts){
 function addTareaHoy(){
   const inp=document.getElementById('nuevaTarea');
   const tipo=document.getElementById('tipoHoy').value;
-  const hora=horaValida(document.getElementById('horaHoy').value);
+  const horaEl=document.getElementById('horaHoy');
+  const hora=horaValida(horaEl.value);
   const v=inp.value.trim();
   if(!v) return;
   dia().tareas.push({texto:v, hecha:false, tipo, hora});
   inp.value='';
-  document.getElementById('horaHoy').value='';
+  horaEl.value='';
   guardar(); renderTodo(); flash();
 }
 
@@ -1677,6 +1692,7 @@ document.getElementById('semanaFecha').addEventListener('change',renderSemana);
 
 /* ---------- MENSUAL ---------- */
 document.getElementById('mesInput').value=hoy().slice(0,7);
+
 function renderMes(){
   const mes=document.getElementById('mesInput').value || hoy().slice(0,7);
   const m=mesDe(mes);
@@ -1699,12 +1715,15 @@ function renderMes(){
   });
   for(let i=0;i<inicio;i++){ const c=document.createElement('div'); c.className='celda vacia'; cal.appendChild(c); }
 
-  if(!diaSeleccionadoMes.startsWith(`${y}-${String(mm).padStart(2,'0')}`)){
-    diaSeleccionadoMes = `${y}-${String(mm).padStart(2,'0')}-01`;
+  const prefijoMes = `${y}-${String(mm).padStart(2,'0')}`;
+  if(!diaSeleccionadoMes.startsWith(prefijoMes)){
+    const diaPrevio = parseInt((diaSeleccionadoMes.split('-')[2] || '1'), 10) || 1;
+    const diaAjustado = Math.max(1, Math.min(diaPrevio, diasEnMes));
+    diaSeleccionadoMes = `${prefijoMes}-${String(diaAjustado).padStart(2,'0')}`;
   }
 
   for(let dnum=1; dnum<=diasEnMes; dnum++){
-    const f=`${y}-${String(mm).padStart(2,'0')}-${String(dnum).padStart(2,'0')}`;
+    const f=`${prefijoMes}-${String(dnum).padStart(2,'0')}`;
     const reg=DB.dias&&DB.dias[f];
     const tareas=(reg&&reg.tareas||[]).map(normalizarItem);
     const celda=document.createElement('div');
@@ -1731,6 +1750,7 @@ function renderMes(){
   }
 
   renderPanelDiaMes(diaSeleccionadoMes);
+  renderEvolucionMes(mes, diaSeleccionadoMes);
 }
 
 function renderPanelDiaMes(f){
@@ -1740,7 +1760,13 @@ function renderPanelDiaMes(f){
   const comidasTxt = `${(d.comidas || []).filter(Boolean).length}/${NOMBRES_COMIDAS.length} comidas`;
 
   panel.innerHTML=`
-    <h3 class="sub" style="margin-top:0">Detalle del día ${esc(fmt(f))} ${f===hoy()?'(Hoy)':''}</h3>
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+      <h3 class="sub" style="margin:0">Detalle del día ${esc(fmt(f))} ${f===hoy()?'(Hoy)':''}</h3>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="btn-mini" id="btnDiaAnt">← Día anterior</button>
+        <button type="button" class="btn-mini" id="btnDiaSig">Día siguiente →</button>
+      </div>
+    </div>
     <p class="muted" style="margin:0 0 10px">
       Estado: <strong>${esc(d.estado)}</strong> ·
       Energía: <strong>⚡ ${esc(String(d.energia))}/10</strong> ·
@@ -1751,55 +1777,57 @@ function renderPanelDiaMes(f){
 
     <div style="background:#FFFFFF; border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:12px;">
       <label for="mesNotasDia" style="margin-top:0; font-weight:600; color:var(--txt);">📝 Notas del día</label>
-      <textarea id="mesNotasDia" placeholder="Sensaciones, logros pequeños, contexto del día...">${esc(d.notas || '')}</textarea>
+      <textarea id="mesNotasDia" placeholder="Sensaciones, logros pequeños, contexto del día..."></textarea>
 
       <label for="mesDifDia" style="margin-top:10px; font-weight:600; color:var(--txt);">🌧️ Dificultades / qué ayudó</label>
-      <textarea id="mesDifDia" placeholder="Sobrecargas, fricciones, apoyos que funcionaron...">${esc(d.dificultades || '')}</textarea>
+      <textarea id="mesDifDia" placeholder="Sobrecargas, fricciones, apoyos que funcionaron..."></textarea>
     </div>
 
-    <h4 class="sub" style="margin:10px 0 6px;">Tareas y citas del día</h4>
+    <h3 class="sub" style="margin:10px 0 6px;">Tareas y citas del día</h3>
     <div id="listaDiaSeleccionado"></div>
     <div class="addtask">
-      <input type="text" id="nuevaTareaDiaMes" placeholder="Añadir tarea o cita para el ${esc(fmtCorta(f))}..." onkeydown="if(event.key==='Enter')addTareaDiaMes('${esc(f)}')">
+      <input type="text" id="nuevaTareaDiaMes" placeholder="Añadir tarea o cita para el ${esc(fmtCorta(f))}...">
       <select id="tipoDiaMes" aria-label="Tipo">
         <option value="tarea">Tarea</option>
         <option value="cita">Cita</option>
       </select>
-      <select id="horaDiaMes" aria-label="Hora opcional">
-        <option value="">Sin hora</option>
-      </select>
-      <button type="button" onclick="addTareaDiaMes('${esc(f)}')">+ Añadir</button>
+      <input type="time" id="horaDiaMes" list="sugerenciasHoras" step="60" placeholder="HH:MM" title="Hora opcional (ej. 10:17)" aria-label="Hora opcional (HH:MM)">
+      <button type="button" id="btnAddTareaDiaMes">+ Añadir</button>
     </div>
-
-    <div id="evolucionMes" style="margin-top:16px; padding-top:12px; border-top:1px solid var(--line);"></div>
   `;
+
+  document.getElementById('btnDiaAnt').onclick = ()=> cambiarDiaSeleccionado(-1);
+  document.getElementById('btnDiaSig').onclick = ()=> cambiarDiaSeleccionado(+1);
 
   const taNotas = document.getElementById('mesNotasDia');
   const taDif = document.getElementById('mesDifDia');
+  taNotas.value = d.notas || '';
+  taDif.value = d.dificultades || '';
 
   taNotas.addEventListener('input', () => {
     diaDe(f).notas = taNotas.value;
     guardar();
-    renderEvolucionMes(f.slice(0, 7), f);
     flash();
   });
 
   taDif.addEventListener('input', () => {
     diaDe(f).dificultades = taDif.value;
     guardar();
-    renderEvolucionMes(f.slice(0, 7), f);
     flash();
   });
 
-  rellenarSelectHoras(document.getElementById('horaDiaMes'));
+  const inpTareaMes = document.getElementById('nuevaTareaDiaMes');
+  const btnTareaMes = document.getElementById('btnAddTareaDiaMes');
+  inpTareaMes.onkeydown = (e)=>{ if(e.key === 'Enter') addTareaDiaMes(f); };
+  btnTareaMes.onclick = ()=> addTareaDiaMes(f);
+
+  rellenarDatalistHoras(document.getElementById('sugerenciasHoras'));
   renderListaEnContenedor(document.getElementById('listaDiaSeleccionado'), d.tareas, {
     vacioTexto: 'Este día no tiene tareas ni citas registradas todavía.',
     onToggle: (idx)=>{ d.tareas[idx].hecha = !d.tareas[idx].hecha; guardar(); renderTodo(); },
     onDelete: (idx)=>{ d.tareas.splice(idx,1); guardar(); renderTodo(); },
     fecha: f
   });
-
-  renderEvolucionMes(f.slice(0, 7), f);
 }
 
 function renderEvolucionMes(mes, fechaActiva){
@@ -1823,8 +1851,7 @@ function renderEvolucionMes(mes, fechaActiva){
     return;
   }
 
-  let html = '<h3 class="sub" style="margin-top:0">📖 Diario y evolución del mes</h3>';
-  html += '<p class="muted" style="margin:0 0 8px">Pulsa cualquier día con anotaciones para abrirlo arriba.</p>';
+  cont.innerHTML = '';
 
   fechasConRegistro.forEach(f => {
     const reg = DB.dias[f];
@@ -1833,21 +1860,49 @@ function renderEvolucionMes(mes, fechaActiva){
     const difLimpias = (reg.dificultades || '').trim();
     const focoLimpio = (reg.foco || '').trim();
 
-    html += `
-      <div onclick="diaSeleccionadoMes='${esc(f)}'; renderMes();"
-           style="cursor:pointer; background:${esActual ? '#F4FAF6' : '#FFFFFF'}; border:1px solid ${esActual ? 'var(--accent)' : 'var(--line)'}; border-radius:12px; padding:10px 12px; margin-bottom:8px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
-          <strong>${esc(fmt(f))} ${f === hoy() ? '(Hoy)' : ''}</strong>
-          <span class="muted">⚡ ${esc(String(reg.energia || 5))}/10 · ${esc(reg.estado || '')}</span>
-        </div>
-        ${focoLimpio ? `<div style="font-size:.84rem; margin-bottom:4px;"><strong>Foco:</strong> ${esc(focoLimpio)}</div>` : ''}
-        ${notasLimpias ? `<div style="font-size:.84rem; margin-bottom:4px; white-space:pre-line;"><strong>Notas:</strong> ${esc(notasLimpias)}</div>` : ''}
-        ${difLimpias ? `<div style="font-size:.84rem; color:#574D3C; white-space:pre-line;"><strong>Dificultades:</strong> ${esc(difLimpias)}</div>` : ''}
-      </div>
-    `;
-  });
+    const cardDia = document.createElement('div');
+    cardDia.style.cssText = `cursor:pointer; background:${esActual ? '#F4FAF6' : '#FFFFFF'}; border:1px solid ${esActual ? 'var(--accent)' : 'var(--line)'}; border-radius:12px; padding:10px 12px; margin-bottom:8px;`;
+    cardDia.onclick = ()=>{ diaSeleccionadoMes = f; renderMes(); };
 
-  cont.innerHTML = html;
+    const head = document.createElement('div');
+    head.style.cssText = 'display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;';
+    head.innerHTML = `<strong>${esc(fmt(f))} ${f === hoy() ? '(Hoy)' : ''}</strong><span class="muted">⚡ ${esc(String(reg.energia || 5))}/10 · ${esc(reg.estado || '')}</span>`;
+    cardDia.appendChild(head);
+
+    if(focoLimpio){
+      const pFoco = document.createElement('div');
+      pFoco.style.cssText = 'font-size:.84rem; margin-bottom:4px;';
+      pFoco.innerHTML = `<strong>Foco:</strong> ${esc(focoLimpio)}`;
+      cardDia.appendChild(pFoco);
+    }
+    if(notasLimpias){
+      const pNotas = document.createElement('div');
+      pNotas.style.cssText = 'font-size:.84rem; margin-bottom:4px; white-space:pre-line;';
+      pNotas.innerHTML = `<strong>Notas:</strong> ${esc(notasLimpias)}`;
+      cardDia.appendChild(pNotas);
+    }
+    if(difLimpias){
+      const pDif = document.createElement('div');
+      pDif.style.cssText = 'font-size:.84rem; color:#574D3C; white-space:pre-line;';
+      pDif.innerHTML = `<strong>Dificultades:</strong> ${esc(difLimpias)}`;
+      cardDia.appendChild(pDif);
+    }
+
+    cont.appendChild(cardDia);
+  });
+}
+
+function cambiarDiaSeleccionado(delta){
+  const f = addDias(diaSeleccionadoMes, delta);
+  const [y] = f.split('-').map(Number);
+  if(y < 1970 || y > 2099) return;
+  diaSeleccionadoMes = f;
+  const mes = f.slice(0, 7);
+  const mesInput = document.getElementById('mesInput');
+  if(mesInput && mesInput.value !== mes){
+    mesInput.value = mes;
+  }
+  renderMes();
 }
 
 function addTareaDiaMes(f){
@@ -1856,6 +1911,7 @@ function addTareaDiaMes(f){
   const hora=horaValida(document.getElementById('horaDiaMes').value);
   const v=inp.value.trim();
   if(!v) return;
+  diaSeleccionadoMes = f;
   diaDe(f).tareas.push({texto:v, hecha:false, tipo, hora});
   guardar(); renderTodo(); flash();
 }
@@ -2201,13 +2257,13 @@ function flash(){
   flash._t=setTimeout(()=>m.textContent='',1200);
 }
 
+/* ---------- INICIO ---------- */
 try {
   const e = parseInt(localStorage.getItem('escala') || '2', 10);
   if(!Number.isNaN(e) && e >= 1 && e <= 5) escalaIdx = e;
 } catch(err){}
 aplicarEscala();
-rellenarSelectHoras(document.getElementById('horaHoy'));
-rellenarSelectHoras(document.getElementById('rapidaHora'));
+rellenarDatalistHoras(document.getElementById('sugerenciasHoras'));
 aplicarPaleta();
 aplicarCalma();
 renderTodo();
@@ -2218,2019 +2274,6 @@ renderTodo();
   const tools = document.querySelector('header .tools');
   const btnInstalar = document.createElement('button');
   btnInstalar.type = 'button';
-  btnInstalar.textContent = '📲';
-  btnInstalar.title = 'Instalar Mi Refugio en este dispositivo';
-  btnInstalar.setAttribute('aria-label', 'Instalar Mi Refugio en este dispositivo');
-  btnInstalar.style.display = 'none';
-  if (tools) tools.appendChild(btnInstalar);
-
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    eventoInstalar = e;
-    btnInstalar.style.display = 'inline-block';
-  });
-
-  btnInstalar.addEventListener('click', async () => {
-    if(!eventoInstalar) return;
-    eventoInstalar.prompt();
-    await eventoInstalar.userChoice;
-    eventoInstalar = null;
-    btnInstalar.style.display = 'none';
-  });
-
-  window.addEventListener('appinstalled', () => {
-    btnInstalar.style.display = 'none';
-  });
-
-  if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').then((reg) => {
-        console.info('Service Worker registrado:', reg.scope);
-      }).catch((err) => {
-        console.warn('Service Worker no registrado:', err);
-      });
-    });
-  }
-})();
-</script>
-</body>
-</html>
-nter; gap:8px;
-    margin-bottom:8px; flex-wrap:wrap;
-  }
-  .cuadrante-toggle{
-    display:inline-flex; align-items:center; gap:6px;
-    padding:6px 12px; border-radius:10px;
-    background:#F0ECE5; color:var(--txt);
-    font-size:.8rem; font-weight:600;
-    box-shadow:none; border:1px solid var(--line);
-  }
-  .cuadrante-toggle:hover{ background:#E8E3DA; }
-  .cuadrante-add-rapido{
-    display:flex; gap:6px; align-items:center; flex-wrap:wrap;
-    margin-bottom:8px; padding:8px; border-radius:12px;
-    background:#FAF8F4; border:1px dashed var(--line);
-  }
-  .cuadrante-add-rapido input[type=text]{ flex:2; min-width:140px; font-size:.82rem; padding:7px 9px; }
-  .cuadrante-add-rapido select{ width:auto; min-width:100px; font-size:.82rem; padding:7px 9px; }
-  .cuadrante-add-rapido button{
-    background:var(--accent); color:#fff; padding:7px 12px; font-size:.8rem; white-space:nowrap;
-  }
-  .cuadrante{margin-top:6px; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#FDFCFA}
-  .cuadrante-vacio{
-    padding:14px; text-align:center; font-size:.84rem; color:var(--soft);
-    background:#FAF8F4; border-radius:12px; border:1px dashed var(--line);
-  }
-  .franja{display:grid; grid-template-columns:74px 1fr auto; align-items:start; gap:10px;
-    padding:8px 12px; border-bottom:1px solid var(--line)}
-  .franja:last-child{border-bottom:none}
-  .franja.ocupada{background:#FAF8F4}
-  .hora-slot{font-size:.8rem; font-weight:600; color:var(--soft); padding-top:4px}
-  .franja-items{display:flex; flex-direction:column; gap:5px; min-height:24px}
-  .slot-item{display:flex; align-items:center; gap:8px; padding:5px 8px; border-radius:8px;
-    background:#F2F0EB; font-size:.84rem; flex-wrap:wrap}
-  .slot-item.cita{background:#ECE6F6}
-  .slot-item.hecha{opacity:.58; text-decoration:line-through}
-  .slot-item input[type=checkbox]{width:17px; height:17px; accent-color:var(--accent); flex-shrink:0}
-  .slot-item span{flex:1; min-width:120px}
-  .slot-add{display:flex; gap:4px; align-items:center}
-  .slot-add input{width:150px; padding:4px 7px; font-size:.76rem; border-radius:8px}
-  .slot-add button{padding:4px 8px; font-size:.76rem; border-radius:8px; background:var(--accent); color:#fff; box-shadow:none}
-
-  .cal{display:grid; grid-template-columns:repeat(7,1fr); gap:5px; margin-top:10px}
-  .cal .cab{text-align:center; font-weight:600; font-size:.78rem; color:var(--soft); padding:4px 0}
-  .cal .celda{background:#FDFCFA; border:1px solid var(--line); border-radius:10px;
-    padding:6px; min-height:88px; font-size:.75rem; display:flex; flex-direction:column; gap:3px;
-    cursor:pointer; transition:border-color .15s; overflow:hidden}
-  .cal .celda:hover{border-color:var(--accent)}
-  .cal .celda.vacia{background:transparent; border:none; cursor:default}
-  .cal .celda.hoy{border:2px solid var(--accent); background:#F4FAF6}
-  .cal .celda.seleccionada{outline:2px solid var(--accent3)}
-  .cal .num{font-weight:600; font-size:.85rem; display:flex; justify-content:space-between; align-items:center; gap:2px}
-  .cal .energia-tag{font-size:.68rem; background:var(--accent2); color:#5A464E; padding:1px 6px; border-radius:8px}
-  .cal .tarea-mini{font-size:.7rem; line-height:1.25; padding:2px 4px; border-radius:6px;
-    background:#F2F0EB; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .cal .tarea-mini.cita{background:#ECE6F6}
-  .cal .tarea-mini.hecha{opacity:.55; text-decoration:line-through}
-  .cal .mas{font-size:.68rem; color:var(--soft)}
-
-  .semana-lv{display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-top:12px}
-  .dia-col{background:#FDFCFA; border:1px solid var(--line); border-radius:12px; padding:10px}
-  .dia-col.hoy{border:2px solid var(--accent); background:#F4FAF6}
-  .dia-col h3{font-size:.85rem; margin:0 0 6px; display:flex; justify-content:space-between; align-items:center; gap:6px}
-  .dia-col .fecha-mini{font-size:.68rem; color:var(--soft); font-weight:400}
-  .dia-col .energy-mini{font-size:.68rem; background:var(--accent2); color:#5A464E; padding:1px 6px; border-radius:8px}
-  .dia-col .tarea-mini{font-size:.75rem; padding:4px 6px; border-radius:8px; background:#F2F0EB;
-    margin-bottom:4px; display:flex; align-items:center; gap:6px}
-  .dia-col .tarea-mini.cita{background:#ECE6F6}
-  .dia-col .tarea-mini.hecha{opacity:.55; text-decoration:line-through}
-  .dia-col .tarea-mini span{flex:1; word-break:break-word}
-  .dia-col .vacio{font-size:.72rem; color:var(--soft); font-style:italic}
-  .dia-col .add-mini{display:flex; gap:4px; margin-top:6px}
-  .dia-col .add-mini input{padding:5px 7px; font-size:.75rem; border-radius:8px}
-  .dia-col .add-mini button{padding:5px 9px; font-size:.78rem; background:var(--accent); color:#fff; border-radius:8px}
-
-  .panel-dia{margin-top:14px; padding:14px; border-radius:12px; background:#FAF8F5; border:1px solid var(--line)}
-
-  .modal-ayuda{
-    position: fixed; inset: 0; z-index: 2000;
-    display: none;
-    align-items: flex-end; justify-content: center;
-    background: rgba(20,20,20,.5);
-    padding: 0;
-  }
-  .modal-ayuda.abierto{ display: flex; }
-  .modal-ayuda-panel{
-    width: 100%;
-    max-width: 720px;
-    max-height: 92vh;
-    background: var(--card);
-    color: var(--txt);
-    border-radius: 20px 20px 0 0;
-    box-shadow: 0 -8px 30px rgba(0,0,0,.25);
-    display: flex; flex-direction: column;
-    overflow: hidden;
-    animation: subir .25s ease-out;
-  }
-  @keyframes subir{
-    from{ transform: translateY(20px); opacity: .6; }
-    to{ transform: translateY(0); opacity: 1; }
-  }
-  .modal-ayuda-head{
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 14px 18px;
-    background: linear-gradient(90deg, var(--accent), var(--accent3));
-    color: #fff;
-    flex-shrink: 0;
-  }
-  .modal-ayuda-head h2{
-    margin: 0; font-size: 1.05rem; color: #fff; font-weight: 700;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .modal-ayuda-cerrar{
-    background: rgba(255,255,255,.9);
-    color: var(--txt);
-    padding: 6px 12px;
-    border-radius: 10px;
-    font-weight: 700;
-    font-size: .9rem;
-    box-shadow: none;
-    min-height: 36px;
-  }
-  .modal-ayuda-body{
-    padding: 16px 18px 20px;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    flex: 1 1 auto;
-  }
-  .modal-ayuda-body h3{
-    font-size: 1rem;
-    margin: 18px 0 6px;
-    color: var(--txt);
-    font-weight: 700;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .modal-ayuda-body h3:first-child{ margin-top: 0; }
-  .modal-ayuda-body p{ margin: 6px 0; font-size: .92rem; }
-  .modal-ayuda-body ul{ margin: 6px 0 10px 18px; padding: 0; font-size: .92rem; }
-  .modal-ayuda-body li{ margin-bottom: 6px; }
-  .modal-ayuda-body .tip{
-    background: #FAF8F4;
-    border-left: 4px solid var(--accent);
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin: 8px 0 12px;
-    font-size: .9rem;
-  }
-  .modal-ayuda-body .cajita{
-    background: #FDFCFA;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 10px 12px;
-    margin: 8px 0;
-    font-size: .9rem;
-  }
-  .modal-ayuda-body kbd{
-    background: #F0ECE5;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    padding: 1px 6px;
-    font-family: inherit;
-    font-size: .82rem;
-    font-weight: 600;
-  }
-  .modal-ayuda-foot{
-    padding: 10px 18px calc(12px + env(safe-area-inset-bottom));
-    border-top: 1px solid var(--line);
-    background: var(--card);
-    display: flex; justify-content: flex-end; gap: 8px;
-    flex-shrink: 0;
-  }
-  .modal-ayuda-foot button{
-    background: var(--accent);
-    color: #fff;
-    font-weight: 700;
-    padding: 10px 18px;
-    min-height: 42px;
-  }
-
-  html[data-escala="1"]{ font-size: 90%; }
-  html[data-escala="2"]{ font-size: 100%; }
-  html[data-escala="3"]{ font-size: 115%; }
-  html[data-escala="4"]{ font-size: 130%; }
-  html[data-escala="5"]{ font-size: 150%; }
-
-  html[data-escala="4"] .energy button,
-  html[data-escala="5"] .energy button{ width: 1.7rem; height: 2.8rem; }
-  html[data-escala="4"] .energy button::before,
-  html[data-escala="5"] .energy button::before{ width: .7rem; height: .25rem; top: -.25rem; }
-
-  html[data-escala="4"] .agua-btn,
-  html[data-escala="5"] .agua-btn{ width: 3rem; height: 3rem; font-size: 1.4rem; }
-
-  html[data-escala="4"] .cat,
-  html[data-escala="5"] .cat{ width: 3.2rem; height: 3.2rem; }
-
-  html[data-escala="4"] header,
-  html[data-escala="5"] header{ gap: 10px; padding: 12px 14px; }
-  html[data-escala="4"] .tools,
-  html[data-escala="5"] .tools{ width: 100%; margin-left: 0; }
-  html[data-escala="4"] .font-controls,
-  html[data-escala="5"] .font-controls{ flex: 1 1 auto; justify-content: center; }
-
-  @media (min-width: 900px){
-    main { max-width: 1120px; margin-left: auto; margin-right: auto; }
-    .tabs{
-      max-width: 720px;
-      left: 50%; right: auto;
-      transform: translateX(-50%);
-      border-top-left-radius: 18px;
-      border-top-right-radius: 18px;
-      border-left: 1px solid var(--line);
-      border-right: 1px solid var(--line);
-      box-shadow: 0 -4px 18px rgba(0,0,0,.10);
-    }
-    .modal-ayuda{ align-items: center; padding: 20px; }
-    .modal-ayuda-panel{ border-radius: 20px; max-height: 88vh; }
-  }
-
-  @media (max-width: 820px){
-    header{ padding: 14px 16px; }
-    main { padding-left: 18px; padding-right: 18px; }
-    .semana-lv{ grid-template-columns: repeat(3, 1fr); }
-    .cal .celda{ min-height: 76px; }
-  }
-
-  @media (max-width: 600px){
-    header{
-      padding: 8px 12px;
-      padding-top: max(8px, env(safe-area-inset-top));
-      gap: 6px 8px;
-      flex-wrap: wrap;
-      align-items: center;
-      border-bottom-left-radius: 14px;
-      border-bottom-right-radius: 14px;
-    }
-    .cat{ width: 30px; height: 30px; }
-    header h1{
-      font-size: .88rem;
-      flex: 1 1 auto;
-      min-width: 0;
-      line-height: 1.1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      font-weight: 600;
-    }
-    .tools{
-      margin-left: 0;
-      width: 100%;
-      display: flex;
-      flex-wrap: nowrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .font-controls{
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      background: rgba(255,255,255,.25);
-      padding: 2px;
-      border-radius: 8px;
-      flex: 1 1 auto;
-    }
-    .font-controls button{
-      padding: 3px 6px;
-      min-height: 26px;
-      font-size: .72rem;
-      border-radius: 6px;
-      box-shadow: none;
-      line-height: 1;
-    }
-    .font-controls .font-label{
-      font-size: .62rem;
-      min-width: 30px;
-      padding: 0 2px;
-    }
-    .tools > button{
-      padding: 4px 6px;
-      font-size: .68rem;
-      min-height: 26px;
-      border-radius: 8px;
-      white-space: nowrap;
-      line-height: 1;
-      box-shadow: none;
-    }
-
-    .tabs{
-      grid-template-columns: repeat(6, 1fr);
-      gap: 2px;
-      padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
-    }
-    .tab{
-      padding: 6px 1px;
-      min-height: 48px;
-      border-radius: 10px;
-    }
-    .tab .tab-icon{ font-size: 1.05rem; }
-    .tab .tab-text{ font-size: .56rem; }
-
-    main{ padding: 12px 12px 20px; }
-    .card{ padding: 14px 12px; border-radius: 14px; }
-    h2{ font-size: .95rem; }
-    h3.sub{ font-size: .85rem; }
-
-    .row{ gap: 8px; }
-    .row > div{ min-width: 100%; }
-
-    .autocuidado-grid{ grid-template-columns: 1fr; gap: 10px; }
-    .tracker-box{ padding: 10px; }
-    .agua-btn{ width: 40px; height: 40px; font-size: 1.1rem; }
-    .comida-btn{ padding: 6px 9px; font-size: .78rem; }
-
-    .energy{ gap: 5px; }
-    .energy button{ width: 22px; height: 38px; }
-    .energy button::before{ width: 8px; height: 3px; top: -3px; }
-
-    .addtask{ gap: 6px; }
-    .addtask input[type=text]{ flex: 1 1 100%; min-width: 0; }
-    .addtask select, .addtask input[type=time]{ flex: 1 1 calc(50% - 3px); min-width: 0; }
-    .addtask button{ flex: 1 1 100%; }
-
-    .cuadrante-add-rapido{ flex-direction: column; align-items: stretch; gap: 6px; }
-    .cuadrante-add-rapido input[type=text],
-    .cuadrante-add-rapido select,
-    .cuadrante-add-rapido button{ width: 100%; min-width: 0; }
-
-    .task{ gap: 8px; padding: 8px 4px; }
-    .task span.texto-item{ min-width: 0; font-size: .88rem; }
-    .btn-mini{ padding: 5px 8px; font-size: .74rem; }
-    .del{ padding: 4px 6px; }
-
-    .franja{
-      grid-template-columns: 56px 1fr;
-      gap: 6px;
-      padding: 8px 8px;
-    }
-    .slot-add{
-      grid-column: 2;
-      width: 100%;
-      margin-top: 4px;
-    }
-    .slot-add input{ flex: 1; width: auto; min-width: 0; }
-    .slot-add button{ flex-shrink: 0; }
-
-    .cal{ gap: 3px; }
-    .cal .cab{ font-size: .7rem; padding: 2px 0; }
-    .cal .celda{
-      min-height: 58px;
-      padding: 4px 3px;
-      font-size: .68rem;
-      border-radius: 8px;
-    }
-    .cal .num{ font-size: .76rem; }
-    .cal .energia-tag{ display: none; }
-    .cal .tarea-mini{ font-size: .62rem; padding: 1px 3px; border-radius: 4px; }
-    .cal .mas{ font-size: .6rem; }
-
-    .semana-lv{ grid-template-columns: 1fr; gap: 8px; }
-    .dia-col{ padding: 8px 10px; }
-
-    .panel-dia{ padding: 10px; }
-    .filtro-bar{ gap: 4px; }
-    .filtro-btn{ padding: 5px 9px; font-size: .74rem; }
-
-    input[type=text], input[type=date], input[type=month], input[type=time], textarea, select{
-      font-size: 16px;
-      padding: 8px 10px;
-    }
-    button{ min-height: 36px; }
-  }
-
-  @media (max-width: 380px){
-    header h1{ font-size: .8rem; }
-    .cat{ width: 26px; height: 26px; }
-    .tools > button{ font-size: .64rem; padding: 4px 5px; }
-    .font-controls button{ font-size: .68rem; padding: 3px 5px; }
-    .font-controls .font-label{ font-size: .58rem; min-width: 26px; }
-    .agua-btn{ width: 36px; height: 36px; }
-    .energy button{ width: 19px; height: 34px; }
-    .tab .tab-icon{ font-size: .98rem; }
-    .tab .tab-text{ font-size: .52rem; }
-  }
-</style>
-</head>
-<body>
-
-<header>
-  <svg class="cat" role="img" aria-label="Logo Mi Refugio" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="50" cy="58" r="26" fill="#fff" opacity=".9"/>
-    <polygon points="26,42 22,18 42,32" fill="#fff" opacity=".9"/>
-    <polygon points="74,42 78,18 58,32" fill="#fff" opacity=".9"/>
-    <circle cx="41" cy="55" r="3.2" fill="#6B6B6B"/>
-    <circle cx="59" cy="55" r="3.2" fill="#6B6B6B"/>
-    <path d="M46 64 Q50 69 54 64" stroke="#6B6B6B" stroke-width="2" fill="none" stroke-linecap="round"/>
-    <line x1="20" y1="58" x2="32" y2="58" stroke="#6B6B6B" stroke-width="1.6"/>
-    <line x1="20" y1="62" x2="32" y2="62" stroke="#6B6B6B" stroke-width="1.6"/>
-    <line x1="68" y1="58" x2="80" y2="58" stroke="#6B6B6B" stroke-width="1.6"/>
-    <line x1="68" y1="62" x2="80" y2="62" stroke="#6B6B6B" stroke-width="1.6"/>
-  </svg>
-  <h1>Mi Refugio · Control diario</h1>
-  <div class="tools">
-    <div class="font-controls" role="group" aria-label="Tamaño de letra">
-      <button type="button" id="btnMenosTexto" onclick="cambiarEscala(-1)" aria-label="Reducir tamaño de letra">A-</button>
-      <span class="font-label" id="escalaLabel">100%</span>
-      <button type="button" id="btnMasTexto" onclick="cambiarEscala(+1)" aria-label="Aumentar tamaño de letra">A+</button>
-    </div>
-    <button id="btnPaleta" onclick="cambiarPaleta()" aria-label="Cambiar paleta de colores">🎨</button>
-    <button id="btnCalma" onclick="toggleCalma()" aria-label="Activar o desactivar modo calma">🌙</button>
-  </div>
-</header>
-
-<main>
-
-  <section id="diario" class="active">
-    <div class="card">
-      <h2>Hoy <span class="pill" id="fechaHoy"></span> <span class="saved" id="savedMsg"></span></h2>
-      <label>Nivel de energía (1 = agotado · 10 = con chispa)</label>
-      <div class="energy" id="energyBtns"></div>
-      <div class="aviso-baja" id="avisoBaja">
-        🌿 Día de energía baja: está bien elegir solo 1 foco amable o usar la <strong>versión mínima</strong> de las tareas.
-      </div>
-
-      <div class="autocuidado-grid">
-        <div class="tracker-box">
-          <div class="tracker-head">
-            <span>💧 Beber agua</span>
-            <span class="tracker-count" id="aguaCount">0/6 vasos</span>
-          </div>
-          <div class="icon-row" id="aguaBtns"></div>
-        </div>
-        <div class="tracker-box">
-          <div class="tracker-head">
-            <span>🍽️ Comidas del día</span>
-            <span class="tracker-count" id="comidasCount">0/5 comidas</span>
-          </div>
-          <div class="icon-row" id="comidaBtns"></div>
-        </div>
-      </div>
-
-      <div class="reset-bar">
-        <button type="button" class="btn-mini" onclick="reiniciarMarcasDiarias()">🔄 Reiniciar marcas de hoy</button>
-      </div>
-
-      <div class="row">
-        <div>
-          <label>Cómo me siento</label>
-          <select id="estado">
-            <option>😊 Bien</option>
-            <option>🙂 Tranquilo/a</option>
-            <option>😐 Neutro</option>
-            <option>😥 Cansado/a</option>
-            <option>😰 Sobrecargado/a</option>
-            <option>😴 Necesito descanso</option>
-            <option>😤 Irritable</option>
-          </select>
-        </div>
-        <div>
-          <label>Foco del día</label>
-          <input type="text" id="focoDia" placeholder="Una cosa importante">
-        </div>
-      </div>
-      <label>Notas del día</label>
-      <textarea id="notasDia" placeholder="Sensaciones, logros pequeños, algo que necesité..."></textarea>
-    </div>
-
-    <div class="card">
-      <h2>
-        Tareas y citas de hoy
-        <span class="pill pill-pend" id="resumenPendientes"></span>
-      </h2>
-
-      <div class="addtask">
-        <input type="text" id="nuevaTarea" placeholder="Añadir tarea o cita..." onkeydown="if(event.key==='Enter')addTareaHoy()">
-        <select id="tipoHoy" aria-label="Tipo">
-          <option value="tarea">Tarea</option>
-          <option value="cita">Cita</option>
-        </select>
-        <select id="horaHoy" aria-label="Hora opcional">
-          <option value="">Sin hora</option>
-        </select>
-        <button onclick="addTareaHoy()">+ Añadir</button>
-      </div>
-
-      <!-- Botón para exportar TODO lo que tiene hora de hoy (tareas y citas) -->
-      <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn-mini cal-btn" onclick="exportarCalendarioHoy()" title="Enviar todo lo que tiene hora de hoy (tareas y citas) al calendario del móvil">
-          📅 Pasar tareas y citas de hoy al calendario
-        </button>
-      </div>
-
-      <h3 class="sub">Pendientes o sin hora fija</h3>
-      <p class="muted" style="margin-top:0">Las tareas con hora fuera de 07:00–22:00 también se muestran aquí.</p>
-      <div id="listaTareas"></div>
-
-      <div class="cuadrante-bloque">
-        <h3 class="sub">Cuadrante de horas (07:00 – 22:00)</h3>
-        <p class="muted" style="margin-top:0">Solo se muestran las horas con algo programado. Pulsa para ver todas.</p>
-
-        <div class="cuadrante-barra">
-          <button type="button" class="cuadrante-toggle" id="btnToggleCuadrante" onclick="toggleCuadrante()">
-            ▾ Mostrar todas las horas
-          </button>
-        </div>
-
-        <div class="cuadrante-add-rapido" id="cuadranteAddRapido">
-          <input type="text" id="rapidaTexto" placeholder="Añadir a una hora concreta..." aria-label="Texto de la tarea rápida">
-          <select id="rapidaHora" aria-label="Hora rápida">
-            <option value="">Hora...</option>
-          </select>
-          <button type="button" onclick="addTareaRapidaHora()">+ Añadir</button>
-        </div>
-
-        <div id="cuadranteHoras" class="cuadrante"></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Dificultades de hoy</h2>
-      <textarea id="dificultades" placeholder="¿Qué fue difícil? ¿Qué ayudó? ¿Qué harías distinto?"></textarea>
-    </div>
-  </section>
-
-  <section id="semanal">
-    <div class="card">
-      <h2>Semana (lunes a viernes)</h2>
-      <div class="row">
-        <div>
-          <label>Semana del (elige un día)</label>
-          <input type="date" id="semanaFecha">
-        </div>
-        <div>
-          <label>Prioridades de la semana</label>
-          <textarea id="prioridadesSem" placeholder="1.&#10;2.&#10;3."></textarea>
-        </div>
-      </div>
-
-      <h3 class="sub">Tareas generales de esta semana (sin día fijo)</h3>
-      <div id="listaTareasSem"></div>
-      <div class="addtask">
-        <input type="text" id="nuevaTareaSem" placeholder="Añadir tarea o recordatorio semanal..." onkeydown="if(event.key==='Enter')addTareaSemanal()">
-        <button onclick="addTareaSemanal()">+ Añadir a la semana</button>
-      </div>
-
-      <h3 class="sub">Días de la semana (sincronizado con Diario y Mensual)</h3>
-      <div id="semanaLV" class="semana-lv"></div>
-    </div>
-    <div class="card">
-      <h2>Dificultades / observaciones de la semana</h2>
-      <textarea id="dificultadesSem"></textarea>
-    </div>
-  </section>
-
-  <section id="mensual">
-    <div class="card">
-      <h2>Calendario mensual</h2>
-      <div class="row">
-        <div>
-          <label>Mes y año</label>
-          <input type="month" id="mesInput">
-        </div>
-        <div>
-          <label>Objetivo del mes</label>
-          <input type="text" id="objetivoMes" placeholder="Un foco amable">
-        </div>
-      </div>
-
-      <h3 class="sub">Tareas o citas generales del mes</h3>
-      <div id="listaTareasMes"></div>
-      <div class="addtask">
-        <input type="text" id="nuevaTareaMes" placeholder="Añadir tarea o cita del mes..." onkeydown="if(event.key==='Enter')addTareaMensual()">
-        <button onclick="addTareaMensual()">+ Añadir al mes</button>
-      </div>
-
-      <h3 class="sub">Calendario por días (sincronizado con Diario y Semanal)</h3>
-      <div id="calMes" class="cal"></div>
-
-      <div id="panelDiaMes" class="panel-dia"></div>
-
-      <label>Notas del mes</label>
-      <textarea id="notasMes"></textarea>
-    </div>
-  </section>
-
-  <section id="hogar">
-    <div class="card">
-      <h2>💡 Recuerda hacer (chuleta de referencia)</h2>
-      <p class="muted" style="margin-top:0">Cosas que a veces se pasan por alto o ayudan a regular el día. Quedan guardadas como referencia y puedes pasar cualquiera a <strong>Hoy</strong> cuando la necesites.</p>
-      <div id="listaRecuerda"></div>
-      <div class="addtask">
-        <input type="text" id="nuevoRecuerda" placeholder="Ej.: Llevar cascos/tapones si hay ruido, beber agua, revisar llaves..." onkeydown="if(event.key==='Enter')addRecuerda()">
-        <button onclick="addRecuerda()">+ Guardar recordatorio</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>🧹 Tareas domésticas y áreas de limpieza</h2>
-      <p class="muted" style="margin-top:0">Organiza tareas por zona sin presión. Pulsa <strong>→ Hoy</strong> para enviar una tarea al plan de hoy (se verá en Diario, Semanal y Mensual).</p>
-
-      <div class="filtro-bar" id="filtroAreas"></div>
-
-      <div id="listaDomesticas"></div>
-
-      <div class="addtask">
-        <input type="text" id="nuevaDomestica" placeholder="Ej.: Recoger platos y pasar trapo, cambiar sábanas..." onkeydown="if(event.key==='Enter')addDomestica()">
-        <select id="areaDomestica" aria-label="Área">
-          <option value="Cocina">Cocina</option>
-          <option value="Baño">Baño</option>
-          <option value="Habitación">Habitación</option>
-          <option value="Colada">Colada</option>
-          <option value="Compras">Compras</option>
-        </select>
-        <select id="modoDomestica" aria-label="Modo">
-          <option value="normal">Estándar</option>
-          <option value="minima">Versión mínima</option>
-        </select>
-        <button onclick="addDomestica()">+ Añadir tarea</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="exportar">
-    <div class="card">
-      <h2>Copias de seguridad y exportar</h2>
-      <p class="muted">Los datos se guardan solos en este navegador. Descarga un JSON para llevarlo a otro móvil u ordenador o recuperarlo si cambias de dispositivo.</p>
-      <div class="exportrow" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
-        <button onclick="exportJSON()" style="background:var(--accent);color:#fff">⬇️ Descargar JSON (completo)</button>
-        <button onclick="abrirImportJSON()" style="background:var(--accent3);color:#3A3A3A;font-weight:600">⬆️ Importar copia JSON</button>
-        <button onclick="exportCSV()">⬇️ Descargar CSV (diario)</button>
-        <button onclick="borrarTodo()" style="background:#D99C9C;color:#fff">🗑️ Borrar todo</button>
-      </div>
-
-      <h3 class="sub">📅 Calendario del móvil</h3>
-      <p class="muted">Exporta tus <strong>tareas y citas con hora</strong> como archivo <code>.ics</code> para abrirlo con Google Calendar, Apple Calendar, Samsung Calendar, Outlook… Cada evento incluye una alarma 10 minutos antes.</p>
-      <div class="exportrow" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
-        <button onclick="exportarCalendarioMes()" style="background:#E3EEF7;color:#2A4E6B;font-weight:600">📅 Exportar tareas y citas del mes (.ics)</button>
-        <button onclick="exportarCalendarioTodo()" style="background:#E3EEF7;color:#2A4E6B;font-weight:600">📅 Exportar todas las tareas y citas (.ics)</button>
-      </div>
-
-      <input type="file" id="inputImportJSON" accept=".json,application/json" style="display:none" onchange="importarJSON(event)">
-      <div class="estado-import" id="estadoImport"></div>
-    </div>
-  </section>
-
-  <section id="ayuda">
-    <div class="card">
-      <h2>❓ Cómo usar Mi Refugio</h2>
-      <div class="modal-ayuda-body" style="padding:0; overflow:visible;">
-        <h3>🌟 ¿Qué es Mi Refugio?</h3>
-        <p>Es tu cuaderno amable de autocuidado diario. No es una app de productividad ni un examen: es una herramienta para mirar cómo estás, anotar lo importante y sostener el día sin presión. Todo se guarda solo en tu móvil.</p>
-
-        <h3>☀️ Pestaña Diario</h3>
-        <ul>
-          <li><strong>Pilas de energía:</strong> 1 (agotado) → 10 (con chispa). Pulsa la pila que mejor te represente. Si marcas 4 o menos, aparece un aviso suave.</li>
-          <li><strong>💧 Beber agua:</strong> pulsa cada vaso que te tomes.</li>
-          <li><strong>🍽️ Comidas:</strong> marca desayuno, almuerzo, comida, merienda y cena según lo hagas.</li>
-          <li><strong>Cómo me siento / Foco / Notas / Dificultades:</strong> anota lo que necesites, sin filtro.</li>
-          <li><strong>Tareas y citas:</strong> añade con hora (van al cuadrante) o sin hora (van a “Pendientes”).</li>
-          <li><strong>Cuadrante de horas:</strong> solo muestra las horas con algo. Pulsa el botón para ver todas las franjas (07:00–22:00).</li>
-        </ul>
-
-        <h3>📅 Pasar tareas y citas al calendario del móvil</h3>
-        <p>Todo lo que tenga hora (seas tarea o cita) se puede enviar al calendario del móvil para que te avise el propio calendario, aunque la app esté cerrada.</p>
-        <ul>
-          <li>En cada tarea o cita con hora verás un botón <strong>📅</strong>.</li>
-          <li>También tienes <strong>“Pasar tareas y citas de hoy al calendario”</strong> para todas las de hoy de golpe.</li>
-          <li>En la pestaña Exportar puedes bajar <strong>todo lo del mes</strong> o <strong>todo lo guardado</strong> como archivo .ics.</li>
-          <li>El archivo incluye una alarma <strong>10 minutos antes</strong> configurada en el propio calendario.</li>
-        </ul>
-
-        <h3>🗓️ Pestaña Semanal</h3>
-        <p>Vista de lunes a viernes, con prioridades de la semana y días como columnas. Todo se sincroniza con Diario y Mensual.</p>
-
-        <h3>📅 Pestaña Mensual</h3>
-        <p>Calendario real del mes. Pulsa un día para ver o editar sus tareas, energía y notas.</p>
-
-        <h3>🏠 Hogar y Recuerda</h3>
-        <ul>
-          <li><strong>Recuerda hacer:</strong> chuleta personal. Pulsa “→ Hoy” para pasar cualquiera al día.</li>
-          <li><strong>Tareas domésticas por área:</strong> Cocina, Baño, Habitación, Colada y Compras. Puedes marcar “Versión mínima” para días justos.</li>
-        </ul>
-
-        <h3>📤 Exportar</h3>
-        <ul>
-          <li><strong>Descargar JSON:</strong> copia completa de todos tus datos.</li>
-          <li><strong>Importar JSON:</strong> restaura esa copia en otro dispositivo.</li>
-          <li><strong>Descargar CSV:</strong> resumen diario para llevar a tu terapeuta.</li>
-          <li><strong>Exportar tareas y citas (.ics):</strong> para el calendario del móvil.</li>
-          <li><strong>Borrar todo:</strong> elimina los datos de este navegador.</li>
-        </ul>
-
-        <h3>💚 Consejos del día a día</h3>
-        <div class="tip"><strong>1. Empieza por la energía, no por las tareas.</strong> Si estás en 1–4, no hace falta cumplir.</div>
-        <div class="tip"><strong>2. Menos es más.</strong> Dos o tres tareas al día ya es mucho.</div>
-        <div class="tip"><strong>3. Usa “→ Mañana” sin culpa.</strong> Es flexibilidad, no fracaso.</div>
-        <div class="tip"><strong>4. Anota aunque sea una línea.</strong> Con el tiempo verás patrones.</div>
-        <div class="tip"><strong>5. Días de sobrecarga.</strong> Activa <kbd>🌙 Calma</kbd>, baja el tamaño con <kbd>A-</kbd> y usa solo Diario.</div>
-        <div class="tip"><strong>6. Días con más energía.</strong> Aprovecha para ordenar Hogar o adelantar una doméstica.</div>
-        <div class="tip"><strong>7. Copia de seguridad una vez al mes.</strong> Exportar → Descargar JSON.</div>
-        <div class="tip"><strong>8. Compártelo con tu terapeuta.</strong> El CSV diario sirve como apoyo visual en sesión.</div>
-
-        <div class="cajita"><strong>Recuerda:</strong> esta app no sustituye atención médica ni psicológica.</div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<nav class="tabs" role="tablist" aria-label="Secciones">
-  <button class="tab active" data-tab="diario" role="tab" aria-selected="true">
-    <span class="tab-icon" aria-hidden="true">☀️</span>
-    <span class="tab-text">Diario</span>
-  </button>
-  <button class="tab" data-tab="semanal" role="tab" aria-selected="false">
-    <span class="tab-icon" aria-hidden="true">🗓️</span>
-    <span class="tab-text">Semanal</span>
-  </button>
-  <button class="tab" data-tab="mensual" role="tab" aria-selected="false">
-    <span class="tab-icon" aria-hidden="true">📅</span>
-    <span class="tab-text">Mensual</span>
-  </button>
-  <button class="tab" data-tab="hogar" role="tab" aria-selected="false">
-    <span class="tab-icon" aria-hidden="true">🏠</span>
-    <span class="tab-text">Hogar</span>
-  </button>
-  <button class="tab" data-tab="exportar" role="tab" aria-selected="false">
-    <span class="tab-icon" aria-hidden="true">📤</span>
-    <span class="tab-text">Exportar</span>
-  </button>
-  <button class="tab" data-tab="ayuda" role="tab" aria-selected="false">
-    <span class="tab-icon" aria-hidden="true">❓</span>
-    <span class="tab-text">Ayuda</span>
-  </button>
-</nav>
-
-<script>
-const TOTAL_VASOS = 6;
-const NOMBRES_COMIDAS = ['Desayuno', 'Almuerzo', 'Comida', 'Merienda', 'Cena'];
-const ESCALAS = [90, 100, 115, 130, 150];
-let escalaIdx = 1;
-
-let cuadranteExpandido = false;
-try { cuadranteExpandido = localStorage.getItem('cuadranteExpandido') === '1'; } catch(e){}
-
-function fechaLocalHoy(){
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth()+1).padStart(2,'0');
-  const d = String(now.getDate()).padStart(2,'0');
-  return `${y}-${m}-${d}`;
-}
-const hoy = () => fechaLocalHoy();
-const manana = () => addDias(hoy(), 1);
-function fmt(d){ const [y,m,dd]=d.split('-'); return `${dd}/${m}/${y}`; }
-function fmtCorta(d){ const [,m,dd]=d.split('-'); return `${dd}/${m}`; }
-function addDias(fecha, n){
-  const [y,m,dd]=fecha.split('-').map(Number);
-  const dt=new Date(y, m-1, dd+n);
-  return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
-}
-function lunesDe(fecha){
-  const [y,m,dd]=fecha.split('-').map(Number);
-  const dt=new Date(y, m-1, dd);
-  const day=(dt.getDay()+6)%7;
-  return addDias(fecha, -day);
-}
-function esc(s){
-  return String(s ?? '').replace(/[&<>"']/g, (c)=>({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  }[c]));
-}
-function horaValida(h){
-  return /^([01]\d|2[0-3]):[0-5]\d$/.test(h || '') ? h : '';
-}
-function rellenarSelectHoras(selectEl){
-  if(!selectEl) return;
-  const valorPrevio = selectEl.value || '';
-  while(selectEl.options.length > 1) selectEl.remove(1);
-  for(let h = 0; h <= 23; h++){
-    const hh = String(h).padStart(2,'0');
-    const opt = document.createElement('option');
-    opt.value = `${hh}:00`;
-    opt.textContent = `${hh}:00`;
-    selectEl.appendChild(opt);
-  }
-  if(valorPrevio && [...selectEl.options].some(o=>o.value===valorPrevio)){
-    selectEl.value = valorPrevio;
-  }
-}
-
-function aplicarEscala(){
-  const nivel = Math.max(1, Math.min(5, escalaIdx));
-  escalaIdx = nivel;
-  document.documentElement.setAttribute('data-escala', String(nivel));
-  document.documentElement.style.fontSize = `${ESCALAS[nivel-1]}%`;
-  const lbl = document.getElementById('escalaLabel');
-  if(lbl) lbl.textContent = `${ESCALAS[nivel-1]}%`;
-  const btnMenos = document.getElementById('btnMenosTexto');
-  const btnMas = document.getElementById('btnMasTexto');
-  if(btnMenos) btnMenos.disabled = nivel <= 1;
-  if(btnMas) btnMas.disabled = nivel >= 5;
-}
-function cambiarEscala(delta){
-  escalaIdx = Math.max(1, Math.min(5, escalaIdx + delta));
-  try { localStorage.setItem('escala', String(escalaIdx)); } catch(e){}
-  aplicarEscala();
-  flash();
-}
-
-let DB = {};
-try {
-  DB = JSON.parse(localStorage.getItem('miRefugio') || '{}') || {};
-} catch(e) {
-  console.warn('No se pudo leer localStorage:', e);
-  DB = {};
-}
-
-const guardar = () => {
-  try { localStorage.setItem('miRefugio', JSON.stringify(DB)); }
-  catch(e){ console.warn('No se pudo guardar:', e); }
-};
-
-function normalizarItem(item){
-  if(typeof item === 'string') return { texto: item, hecha: false, tipo: 'tarea', hora: '' };
-  return {
-    texto: String(item.texto || ''),
-    hecha: Boolean(item.hecha),
-    tipo: item.tipo === 'cita' ? 'cita' : 'tarea',
-    hora: horaValida(item.hora)
-  };
-}
-
-function asegurarHogar(){
-  if(!Array.isArray(DB.recuerda)){
-    DB.recuerda = [
-      { texto: 'Beber agua y hacer una pausa sensorial corta', hechaHoy: false },
-      { texto: 'Revisar llaves, agua, cargador y cascos/tapones antes de salir', hechaHoy: false },
-      { texto: 'Comer algo antes de notar cansancio o irritabilidad por hambre', hechaHoy: false }
-    ];
-  }
-  if(!Array.isArray(DB.domesticas)){
-    DB.domesticas = [
-      { texto: 'Aclarar vasos y recoger superficie principal', area: 'Cocina', minima: true },
-      { texto: 'Poner o tender una lavadora', area: 'Colada', minima: false },
-      { texto: 'Ventilar la habitación unos minutos', area: 'Habitación', minima: true },
-      { texto: 'Revisar qué falta de comida básica antes de ir al súper', area: 'Compras', minima: true }
-    ];
-  }
-}
-
-function diaDe(f){
-  if(!DB.dias) DB.dias={};
-  if(!DB.dias[f]){
-    DB.dias[f]={
-      energia:5, agua:0,
-      comidas:Array(NOMBRES_COMIDAS.length).fill(false),
-      estado:'😐 Neutro', foco:'', notas:'', dificultades:'', tareas:[]
-    };
-  }
-  DB.dias[f].energia = Math.max(1, Math.min(10, Number(DB.dias[f].energia) || 5));
-  if(typeof DB.dias[f].agua !== 'number') DB.dias[f].agua = 0;
-  if(DB.dias[f].agua > TOTAL_VASOS) DB.dias[f].agua = TOTAL_VASOS;
-  if(DB.dias[f].agua < 0) DB.dias[f].agua = 0;
-  if(!Array.isArray(DB.dias[f].comidas)){
-    DB.dias[f].comidas = Array(NOMBRES_COMIDAS.length).fill(false);
-  } else if(DB.dias[f].comidas.length !== NOMBRES_COMIDAS.length){
-    const ajustadas = Array(NOMBRES_COMIDAS.length).fill(false);
-    for(let i = 0; i < Math.min(DB.dias[f].comidas.length, ajustadas.length); i++){
-      ajustadas[i] = Boolean(DB.dias[f].comidas[i]);
-    }
-    DB.dias[f].comidas = ajustadas;
-  }
-  DB.dias[f].tareas = (DB.dias[f].tareas || []).map(normalizarItem);
-  return DB.dias[f];
-}
-const dia = () => diaDe(hoy());
-
-function semanaDe(lunes){
-  if(!DB.semanas) DB.semanas={};
-  if(!DB.semanas[lunes]) DB.semanas[lunes]={prioridades:'',dificultades:'',tareas:[]};
-  DB.semanas[lunes].tareas = (DB.semanas[lunes].tareas || []).map(normalizarItem);
-  return DB.semanas[lunes];
-}
-function mesDe(mes){
-  if(!DB.meses) DB.meses={};
-  if(!DB.meses[mes]) DB.meses[mes]={objetivo:'',notas:'',tareas:[]};
-  DB.meses[mes].tareas = (DB.meses[mes].tareas || []).map(normalizarItem);
-  return DB.meses[mes];
-}
-
-let diaSeleccionadoMes = hoy();
-let areaFiltro = 'Todas';
-
-document.querySelectorAll('.tab').forEach(t=>{
-  t.onclick=()=>{
-    document.querySelectorAll('.tab').forEach(x=>{
-      x.classList.remove('active');
-      x.setAttribute('aria-selected','false');
-    });
-    document.querySelectorAll('section').forEach(x=>x.classList.remove('active'));
-    t.classList.add('active');
-    t.setAttribute('aria-selected','true');
-    document.getElementById(t.dataset.tab).classList.add('active');
-    renderTodo();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-});
-
-/* ---------- CALENDARIO (.ics) ---------- */
-function icsEscape(str){
-  return String(str || '')
-    .replace(/\\/g, '\\\\')
-    .replace(/\n/g, '\\n')
-    .replace(/,/g, '\\,')
-    .replace(/;/g, '\\;');
-}
-function icsFold(line){
-  if(line.length <= 74) return line;
-  let out = line.slice(0, 74);
-  let rest = line.slice(74);
-  while(rest.length > 73){
-    out += '\r\n ' + rest.slice(0, 73);
-    rest = rest.slice(73);
-  }
-  if(rest.length) out += '\r\n ' + rest;
-  return out;
-}
-function fechaICS(fecha, hora){
-  const [y,m,d] = fecha.split('-').map(Number);
-  const [hh,mm] = (hora || '09:00').split(':').map(Number);
-  return {
-    y, m, d,
-    hh: Number.isNaN(hh) ? 9 : hh,
-    mm: Number.isNaN(mm) ? 0 : mm
-  };
-}
-function pad2(n){ return String(n).padStart(2,'0'); }
-
-function buildVEvent(fecha, tarea, uidSuffix){
-  const {y,m,d,hh,mm} = fechaICS(fecha, tarea.hora);
-  const dtStart = `${y}${pad2(m)}${pad2(d)}T${pad2(hh)}${pad2(mm)}00`;
-  let endMin = mm + 30;
-  let endH = hh;
-  if(endMin >= 60){ endMin -= 60; endH += 1; }
-  if(endH >= 24){ endH -= 24; }
-  const dtEnd = `${y}${pad2(m)}${pad2(d)}T${pad2(endH)}${pad2(endMin)}00`;
-  const dtStamp = new Date().toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z';
-  const uid = `mirefugio-${fecha}-${hh}${mm}-${uidSuffix || Math.random().toString(36).slice(2,8)}@mirefugio`;
-
-  const esCita = tarea.tipo === 'cita';
-  const titulo = esCita ? `⏰ ${tarea.texto}` : `📝 ${tarea.texto}`;
-
-  const lines = [
-    'BEGIN:VEVENT',
-    `UID:${uid}`,
-    `DTSTAMP:${dtStamp}`,
-    `DTSTART:${dtStart}`,
-    `DTEND:${dtEnd}`,
-    `SUMMARY:${icsEscape(titulo)}`,
-    `DESCRIPTION:${icsEscape('Añadido desde Mi Refugio · ' + (esCita ? 'Cita' : 'Tarea'))}`,
-    'BEGIN:VALARM',
-    'TRIGGER:-PT10M',
-    'ACTION:DISPLAY',
-    `DESCRIPTION:${icsEscape('Aviso: ' + tarea.texto)}`,
-    'END:VALARM',
-    'END:VEVENT'
-  ];
-  return lines.map(icsFold).join('\r\n');
-}
-
-function buildICS(items){
-  const header = [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//Mi Refugio//Control diario//ES',
-    'CALSCALE:GREGORIAN',
-    'METHOD:PUBLISH',
-    'X-WR-CALNAME:Mi Refugio'
-  ];
-  const eventos = items.map((it, i) => buildVEvent(it.fecha, it.tarea, i));
-  const footer = ['END:VCALENDAR'];
-  return [...header, ...eventos, ...footer].join('\r\n') + '\r\n';
-}
-
-/* Recoge tareas y citas con hora (no hechas) de una fecha */
-function recogerConHoraDeFecha(fecha){
-  const reg = DB.dias && DB.dias[fecha];
-  if(!reg || !Array.isArray(reg.tareas)) return [];
-  return reg.tareas
-    .map(t => normalizarItem(t))
-    .filter(t => t.hora && !t.hecha)
-    .map(t => ({ fecha, tarea: t }));
-}
-function recogerConHoraDeMes(mes){
-  const items = [];
-  const prefijo = mes + '-';
-  const dias = DB.dias || {};
-  Object.keys(dias).sort().forEach(f => {
-    if(!f.startsWith(prefijo)) return;
-    recogerConHoraDeFecha(f).forEach(it => items.push(it));
-  });
-  return items;
-}
-function recogerTodoConHora(){
-  const items = [];
-  const dias = DB.dias || {};
-  Object.keys(dias).sort().forEach(f => {
-    recogerConHoraDeFecha(f).forEach(it => items.push(it));
-  });
-  return items;
-}
-
-function descargarICS(nombre, contenido){
-  const blob = new Blob([contenido], { type: 'text/calendar;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = nombre;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
-}
-
-function exportarItemAlCalendario(fecha, idx){
-  const reg = DB.dias && DB.dias[fecha];
-  if(!reg || !Array.isArray(reg.tareas)) return;
-  const raw = reg.tareas[idx];
-  if(!raw) return;
-  const t = normalizarItem(raw);
-  if(!t.hora) return;
-  const items = [{ fecha, tarea: t }];
-  const ics = buildICS(items);
-  const safe = (t.texto || 'item').replace(/[^a-zA-Z0-9]+/g,'_').slice(0,30);
-  descargarICS(`mi_refugio_${fecha}_${safe}.ics`, ics);
-  flash();
-}
-
-function exportarCalendarioHoy(){
-  const items = recogerConHoraDeFecha(hoy());
-  if(!items.length){ alert('No hay tareas ni citas con hora pendientes hoy.'); return; }
-  descargarICS(`mi_refugio_hoy_${hoy()}.ics`, buildICS(items));
-  flash();
-}
-function exportarCalendarioMes(){
-  const mes = document.getElementById('mesInput').value || hoy().slice(0,7);
-  const items = recogerConHoraDeMes(mes);
-  if(!items.length){ alert('No hay tareas ni citas con hora en ' + mes + '.'); return; }
-  descargarICS(`mi_refugio_${mes}.ics`, buildICS(items));
-  flash();
-}
-function exportarCalendarioTodo(){
-  const items = recogerTodoConHora();
-  if(!items.length){ alert('No hay tareas ni citas con hora guardadas.'); return; }
-  descargarICS(`mi_refugio_todo_${hoy()}.ics`, buildICS(items));
-  flash();
-}
-
-/* ---------- DIARIO ---------- */
-const energyBtns=document.getElementById('energyBtns');
-for(let i=1;i<=10;i++){
-  const b=document.createElement('button');
-  b.type = 'button';
-  b.dataset.nivel = i;
-  b.setAttribute('aria-label', `Nivel de energía ${i} de 10`);
-  b.title = `Energía ${i}/10`;
-  b.innerHTML = '<span class="pila-fill"></span>';
-  b.onclick=()=>{ dia().energia=i; guardar(); renderTodo(); flash(); };
-  energyBtns.appendChild(b);
-}
-
-function reiniciarMarcasDiarias(){
-  asegurarHogar();
-  const d = dia();
-  d.agua = 0;
-  d.comidas = Array(NOMBRES_COMIDAS.length).fill(false);
-  DB.recuerda.forEach(r => { r.hechaHoy = false; });
-  guardar(); renderTodo(); flash();
-}
-
-function moverTareaAManana(idx){
-  const actual = dia();
-  const item = actual.tareas[idx];
-  if(!item) return;
-  const fManana = manana();
-  diaDe(fManana).tareas.push({
-    texto: item.texto, hecha: false,
-    tipo: item.tipo || 'tarea', hora: item.hora || ''
-  });
-  actual.tareas.splice(idx, 1);
-  guardar(); renderTodo(); flash();
-}
-
-function renderAguaYComidas(d){
-  const aguaCont = document.getElementById('aguaBtns');
-  aguaCont.innerHTML = '';
-  document.getElementById('aguaCount').textContent = `${d.agua}/${TOTAL_VASOS} vasos`;
-  for(let i=1; i<=TOTAL_VASOS; i++){
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'agua-btn' + (i <= d.agua ? ' lleno' : '');
-    btn.textContent = '🥤';
-    btn.title = i <= d.agua ? `Vaso ${i} bebido` : `Marcar vaso ${i}`;
-    btn.setAttribute('aria-label', i <= d.agua ? `Vaso ${i} bebido` : `Marcar vaso ${i}`);
-    btn.onclick = ()=>{
-      d.agua = (d.agua === i) ? i - 1 : i;
-      guardar(); renderAguaYComidas(d); flash();
-    };
-    aguaCont.appendChild(btn);
-  }
-
-  const comidasCont = document.getElementById('comidaBtns');
-  comidasCont.innerHTML = '';
-  const hechas = d.comidas.filter(Boolean).length;
-  document.getElementById('comidasCount').textContent = `${hechas}/${NOMBRES_COMIDAS.length} comidas`;
-  NOMBRES_COMIDAS.forEach((nombre, idx)=>{
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'comida-btn' + (d.comidas[idx] ? ' hecha' : '');
-    btn.textContent = `🍕 ${nombre}`;
-    btn.title = d.comidas[idx] ? `${nombre} registrado` : `Marcar ${nombre}`;
-    btn.setAttribute('aria-label', d.comidas[idx] ? `${nombre} registrado` : `Marcar ${nombre}`);
-    btn.onclick = ()=>{
-      d.comidas[idx] = !d.comidas[idx];
-      guardar(); renderAguaYComidas(d); flash();
-    };
-    comidasCont.appendChild(btn);
-  });
-}
-
-function renderDiario(){
-  const d=dia();
-  document.getElementById('fechaHoy').textContent=fmt(hoy());
-
-  [...energyBtns.children].forEach((b,i)=>{
-    const nivel = i + 1;
-    const activo = nivel <= d.energia;
-    b.classList.toggle('sel', activo);
-    b.classList.remove('nivel-bajo','nivel-medio','nivel-alto');
-    if(activo){
-      if(nivel <= 3) b.classList.add('nivel-bajo');
-      else if(nivel <= 6) b.classList.add('nivel-medio');
-      else b.classList.add('nivel-alto');
-    }
-  });
-
-  document.getElementById('avisoBaja').style.display = d.energia <= 4 ? 'block' : 'none';
-  renderAguaYComidas(d);
-  document.getElementById('estado').value=d.estado;
-  document.getElementById('focoDia').value=d.foco;
-  document.getElementById('notasDia').value=d.notas;
-  document.getElementById('dificultades').value=d.dificultades;
-
-  const pendientes = d.tareas.filter(t=>!t.hecha).length;
-  const hechas = d.tareas.filter(t=>t.hecha).length;
-  document.getElementById('resumenPendientes').textContent =
-    d.tareas.length ? `${pendientes} pendiente${pendientes===1?'':'s'} · ${hechas} hecha${hechas===1?'':'s'}` : 'Sin tareas hoy';
-
-  const sinHoraIndices = [];
-  d.tareas.forEach((t, idx)=>{
-    const h = parseInt((t.hora || '').split(':')[0], 10);
-    const enCuadrante = !Number.isNaN(h) && h >= 7 && h <= 22;
-    if(!enCuadrante) sinHoraIndices.push(idx);
-  });
-
-  renderListaIndices(document.getElementById('listaTareas'), d.tareas, sinHoraIndices, {
-    vacioTexto: 'No hay tareas sin hora fija. Puedes añadir una arriba o asignarla en una hora del cuadrante.',
-    onToggle: (idx)=>{ d.tareas[idx].hecha = !d.tareas[idx].hecha; guardar(); renderTodo(); },
-    onDelete: (idx)=>{ d.tareas.splice(idx,1); guardar(); renderTodo(); },
-    onMoveTomorrow: (idx)=>moverTareaAManana(idx),
-    fecha: hoy()
-  });
-
-  renderCuadranteHoras(d);
-}
-
-/* ---------- CUADRANTE DESPLEGABLE ---------- */
-function toggleCuadrante(){
-  cuadranteExpandido = !cuadranteExpandido;
-  try { localStorage.setItem('cuadranteExpandido', cuadranteExpandido ? '1' : '0'); } catch(e){}
-  renderCuadranteHoras(dia());
-}
-
-function renderCuadranteHoras(d){
-  const cont = document.getElementById('cuadranteHoras');
-  const btnToggle = document.getElementById('btnToggleCuadrante');
-  cont.innerHTML = '';
-
-  const horasConContenido = [];
-  const horasVacias = [];
-
-  for(let h = 7; h <= 22; h++){
-    const hh = String(h).padStart(2, '0');
-    const indicesHora = [];
-    d.tareas.forEach((t, idx)=>{
-      if((t.hora || '').startsWith(hh + ':')) indicesHora.push(idx);
-    });
-    if(indicesHora.length) horasConContenido.push({h, hh, indicesHora});
-    else horasVacias.push({h, hh, indicesHora});
-  }
-
-  if(btnToggle){
-    if(cuadranteExpandido){
-      btnToggle.textContent = '▴ Ocultar horas vacías';
-    } else {
-      const n = horasConContenido.length;
-      btnToggle.textContent = n
-        ? `▾ Mostrar todas las horas (${n} con algo)`
-        : `▾ Mostrar todas las horas`;
-    }
-  }
-
-  const franjasAMostrar = cuadranteExpandido
-    ? [...horasConContenido, ...horasVacias].sort((a,b)=>a.h-b.h)
-    : horasConContenido;
-
-  if(!franjasAMostrar.length){
-    const vac = document.createElement('div');
-    vac.className = 'cuadrante-vacio';
-    vac.textContent = 'Sin horas ocupadas hoy. Añade una tarea arriba o usa el cuadro de arriba para programarla en una hora.';
-    cont.appendChild(vac);
-    return;
-  }
-
-  franjasAMostrar.forEach(({h, hh, indicesHora})=>{
-    const horaEtiqueta = `${hh}:00`;
-    const franja = document.createElement('div');
-    franja.className = 'franja' + (indicesHora.length ? ' ocupada' : '');
-
-    const slotHora = document.createElement('div');
-    slotHora.className = 'hora-slot';
-    slotHora.textContent = horaEtiqueta;
-    franja.appendChild(slotHora);
-
-    const itemsBox = document.createElement('div');
-    itemsBox.className = 'franja-items';
-
-    indicesHora.forEach(idx=>{
-      const t = d.tareas[idx];
-      const item = document.createElement('div');
-      item.className = 'slot-item' + (t.tipo==='cita'?' cita':'') + (t.hecha?' hecha':'');
-
-      const cb = document.createElement('input');
-      cb.type = 'checkbox';
-      cb.checked = t.hecha;
-      cb.setAttribute('aria-label', `Marcar como hecha: ${t.texto}`);
-      cb.onchange = ()=>{ d.tareas[idx].hecha = !d.tareas[idx].hecha; guardar(); renderTodo(); };
-
-      const txt = document.createElement('span');
-      txt.textContent = (t.hora ? `${t.hora} · ` : '') + t.texto;
-
-      item.appendChild(cb);
-      item.appendChild(txt);
-
-      if(!t.hecha){
-        const btnCal = document.createElement('button');
-        btnCal.type = 'button';
-        btnCal.className = 'btn-mini cal-btn';
-        btnCal.textContent = '📅';
-        btnCal.title = 'Pasar al calendario del móvil';
-        btnCal.setAttribute('aria-label', `Pasar al calendario: ${t.texto}`);
-        btnCal.onclick = ()=> exportarItemAlCalendario(hoy(), idx);
-        item.appendChild(btnCal);
-      }
-
-      if(!t.hecha){
-        const btnMan = document.createElement('button');
-        btnMan.type = 'button';
-        btnMan.className = 'btn-mini manana-btn';
-        btnMan.textContent = '→ Mañana';
-        btnMan.title = 'Mover a mañana';
-        btnMan.onclick = ()=>moverTareaAManana(idx);
-        item.appendChild(btnMan);
-      }
-
-      const del = document.createElement('button');
-      del.className = 'del';
-      del.textContent = '✕';
-      del.title = 'Eliminar';
-      del.setAttribute('aria-label', `Eliminar ${t.texto}`);
-      del.onclick = ()=>{ d.tareas.splice(idx,1); guardar(); renderTodo(); };
-
-      item.appendChild(del);
-      itemsBox.appendChild(item);
-    });
-
-    franja.appendChild(itemsBox);
-
-    if(cuadranteExpandido){
-      const addBox = document.createElement('div');
-      addBox.className = 'slot-add';
-      const inp = document.createElement('input');
-      inp.type = 'text';
-      inp.placeholder = `Añadir a las ${horaEtiqueta}...`;
-      inp.setAttribute('aria-label', `Añadir tarea a las ${horaEtiqueta}`);
-      inp.onkeydown = (e)=>{ if(e.key === 'Enter') addTareaEnHoraHoy(horaEtiqueta, inp); };
-      const btn = document.createElement('button');
-      btn.textContent = '+';
-      btn.title = `Añadir a las ${horaEtiqueta}`;
-      btn.setAttribute('aria-label', `Añadir tarea a las ${horaEtiqueta}`);
-      btn.onclick = ()=>addTareaEnHoraHoy(horaEtiqueta, inp);
-
-      addBox.appendChild(inp);
-      addBox.appendChild(btn);
-      franja.appendChild(addBox);
-    }
-
-    cont.appendChild(franja);
-  });
-}
-
-function addTareaEnHoraHoy(hora, inputEl){
-  const v = inputEl.value.trim();
-  if(!v) return;
-  dia().tareas.push({ texto: v, hecha: false, tipo: 'tarea', hora });
-  inputEl.value = '';
-  guardar(); renderTodo(); flash();
-}
-function addTareaRapidaHora(){
-  const inp = document.getElementById('rapidaTexto');
-  const sel = document.getElementById('rapidaHora');
-  const v = inp.value.trim();
-  const hora = horaValida(sel.value);
-  if(!v || !hora){ if(!v) inp.focus(); else if(!hora) sel.focus(); return; }
-  dia().tareas.push({ texto: v, hecha: false, tipo: 'tarea', hora });
-  inp.value = ''; sel.value = '';
-  guardar(); renderTodo(); flash();
-}
-
-function renderListaIndices(cont, lista, indices, {vacioTexto, onToggle, onDelete, onMoveTomorrow, fecha}){
-  cont.innerHTML='';
-  if(!indices.length){
-    cont.innerHTML=`<p class="muted">${esc(vacioTexto)}</p>`;
-    return;
-  }
-  indices.forEach((idx)=>{
-    const t = lista[idx];
-    const div=document.createElement('div');
-    div.className='task'+(t.hecha?' done':'');
-    const chk=document.createElement('input');
-    chk.type='checkbox';
-    chk.checked=t.hecha;
-    chk.setAttribute('aria-label', `Marcar como hecha: ${t.texto}`);
-    chk.onchange=()=>onToggle(idx);
-
-    const span=document.createElement('span');
-    span.className='texto-item';
-    span.textContent=t.texto;
-
-    div.appendChild(chk);
-    if(t.tipo==='cita'){
-      const badge=document.createElement('span');
-      badge.className='badge-cita';
-      badge.textContent='Cita';
-      div.appendChild(badge);
-    }
-    if(t.hora){
-      const hora=document.createElement('span');
-      hora.className='hora-txt';
-      hora.textContent=t.hora;
-      div.appendChild(hora);
-    }
-    div.appendChild(span);
-
-    if(fecha && t.hora && !t.hecha){
-      const btnCal = document.createElement('button');
-      btnCal.type = 'button';
-      btnCal.className = 'btn-mini cal-btn';
-      btnCal.textContent = '📅';
-      btnCal.title = 'Pasar al calendario del móvil';
-      btnCal.setAttribute('aria-label', `Pasar al calendario: ${t.texto}`);
-      btnCal.onclick = ()=> exportarItemAlCalendario(fecha, idx);
-      div.appendChild(btnCal);
-    }
-
-    if(onMoveTomorrow && !t.hecha){
-      const btnMan = document.createElement('button');
-      btnMan.type = 'button';
-      btnMan.className = 'btn-mini manana-btn';
-      btnMan.textContent = '→ Mañana';
-      btnMan.title = 'Mover a mañana';
-      btnMan.onclick = ()=>onMoveTomorrow(idx);
-      div.appendChild(btnMan);
-    }
-
-    const del=document.createElement('button');
-    del.className='del';
-    del.textContent='✕';
-    del.title='Eliminar';
-    del.setAttribute('aria-label', `Eliminar ${t.texto}`);
-    del.onclick=()=>onDelete(idx);
-    div.appendChild(del);
-
-    cont.appendChild(div);
-  });
-}
-
-function renderListaEnContenedor(cont, lista, opts){
-  const allIdx = lista.map((_, i) => i);
-  renderListaIndices(cont, lista, allIdx, opts);
-}
-
-function addTareaHoy(){
-  const inp=document.getElementById('nuevaTarea');
-  const tipo=document.getElementById('tipoHoy').value;
-  const hora=horaValida(document.getElementById('horaHoy').value);
-  const v=inp.value.trim();
-  if(!v) return;
-  dia().tareas.push({texto:v, hecha:false, tipo, hora});
-  inp.value='';
-  document.getElementById('horaHoy').value='';
-  guardar(); renderTodo(); flash();
-}
-
-['estado','focoDia','notasDia','dificultades'].forEach(id=>{
-  document.getElementById(id).addEventListener('input',e=>{
-    const map={estado:'estado',focoDia:'foco',notasDia:'notas',dificultades:'dificultades'};
-    dia()[map[id]]=e.target.value; guardar(); flash();
-  });
-});
-
-/* ---------- SEMANAL ---------- */
-document.getElementById('semanaFecha').value=hoy();
-function renderSemana(){
-  const ref=document.getElementById('semanaFecha').value || hoy();
-  const lunes=lunesDe(ref);
-  const s=semanaDe(lunes);
-  document.getElementById('prioridadesSem').value=s.prioridades;
-  document.getElementById('dificultadesSem').value=s.dificultades;
-
-  renderListaEnContenedor(document.getElementById('listaTareasSem'), s.tareas, {
-    vacioTexto: 'Sin tareas generales para esta semana.',
-    onToggle: (idx)=>{ s.tareas[idx].hecha = !s.tareas[idx].hecha; guardar(); renderTodo(); },
-    onDelete: (idx)=>{ s.tareas.splice(idx,1); guardar(); renderTodo(); }
-  });
-
-  const cont=document.getElementById('semanaLV'); cont.innerHTML='';
-  const nombres=['Lunes','Martes','Miércoles','Jueves','Viernes'];
-  for(let i=0;i<5;i++){
-    const f=addDias(lunes,i);
-    const d=diaDe(f);
-    const col=document.createElement('div');
-    col.className='dia-col'+(f===hoy()?' hoy':'');
-
-    const h3=document.createElement('h3');
-    h3.innerHTML=`${esc(nombres[i])} <span class="fecha-mini">${esc(fmtCorta(f))}</span>`;
-    col.appendChild(h3);
-
-    const enDiv=document.createElement('div');
-    enDiv.style.marginBottom='6px';
-    enDiv.innerHTML=`<span class="energy-mini">⚡ ${esc(String(d.energia))}/10</span>`;
-    col.appendChild(enDiv);
-
-    if(d.tareas.length){
-      d.tareas.forEach((t,idx)=>{
-        const item=document.createElement('div');
-        item.className='tarea-mini'+(t.tipo==='cita'?' cita':'')+(t.hecha?' hecha':'');
-        const cb=document.createElement('input');
-        cb.type='checkbox';
-        cb.checked=t.hecha;
-        cb.setAttribute('aria-label', `Marcar como hecha: ${t.texto}`);
-        cb.onchange=()=>{ d.tareas[idx].hecha=!d.tareas[idx].hecha; guardar(); renderTodo(); };
-        const txt=document.createElement('span');
-        txt.textContent=(t.hora?`${t.hora} `:'')+t.texto;
-        item.appendChild(cb);
-        item.appendChild(txt);
-        if(t.hora && !t.hecha){
-          const btnCal = document.createElement('button');
-          btnCal.type='button';
-          btnCal.className='btn-mini cal-btn';
-          btnCal.textContent='📅';
-          btnCal.title='Pasar al calendario';
-          btnCal.style.padding='2px 6px';
-          btnCal.style.fontSize='.7rem';
-          btnCal.onclick=()=>exportarItemAlCalendario(f, idx);
-          item.appendChild(btnCal);
-        }
-        col.appendChild(item);
-      });
-    } else {
-      const vac=document.createElement('div');
-      vac.className='vacio';
-      vac.textContent='Sin tareas';
-      col.appendChild(vac);
-    }
-
-    const addDiv=document.createElement('div');
-    addDiv.className='add-mini';
-    const inp=document.createElement('input');
-    inp.type='text';
-    inp.placeholder='+ tarea';
-    inp.setAttribute('aria-label', `Añadir tarea para ${nombres[i]}`);
-    inp.onkeydown=(e)=>{ if(e.key==='Enter') addTareaEnFecha(f, inp); };
-    const btn=document.createElement('button');
-    btn.textContent='+';
-    btn.setAttribute('aria-label', `Añadir tarea para ${nombres[i]}`);
-    btn.onclick=()=>addTareaEnFecha(f, inp);
-    addDiv.appendChild(inp);
-    addDiv.appendChild(btn);
-    col.appendChild(addDiv);
-
-    cont.appendChild(col);
-  }
-}
-
-function addTareaSemanal(){
-  const ref=document.getElementById('semanaFecha').value || hoy();
-  const lunes=lunesDe(ref);
-  const inp=document.getElementById('nuevaTareaSem');
-  const v=inp.value.trim();
-  if(!v) return;
-  semanaDe(lunes).tareas.push({texto:v, hecha:false, tipo:'tarea', hora:''});
-  inp.value='';
-  guardar(); renderTodo(); flash();
-}
-function addTareaEnFecha(f, inputEl){
-  const v=inputEl.value.trim();
-  if(!v) return;
-  diaDe(f).tareas.push({texto:v, hecha:false, tipo:'tarea', hora:''});
-  inputEl.value='';
-  guardar(); renderTodo(); flash();
-}
-
-document.getElementById('semanaFecha').addEventListener('change',renderSemana);
-['prioridadesSem','dificultadesSem'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{
-  const lunes=lunesDe(document.getElementById('semanaFecha').value || hoy());
-  const s=semanaDe(lunes);
-  s[id==='prioridadesSem'?'prioridades':'dificultades']=document.getElementById(id).value;
-  guardar(); flash();
-}));
-
-/* ---------- MENSUAL ---------- */
-document.getElementById('mesInput').value=hoy().slice(0,7);
-function renderMes(){
-  const mes=document.getElementById('mesInput').value || hoy().slice(0,7);
-  const m=mesDe(mes);
-  document.getElementById('objetivoMes').value=m.objetivo;
-  document.getElementById('notasMes').value=m.notas;
-
-  renderListaEnContenedor(document.getElementById('listaTareasMes'), m.tareas, {
-    vacioTexto: 'Sin tareas o citas generales para este mes.',
-    onToggle: (idx)=>{ m.tareas[idx].hecha = !m.tareas[idx].hecha; guardar(); renderTodo(); },
-    onDelete: (idx)=>{ m.tareas.splice(idx,1); guardar(); renderTodo(); }
-  });
-
-  const [y,mm]=mes.split('-').map(Number);
-  const primerDia=new Date(y,mm-1,1);
-  const diasEnMes=new Date(y,mm,0).getDate();
-  const inicio=(primerDia.getDay()+6)%7;
-  const cal=document.getElementById('calMes'); cal.innerHTML='';
-  ['L','M','X','J','V','S','D'].forEach(x=>{
-    const c=document.createElement('div'); c.className='cab'; c.textContent=x; cal.appendChild(c);
-  });
-  for(let i=0;i<inicio;i++){ const c=document.createElement('div'); c.className='celda vacia'; cal.appendChild(c); }
-
-  if(!diaSeleccionadoMes.startsWith(`${y}-${String(mm).padStart(2,'0')}`)){
-    diaSeleccionadoMes = `${y}-${String(mm).padStart(2,'0')}-01`;
-  }
-
-  for(let dnum=1; dnum<=diasEnMes; dnum++){
-    const f=`${y}-${String(mm).padStart(2,'0')}-${String(dnum).padStart(2,'0')}`;
-    const reg=DB.dias&&DB.dias[f];
-    const tareas=(reg&&reg.tareas||[]).map(normalizarItem);
-    const celda=document.createElement('div');
-    celda.className='celda'+(f===hoy()?' hoy':'')+(f===diaSeleccionadoMes?' seleccionada':'');
-
-    let tareasHTML='';
-    if(tareas.length){
-      const visibles=tareas.slice(0,3);
-      visibles.forEach(t=>{
-        tareasHTML+=`<div class="tarea-mini${t.tipo==='cita'?' cita':''}${t.hecha?' hecha':''}">${t.hecha?'✓':'○'} ${t.hora?esc(t.hora)+' ':''}${esc(t.texto)}</div>`;
-      });
-      if(tareas.length>3) tareasHTML+=`<div class="mas">+${tareas.length-3} más</div>`;
-    }
-    const energiaTxt = reg ? esc(String(reg.energia)) : '';
-    celda.innerHTML=`
-      <div class="num"><span>${esc(String(dnum))}</span>${reg?`<span class="energia-tag">⚡${energiaTxt}</span>`:''}</div>
-      ${tareasHTML}
-    `;
-    celda.onclick=()=>{ diaSeleccionadoMes=f; renderMes(); };
-    cal.appendChild(celda);
-  }
-
-  renderPanelDiaMes(diaSeleccionadoMes);
-}
-
-function renderPanelDiaMes(f){
-  const panel=document.getElementById('panelDiaMes');
-  const d=diaDe(f);
-  panel.innerHTML=`
-    <h3 class="sub" style="margin-top:0">Detalle del día ${esc(fmt(f))} ${f===hoy()?'(Hoy)':''}</h3>
-    <p class="muted" style="margin:0 0 8px">Estado: <strong>${esc(d.estado)}</strong> · Energía: <strong>⚡ ${esc(String(d.energia))}/10</strong>${d.foco?` · Foco: <strong>${esc(d.foco)}</strong>`:''}</p>
-    <div id="listaDiaSeleccionado"></div>
-    <div class="addtask">
-      <input type="text" id="nuevaTareaDiaMes" placeholder="Añadir tarea o cita para el ${esc(fmtCorta(f))}..." onkeydown="if(event.key==='Enter')addTareaDiaMes('${esc(f)}')">
-      <select id="tipoDiaMes" aria-label="Tipo">
-        <option value="tarea">Tarea</option>
-        <option value="cita">Cita</option>
-      </select>
-      <select id="horaDiaMes" aria-label="Hora opcional">
-        <option value="">Sin hora</option>
-      </select>
-      <button onclick="addTareaDiaMes('${esc(f)}')">+ Añadir</button>
-    </div>
-  `;
-  rellenarSelectHoras(document.getElementById('horaDiaMes'));
-  renderListaEnContenedor(document.getElementById('listaDiaSeleccionado'), d.tareas, {
-    vacioTexto: 'Este día no tiene tareas ni citas registradas todavía.',
-    onToggle: (idx)=>{ d.tareas[idx].hecha = !d.tareas[idx].hecha; guardar(); renderTodo(); },
-    onDelete: (idx)=>{ d.tareas.splice(idx,1); guardar(); renderTodo(); },
-    fecha: f
-  });
-}
-
-function addTareaDiaMes(f){
-  const inp=document.getElementById('nuevaTareaDiaMes');
-  const tipo=document.getElementById('tipoDiaMes').value;
-  const hora=horaValida(document.getElementById('horaDiaMes').value);
-  const v=inp.value.trim();
-  if(!v) return;
-  diaDe(f).tareas.push({texto:v, hecha:false, tipo, hora});
-  guardar(); renderTodo(); flash();
-}
-function addTareaMensual(){
-  const mes=document.getElementById('mesInput').value || hoy().slice(0,7);
-  const inp=document.getElementById('nuevaTareaMes');
-  const v=inp.value.trim();
-  if(!v) return;
-  mesDe(mes).tareas.push({texto:v, hecha:false, tipo:'tarea', hora:''});
-  inp.value='';
-  guardar(); renderTodo(); flash();
-}
-
-document.getElementById('mesInput').addEventListener('change',renderMes);
-['objetivoMes','notasMes'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{
-  const mes=document.getElementById('mesInput').value || hoy().slice(0,7);
-  const m=mesDe(mes);
-  m[id==='objetivoMes'?'objetivo':'notas']=document.getElementById(id).value;
-  guardar(); flash();
-}));
-
-/* ---------- HOGAR ---------- */
-function renderHogar(){
-  asegurarHogar();
-
-  const contRec = document.getElementById('listaRecuerda');
-  contRec.innerHTML = '';
-  if(!DB.recuerda.length){
-    contRec.innerHTML = '<p class="muted">Aún no hay recordatorios guardados. Añade lo que quieras tener a mano.</p>';
-  } else {
-    DB.recuerda.forEach((r, idx)=>{
-      const div = document.createElement('div');
-      div.className = 'task' + (r.hechaHoy ? ' done' : '');
-
-      const chk = document.createElement('input');
-      chk.type = 'checkbox';
-      chk.checked = Boolean(r.hechaHoy);
-      chk.title = 'Marcar como revisado/hecho hoy';
-      chk.setAttribute('aria-label', `Marcar como revisado hoy: ${r.texto}`);
-      chk.onchange = ()=>{ r.hechaHoy = !r.hechaHoy; guardar(); renderHogar(); };
-
-      const span = document.createElement('span');
-      span.className = 'texto-item';
-      span.textContent = r.texto;
-
-      const btnHoy = document.createElement('button');
-      btnHoy.className = 'btn-mini hoy-btn';
-      btnHoy.textContent = '→ Hoy';
-      btnHoy.title = 'Añadir este recordatorio a las tareas de hoy';
-      btnHoy.onclick = ()=>{
-        dia().tareas.push({ texto: r.texto, hecha: false, tipo: 'tarea', hora: '' });
-        guardar(); renderTodo(); flash();
-      };
-
-      const del = document.createElement('button');
-      del.className = 'del';
-      del.textContent = '✕';
-      del.title = 'Eliminar recordatorio';
-      del.setAttribute('aria-label', `Eliminar recordatorio: ${r.texto}`);
-      del.onclick = ()=>{ DB.recuerda.splice(idx, 1); guardar(); renderHogar(); };
-
-      div.appendChild(chk);
-      div.appendChild(span);
-      div.appendChild(btnHoy);
-      div.appendChild(del);
-      contRec.appendChild(div);
-    });
-  }
-
-  const areas = ['Todas', 'Cocina', 'Baño', 'Habitación', 'Colada', 'Compras'];
-  const fBar = document.getElementById('filtroAreas');
-  fBar.innerHTML = '';
-  areas.forEach(ar=>{
-    const b = document.createElement('button');
-    b.className = 'filtro-btn' + (areaFiltro === ar ? ' activo' : '');
-    b.textContent = ar;
-    b.onclick = ()=>{ areaFiltro = ar; renderHogar(); };
-    fBar.appendChild(b);
-  });
-
-  const contDom = document.getElementById('listaDomesticas');
-  contDom.innerHTML = '';
-  const filtradas = DB.domesticas
-    .map((item, idx) => ({ item, idx }))
-    .filter(({ item }) => areaFiltro === 'Todas' || item.area === areaFiltro);
-
-  if(!filtradas.length){
-    contDom.innerHTML = '<p class="muted">No hay tareas domésticas en esta área todavía.</p>';
-    return;
-  }
-
-  filtradas.forEach(({ item, idx })=>{
-    const div = document.createElement('div');
-    div.className = 'task';
-
-    const badgeArea = document.createElement('span');
-    badgeArea.className = 'badge-area';
-    badgeArea.textContent = item.area || 'Hogar';
-
-    const span = document.createElement('span');
-    span.className = 'texto-item';
-    span.textContent = item.texto;
-
-    div.appendChild(badgeArea);
-    if(item.minima){
-      const badgeMin = document.createElement('span');
-      badgeMin.className = 'badge-min';
-      badgeMin.textContent = 'Versión mínima';
-      div.appendChild(badgeMin);
-    }
-    div.appendChild(span);
-
-    const btnHoy = document.createElement('button');
-    btnHoy.className = 'btn-mini hoy-btn';
-    btnHoy.textContent = '→ Hoy';
-    btnHoy.title = 'Enviar esta tarea doméstica a Hoy';
-    btnHoy.onclick = ()=>{
-      dia().tareas.push({
-        texto: `[${item.area}] ${item.texto}`,
-        hecha: false, tipo: 'tarea', hora: ''
-      });
-      guardar(); renderTodo(); flash();
-    };
-
-    const del = document.createElement('button');
-    del.className = 'del';
-    del.textContent = '✕';
-    del.title = 'Eliminar tarea doméstica';
-    del.setAttribute('aria-label', `Eliminar tarea doméstica: ${item.texto}`);
-    del.onclick = ()=>{ DB.domesticas.splice(idx, 1); guardar(); renderHogar(); };
-
-    div.appendChild(btnHoy);
-    div.appendChild(del);
-    contDom.appendChild(div);
-  });
-}
-
-function addRecuerda(){
-  asegurarHogar();
-  const inp = document.getElementById('nuevoRecuerda');
-  const v = inp.value.trim();
-  if(!v) return;
-  DB.recuerda.push({ texto: v, hechaHoy: false });
-  inp.value = '';
-  guardar(); renderHogar(); flash();
-}
-function addDomestica(){
-  asegurarHogar();
-  const inp = document.getElementById('nuevaDomestica');
-  const area = document.getElementById('areaDomestica').value;
-  const modo = document.getElementById('modoDomestica').value;
-  const v = inp.value.trim();
-  if(!v) return;
-  DB.domesticas.push({ texto: v, area, minima: modo === 'minima' });
-  inp.value = '';
-  guardar(); renderHogar(); flash();
-}
-
-function renderTodo(){
-  asegurarHogar();
-  renderDiario();
-  renderSemana();
-  renderMes();
-  renderHogar();
-}
-
-/* ---------- EXPORTAR / IMPORTAR ---------- */
-function descargar(nombre, contenido, tipo){
-  const blob=new Blob([contenido],{type:tipo});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=nombre; a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
-}
-function exportJSON(){ descargar('mi_refugio_'+hoy()+'.json', JSON.stringify(DB,null,2), 'application/json'); }
-function abrirImportJSON(){
-  const inp = document.getElementById('inputImportJSON');
-  if(inp){ inp.value = ''; inp.click(); }
-}
-
-function sanearDBImportada(p){
-  const out = { dias:{}, semanas:{}, meses:{}, recuerda:[], domesticas:[] };
-  if(p.dias && typeof p.dias === 'object'){
-    for(const [k,v] of Object.entries(p.dias)){
-      if(!/^\d{4}-\d{2}-\d{2}$/.test(k)) continue;
-      if(!v || typeof v !== 'object') continue;
-      out.dias[k] = {
-        energia: Math.max(1, Math.min(10, Number(v.energia) || 5)),
-        agua: Math.max(0, Math.min(TOTAL_VASOS, Number(v.agua) || 0)),
-        comidas: Array.isArray(v.comidas)
-          ? Array.from({length: NOMBRES_COMIDAS.length}, (_,i)=> Boolean(v.comidas[i]))
-          : Array(NOMBRES_COMIDAS.length).fill(false),
-        estado: String(v.estado || '😐 Neutro'),
-        foco: String(v.foco || ''),
-        notas: String(v.notas || ''),
-        dificultades: String(v.dificultades || ''),
-        tareas: Array.isArray(v.tareas) ? v.tareas.map(normalizarItem) : []
-      };
-    }
-  }
-  if(p.semanas && typeof p.semanas === 'object'){
-    for(const [k,v] of Object.entries(p.semanas)){
-      if(!/^\d{4}-\d{2}-\d{2}$/.test(k)) continue;
-      if(!v || typeof v !== 'object') continue;
-      out.semanas[k] = {
-        prioridades: String(v.prioridades || ''),
-        dificultades: String(v.dificultades || ''),
-        tareas: Array.isArray(v.tareas) ? v.tareas.map(normalizarItem) : []
-      };
-    }
-  }
-  if(p.meses && typeof p.meses === 'object'){
-    for(const [k,v] of Object.entries(p.meses)){
-      if(!/^\d{4}-\d{2}$/.test(k)) continue;
-      if(!v || typeof v !== 'object') continue;
-      out.meses[k] = {
-        objetivo: String(v.objetivo || ''),
-        notas: String(v.notas || ''),
-        tareas: Array.isArray(v.tareas) ? v.tareas.map(normalizarItem) : []
-      };
-    }
-  }
-  if(Array.isArray(p.recuerda)){
-    out.recuerda = p.recuerda
-      .filter(r => r && typeof r === 'object')
-      .map(r => ({ texto: String(r.texto || ''), hechaHoy: Boolean(r.hechaHoy) }))
-      .filter(r => r.texto.trim().length > 0);
-  }
-  if(Array.isArray(p.domesticas)){
-    out.domesticas = p.domesticas
-      .filter(d => d && typeof d === 'object')
-      .map(d => ({
-        texto: String(d.texto || ''),
-        area: String(d.area || 'Cocina'),
-        minima: Boolean(d.minima)
-      }))
-      .filter(d => d.texto.trim().length > 0);
-  }
-  return out;
-}
-
-function importarJSON(event){
-  const file = event.target.files && event.target.files[0];
-  const estadoEl = document.getElementById('estadoImport');
-  if(!file) return;
-
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      const parsed = JSON.parse(reader.result);
-      if(!parsed || typeof parsed !== 'object' || Array.isArray(parsed)){
-        throw new Error('Formato inválido');
-      }
-      const tieneSecciones = ('dias' in parsed) || ('semanas' in parsed) || ('meses' in parsed) || ('recuerda' in parsed) || ('domesticas' in parsed);
-      if(!tieneSecciones && Object.keys(parsed).length > 0){
-        throw new Error('Estructura no reconocida');
-      }
-      if(!confirm('¿Quieres restaurar esta copia de seguridad? Esto reemplazará los datos guardados actualmente en este dispositivo.')){
-        if(estadoEl) estadoEl.innerHTML = '<span class="muted">Importación cancelada.</span>';
-        return;
-      }
-      DB = sanearDBImportada(parsed);
-      guardar();
-      renderTodo();
-      flash();
-      if(estadoEl) estadoEl.innerHTML = `<span class="saved">✓ Copia restaurada desde "${esc(file.name)}".</span>`;
-    } catch (err) {
-      if(estadoEl) estadoEl.innerHTML = '<span style="color:var(--bad)">✕ No se pudo leer el archivo. Asegúrate de elegir un JSON válido de Mi Refugio.</span>';
-    }
-  };
-  reader.onerror = () => {
-    if(estadoEl) estadoEl.innerHTML = '<span style="color:var(--bad)">✕ Error al abrir el archivo seleccionado.</span>';
-  };
-  reader.readAsText(file);
-}
-
-function exportCSV(){
-  let csv='fecha,energia,agua_vasos,comidas_hechas,estado,foco,tareas_hechas,tareas_total,dificultades\n';
-  Object.keys(DB.dias||{}).sort().forEach(f=>{
-    const d=diaDe(f);
-    const hechas=(d.tareas||[]).filter(t=>t.hecha).length;
-    const total=(d.tareas||[]).length;
-    const comidasHechas=(d.comidas||[]).filter(Boolean).length;
-    csv+=`${f},${d.energia},${d.agua||0},${comidasHechas},"${(d.estado||'').replace(/"/g,'""')}","${(d.foco||'').replace(/"/g,'""')}",${hechas},${total},"${(d.dificultades||'').replace(/"/g,'""').replace(/\n/g,' ')}"\n`;
-  });
-  descargar('mi_refugio_'+hoy()+'.csv', csv, 'text/csv');
-}
-function borrarTodo(){
-  if(confirm('¿Seguro? Esto borra todo el registro guardado en este navegador.')){
-    try { localStorage.removeItem('miRefugio'); } catch(e){}
-    DB = {};
-    location.reload();
-  }
-}
-
-/* ---------- CALMA + PALETAS ---------- */
-let calmaActiva = false;
-try { calmaActiva = localStorage.getItem('calma') === '1'; } catch(e){}
-let paletaIdx = 0;
-try { paletaIdx = parseInt(localStorage.getItem('paleta') || '0', 10) || 0; } catch(e){}
-
-const paletas = [
-  ['#F7F4EF','#A8C6B4','#E8C9D6','#CFC3E3','#E6E0D8'],
-  ['#F4F6F8','#9CBBD1','#D6C7E0','#B7D8C9','#DDE3E8'],
-  ['#FBF6F2','#D9B8A8','#C7D8C0','#E3D4B8','#EADFD5'],
-  ['#F5F2F8','#B9A6D1','#D9C2E0','#C3B7E3','#E4DCEC']
-];
-
-function aplicarPaleta(){
-  const p = paletas[paletaIdx] || paletas[0];
-  document.documentElement.style.setProperty('--bg', p[0]);
-  document.documentElement.style.setProperty('--accent', p[1]);
-  document.documentElement.style.setProperty('--accent2', p[2]);
-  document.documentElement.style.setProperty('--accent3', p[3]);
-  document.documentElement.style.setProperty('--line', p[4]);
-  const metaTheme = document.getElementById('metaThemeColor');
-  if (metaTheme) metaTheme.setAttribute('content', p[1]);
-}
-function aplicarCalma(){
-  document.body.classList.toggle('calma', calmaActiva);
-  document.getElementById('btnCalma').classList.toggle('activo', calmaActiva);
-}
-function toggleCalma(){
-  calmaActiva = !calmaActiva;
-  try { localStorage.setItem('calma', calmaActiva ? '1' : '0'); } catch(e){}
-  aplicarCalma();
-}
-function cambiarPaleta(){
-  paletaIdx = (paletaIdx + 1) % paletas.length;
-  try { localStorage.setItem('paleta', paletaIdx); } catch(e){}
-  aplicarPaleta();
-  flash();
-}
-
-function flash(){
-  const m=document.getElementById('savedMsg');
-  if(!m) return;
-  m.textContent='✓ Guardado';
-  clearTimeout(flash._t);
-  flash._t=setTimeout(()=>m.textContent='',1200);
-}
-
-try {
-  const e = parseInt(localStorage.getItem('escala') || '2', 10);
-  if(!Number.isNaN(e) && e >= 1 && e <= 5) escalaIdx = e;
-} catch(err){}
-aplicarEscala();
-rellenarSelectHoras(document.getElementById('horaHoy'));
-rellenarSelectHoras(document.getElementById('rapidaHora'));
-aplicarPaleta();
-aplicarCalma();
-renderTodo();
-
-/* ---------- PWA ---------- */
-(function initPWA() {
-  let eventoInstalar = null;
-  const tools = document.querySelector('header .tools');
-  const btnInstalar = document.createElement('button');
   btnInstalar.textContent = '📲';
   btnInstalar.title = 'Instalar Mi Refugio en este dispositivo';
   btnInstalar.setAttribute('aria-label', 'Instalar Mi Refugio en este dispositivo');
