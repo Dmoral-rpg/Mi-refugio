@@ -8,7 +8,6 @@
 <meta name="theme-color" id="metaThemeColor" content="#A8C6B4">
 <meta name="description" content="Seguimiento de autocuidado diario, amable y sin presión.">
 
-<!-- Metas iOS para app instalada -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Mi Refugio">
@@ -23,7 +22,6 @@
     --bg:#F7F4EF; --card:#FFFFFF; --txt:#3A3A3A; --soft:#6B6B6B;
     --accent:#A8C6B4; --accent2:#E8C9D6; --accent3:#CFC3E3;
     --line:#E6E0D8; --ok:#8FB79B; --warn:#E8B98A; --bad:#D99C9C;
-    --escala: 1;
   }
   *{box-sizing:border-box}
   html, body{ overflow-x:hidden; color-scheme: only light; }
@@ -69,13 +67,13 @@
   button:hover{filter:brightness(.97)}
   button.activo{outline:2px solid var(--txt); outline-offset:2px; font-weight:600}
 
-  /* ---------- BARRA DE PESTAÑAS INFERIOR FIJA ---------- */
+  /* ---------- BARRA DE PESTAÑAS INFERIOR FIJA (6 columnas) ---------- */
   .tabs{
     position: fixed;
     left: 0; right: 0; bottom: 0;
     z-index: 1000;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     gap: 4px;
     padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
     background: rgba(255,255,255,0.97);
@@ -87,7 +85,7 @@
   .tab{
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 2px;
-    padding: 8px 4px;
+    padding: 8px 2px;
     border-radius: 12px;
     background: transparent;
     color: var(--soft);
@@ -100,8 +98,8 @@
     min-height: 54px;
     transition: background .15s, color .15s, transform .1s;
   }
-  .tab .tab-icon{ font-size: 1.25rem; line-height: 1; }
-  .tab .tab-text{ font-size: .68rem; text-align: center; }
+  .tab .tab-icon{ font-size: 1.2rem; line-height: 1; }
+  .tab .tab-text{ font-size: .64rem; text-align: center; }
   .tab.active{
     background: var(--accent);
     color: #fff;
@@ -128,9 +126,7 @@
   .row > div{flex:1; min-width:150px}
 
   /* ---------- ENERGÍA (PILAS) ---------- */
-  .energy{
-    display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; align-items:center;
-  }
+  .energy{ display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; align-items:center; }
   .energy button{
     width:26px; height:42px; padding:0; border-radius:7px;
     background:#F2F0EB; border:1px solid var(--line);
@@ -151,26 +147,13 @@
     background:#E5E1DA;
     transition:background .18s, height .18s;
   }
-  .energy button.sel{
-    background:#E2F1E8; border-color:#9ED0B2;
-    transform:scale(1.05);
-  }
+  .energy button.sel{ background:#E2F1E8; border-color:#9ED0B2; transform:scale(1.05); }
   .energy button.sel::before{ background:#8FB79B; }
-  .energy button.sel .pila-fill{
-    background:linear-gradient(180deg,#8FB79B,#6FA382);
-  }
-  .energy button.sel.nivel-bajo{
-    background:#F4F8F1; border-color:#B5D5A8;
-  }
-  .energy button.sel.nivel-bajo .pila-fill{
-    background:linear-gradient(180deg,#B5D5A8,#9DBE8F);
-  }
-  .energy button.sel.nivel-medio{
-    background:#E8F4EC; border-color:#9ED0B2;
-  }
-  .energy button.sel.nivel-alto{
-    background:#DCF0E2; border-color:#7FBE98;
-  }
+  .energy button.sel .pila-fill{ background:linear-gradient(180deg,#8FB79B,#6FA382); }
+  .energy button.sel.nivel-bajo{ background:#F4F8F1; border-color:#B5D5A8; }
+  .energy button.sel.nivel-bajo .pila-fill{ background:linear-gradient(180deg,#B5D5A8,#9DBE8F); }
+  .energy button.sel.nivel-medio{ background:#E8F4EC; border-color:#9ED0B2; }
+  .energy button.sel.nivel-alto{ background:#DCF0E2; border-color:#7FBE98; }
 
   .aviso-baja{margin-top:10px; padding:10px 12px; border-radius:12px; background:#FAF6EE;
     border:1px solid #E8DEC8; font-size:.83rem; color:#574D3C; display:none}
@@ -207,6 +190,7 @@
   .btn-mini{padding:4px 9px; font-size:.76rem; border-radius:8px; background:#F0ECE5; color:var(--txt); box-shadow:none}
   .btn-mini.hoy-btn{background:var(--accent); color:#fff}
   .btn-mini.manana-btn{background:#ECE6F6; color:#3A3A3A; font-weight:600}
+  .btn-mini.cal-btn{background:#E3EEF7; color:#2A4E6B; font-weight:600}
   .del{background:transparent; color:var(--bad); box-shadow:none; padding:4px 8px; font-size:.85rem}
   .addtask{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap}
   .addtask input[type=text]{flex:2; min-width:180px}
@@ -304,28 +288,6 @@
 
   .panel-dia{margin-top:14px; padding:14px; border-radius:12px; background:#FAF8F5; border:1px solid var(--line)}
 
-  /* ---------- BANNER DE AVISOS DE CITAS ---------- */
-  .aviso-citas-banner{
-    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
-    padding:10px 12px; border-radius:12px; margin-bottom:10px;
-    background:#F4FAF6; border:1px solid #BFE0CE;
-    font-size:.85rem;
-  }
-  .aviso-citas-banner.bloqueado{
-    background:#FBF4EE; border-color:#E8CFB8;
-  }
-  .aviso-citas-banner button{
-    padding:6px 12px; font-size:.82rem; font-weight:600;
-    background:var(--accent); color:#fff; border-radius:10px; box-shadow:none;
-    min-height:36px;
-  }
-  .aviso-citas-banner.bloqueado button{
-    background:#C7B7A6; color:#fff;
-  }
-  .aviso-citas-banner .estado{
-    flex:1; min-width:140px;
-  }
-
   /* ---------- MODAL DE AYUDA ---------- */
   .modal-ayuda{
     position: fixed; inset: 0; z-index: 2000;
@@ -387,10 +349,7 @@
   }
   .modal-ayuda-body h3:first-child{ margin-top: 0; }
   .modal-ayuda-body p{ margin: 6px 0; font-size: .92rem; }
-  .modal-ayuda-body ul{
-    margin: 6px 0 10px 18px; padding: 0;
-    font-size: .92rem;
-  }
+  .modal-ayuda-body ul{ margin: 6px 0 10px 18px; padding: 0; font-size: .92rem; }
   .modal-ayuda-body li{ margin-bottom: 6px; }
   .modal-ayuda-body .tip{
     background: #FAF8F4;
@@ -400,7 +359,6 @@
     margin: 8px 0 12px;
     font-size: .9rem;
   }
-  .modal-ayuda-body .tip strong{ color: var(--txt); }
   .modal-ayuda-body .cajita{
     background: #FDFCFA;
     border: 1px solid var(--line);
@@ -461,9 +419,8 @@
   html[data-escala="5"] .font-controls{ flex: 1 1 auto; justify-content: center; }
 
   /* ============================================================
-     RESPONSIVE — ESCRITORIO / TABLET / MÓVIL
+     RESPONSIVE
      ============================================================ */
-
   @media (min-width: 900px){
     main { max-width: 1120px; margin-left: auto; margin-right: auto; }
     .tabs{
@@ -481,67 +438,88 @@
   }
 
   @media (max-width: 820px){
-    header{ padding: 16px 18px; }
+    header{ padding: 14px 16px; }
     main { padding-left: 18px; padding-right: 18px; }
     .semana-lv{ grid-template-columns: repeat(3, 1fr); }
     .cal .celda{ min-height: 76px; }
   }
 
   @media (max-width: 600px){
+    /* Header compacto: logo y título en una fila pequeña, controles en fila reducida */
     header{
-      padding: 12px 14px;
-      padding-top: max(12px, env(safe-area-inset-top));
-      gap: 10px;
+      padding: 8px 12px;
+      padding-top: max(8px, env(safe-area-inset-top));
+      gap: 6px 8px;
       flex-wrap: wrap;
       align-items: center;
-      border-bottom-left-radius: 18px;
-      border-bottom-right-radius: 18px;
+      border-bottom-left-radius: 14px;
+      border-bottom-right-radius: 14px;
     }
-    .cat{ width: 44px; height: 44px; }
+    .cat{ width: 30px; height: 30px; }
     header h1{
-      font-size: 1.02rem;
+      font-size: .88rem;
       flex: 1 1 auto;
       min-width: 0;
-      line-height: 1.15;
+      line-height: 1.1;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      font-weight: 600;
     }
     .tools{
       margin-left: 0;
       width: 100%;
       display: flex;
-      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 6px;
     }
     .font-controls{
-      width: 100%;
-      justify-content: space-between;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      background: rgba(255,255,255,.25);
+      padding: 2px;
+      border-radius: 8px;
+      flex: 1 1 auto;
     }
     .font-controls button{
-      flex: 1;
-      min-height: 38px;
-      font-size: .95rem;
+      padding: 3px 6px;
+      min-height: 26px;
+      font-size: .72rem;
+      border-radius: 6px;
+      box-shadow: none;
+      line-height: 1;
+    }
+    .font-controls .font-label{
+      font-size: .62rem;
+      min-width: 30px;
+      padding: 0 2px;
     }
     .tools > button{
-      width: 100%;
-      padding: 8px 6px;
-      font-size: .82rem;
-      min-height: 38px;
+      padding: 4px 6px;
+      font-size: .68rem;
+      min-height: 26px;
+      border-radius: 8px;
+      white-space: nowrap;
+      line-height: 1;
+      box-shadow: none;
     }
 
+    /* Barra inferior 6 columnas */
     .tabs{
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 2px;
       padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
     }
     .tab{
-      padding: 6px 2px;
-      min-height: 50px;
+      padding: 6px 1px;
+      min-height: 48px;
       border-radius: 10px;
     }
-    .tab .tab-icon{ font-size: 1.15rem; }
-    .tab .tab-text{ font-size: .62rem; }
+    .tab .tab-icon{ font-size: 1.05rem; }
+    .tab .tab-text{ font-size: .56rem; }
 
     main{ padding: 12px 12px 20px; }
     .card{ padding: 14px 12px; border-radius: 14px; }
@@ -616,12 +594,15 @@
   }
 
   @media (max-width: 380px){
-    header h1{ font-size: .95rem; }
-    .tools button{ font-size: .75rem; padding: 6px 6px; }
+    header h1{ font-size: .8rem; }
+    .cat{ width: 26px; height: 26px; }
+    .tools > button{ font-size: .64rem; padding: 4px 5px; }
+    .font-controls button{ font-size: .68rem; padding: 3px 5px; }
+    .font-controls .font-label{ font-size: .58rem; min-width: 26px; }
     .agua-btn{ width: 36px; height: 36px; }
     .energy button{ width: 19px; height: 34px; }
-    .tab .tab-icon{ font-size: 1.05rem; }
-    .tab .tab-text{ font-size: .58rem; }
+    .tab .tab-icon{ font-size: .98rem; }
+    .tab .tab-text{ font-size: .52rem; }
   }
 </style>
 </head>
@@ -647,9 +628,8 @@
       <span class="font-label" id="escalaLabel">100%</span>
       <button type="button" id="btnMasTexto" onclick="cambiarEscala(+1)" aria-label="Aumentar tamaño de letra">A+</button>
     </div>
-    <button id="btnPaleta" onclick="cambiarPaleta()" aria-label="Cambiar paleta de colores">🎨 Paleta</button>
-    <button id="btnCalma" onclick="toggleCalma()" aria-label="Activar o desactivar modo calma">🌙 Calma</button>
-    <button id="btnAyuda" onclick="abrirAyuda()" aria-label="Abrir ayuda">❓ Ayuda</button>
+    <button id="btnPaleta" onclick="cambiarPaleta()" aria-label="Cambiar paleta de colores">🎨</button>
+    <button id="btnCalma" onclick="toggleCalma()" aria-label="Activar o desactivar modo calma">🌙</button>
   </div>
 </header>
 
@@ -714,12 +694,6 @@
         <span class="pill pill-pend" id="resumenPendientes"></span>
       </h2>
 
-      <!-- Avisos de citas -->
-      <div class="aviso-citas-banner" id="avisoCitasBanner">
-        <span class="estado" id="avisoCitasEstado">🔔 Avisos de citas: sin activar</span>
-        <button type="button" id="btnAvisosCitas" onclick="pedirPermisoAvisos()">Activar avisos</button>
-      </div>
-
       <div class="addtask">
         <input type="text" id="nuevaTarea" placeholder="Añadir tarea o cita..." onkeydown="if(event.key==='Enter')addTareaHoy()">
         <select id="tipoHoy" aria-label="Tipo">
@@ -730,6 +704,12 @@
           <option value="">Sin hora</option>
         </select>
         <button onclick="addTareaHoy()">+ Añadir</button>
+      </div>
+
+      <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-mini cal-btn" onclick="exportarCalendarioHoy()" title="Enviar todas las citas con hora de hoy al calendario del móvil">
+          📅 Pasar citas de hoy al calendario
+        </button>
       </div>
 
       <h3 class="sub">Pendientes o sin hora fija</h3>
@@ -877,13 +857,84 @@
         <button onclick="exportCSV()">⬇️ Descargar CSV (diario)</button>
         <button onclick="borrarTodo()" style="background:#D99C9C;color:#fff">🗑️ Borrar todo</button>
       </div>
+
+      <h3 class="sub">📅 Calendario del móvil</h3>
+      <p class="muted">Exporta tus citas y tareas con hora como archivo <code>.ics</code> para abrirlo con Google Calendar, Apple Calendar, Samsung Calendar, Outlook… Cada evento incluye una alarma 10 minutos antes.</p>
+      <div class="exportrow" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+        <button onclick="exportarCalendarioMes()" style="background:#E3EEF7;color:#2A4E6B;font-weight:600">📅 Exportar citas de este mes (.ics)</button>
+        <button onclick="exportarCalendarioTodo()" style="background:#E3EEF7;color:#2A4E6B;font-weight:600">📅 Exportar todas las citas (.ics)</button>
+      </div>
+
       <input type="file" id="inputImportJSON" accept=".json,application/json" style="display:none" onchange="importarJSON(event)">
       <div class="estado-import" id="estadoImport"></div>
     </div>
   </section>
+
+  <!-- ===== AYUDA (pestaña) ===== -->
+  <section id="ayuda">
+    <div class="card">
+      <h2>❓ Cómo usar Mi Refugio</h2>
+      <div class="modal-ayuda-body" style="padding:0; overflow:visible;">
+        <h3>🌟 ¿Qué es Mi Refugio?</h3>
+        <p>Es tu cuaderno amable de autocuidado diario. No es una app de productividad ni un examen: es una herramienta para mirar cómo estás, anotar lo importante y sostener el día sin presión. Todo se guarda solo en tu móvil.</p>
+
+        <h3>☀️ Pestaña Diario</h3>
+        <ul>
+          <li><strong>Pilas de energía:</strong> 1 (agotado) → 10 (con chispa). Pulsa la pila que mejor te represente. Si marcas 4 o menos, aparece un aviso suave.</li>
+          <li><strong>💧 Beber agua:</strong> pulsa cada vaso que te tomes.</li>
+          <li><strong>🍽️ Comidas:</strong> marca desayuno, almuerzo, comida, merienda y cena según lo hagas.</li>
+          <li><strong>Cómo me siento / Foco / Notas / Dificultades:</strong> anota lo que necesites, sin filtro.</li>
+          <li><strong>Tareas y citas:</strong> añade con hora (van al cuadrante) o sin hora (van a “Pendientes”).</li>
+          <li><strong>Cuadrante de horas:</strong> solo muestra las horas con algo. Pulsa el botón para ver todas las franjas (07:00–22:00).</li>
+        </ul>
+
+        <h3>📅 Pasar citas al calendario del móvil</h3>
+        <p>Cada cita o tarea con hora se puede enviar al calendario del móvil para que te avise el propio calendario (aunque la app esté cerrada).</p>
+        <ul>
+          <li>En cada cita con hora verás un botón <strong>📅</strong>.</li>
+          <li>También tienes <strong>“Pasar citas de hoy al calendario”</strong> para todas las de hoy de golpe.</li>
+          <li>En la pestaña Exportar puedes bajar <strong>todas las citas del mes</strong> o <strong>todas las citas</strong> como archivo .ics.</li>
+          <li>El archivo incluye una alarma <strong>10 minutos antes</strong> configurada en el propio calendario.</li>
+        </ul>
+
+        <h3>🗓️ Pestaña Semanal</h3>
+        <p>Vista de lunes a viernes, con prioridades de la semana y días como columnas. Todo se sincroniza con Diario y Mensual.</p>
+
+        <h3>📅 Pestaña Mensual</h3>
+        <p>Calendario real del mes. Pulsa un día para ver o editar sus tareas, energía y notas.</p>
+
+        <h3>🏠 Hogar y Recuerda</h3>
+        <ul>
+          <li><strong>Recuerda hacer:</strong> chuleta personal. Pulsa “→ Hoy” para pasar cualquiera al día.</li>
+          <li><strong>Tareas domésticas por área:</strong> Cocina, Baño, Habitación, Colada y Compras. Puedes marcar “Versión mínima” para días justos.</li>
+        </ul>
+
+        <h3>📤 Exportar</h3>
+        <ul>
+          <li><strong>Descargar JSON:</strong> copia completa de todos tus datos.</li>
+          <li><strong>Importar JSON:</strong> restaura esa copia en otro dispositivo.</li>
+          <li><strong>Descargar CSV:</strong> resumen diario para llevar a tu terapeuta.</li>
+          <li><strong>Exportar citas (.ics):</strong> para el calendario del móvil.</li>
+          <li><strong>Borrar todo:</strong> elimina los datos de este navegador.</li>
+        </ul>
+
+        <h3>💚 Consejos del día a día</h3>
+        <div class="tip"><strong>1. Empieza por la energía, no por las tareas.</strong> Si estás en 1–4, no hace falta cumplir.</div>
+        <div class="tip"><strong>2. Menos es más.</strong> Dos o tres tareas al día ya es mucho.</div>
+        <div class="tip"><strong>3. Usa “→ Mañana” sin culpa.</strong> Es flexibilidad, no fracaso.</div>
+        <div class="tip"><strong>4. Anota aunque sea una línea.</strong> Con el tiempo verás patrones.</div>
+        <div class="tip"><strong>5. Días de sobrecarga.</strong> Activa <kbd>🌙 Calma</kbd>, baja el tamaño con <kbd>A-</kbd> y usa solo Diario.</div>
+        <div class="tip"><strong>6. Días con más energía.</strong> Aprovecha para ordenar Hogar o adelantar una doméstica.</div>
+        <div class="tip"><strong>7. Copia de seguridad una vez al mes.</strong> Exportar → Descargar JSON.</div>
+        <div class="tip"><strong>8. Compártelo con tu terapeuta.</strong> El CSV diario sirve como apoyo visual en sesión.</div>
+
+        <div class="cajita"><strong>Recuerda:</strong> esta app no sustituye atención médica ni psicológica.</div>
+      </div>
+    </div>
+  </section>
 </main>
 
-<!-- BARRA DE PESTAÑAS INFERIOR FIJA -->
+<!-- BARRA DE PESTAÑAS INFERIOR FIJA (6 columnas con Ayuda) -->
 <nav class="tabs" role="tablist" aria-label="Secciones">
   <button class="tab active" data-tab="diario" role="tab" aria-selected="true">
     <span class="tab-icon" aria-hidden="true">☀️</span>
@@ -905,85 +956,17 @@
     <span class="tab-icon" aria-hidden="true">📤</span>
     <span class="tab-text">Exportar</span>
   </button>
+  <button class="tab" data-tab="ayuda" role="tab" aria-selected="false">
+    <span class="tab-icon" aria-hidden="true">❓</span>
+    <span class="tab-text">Ayuda</span>
+  </button>
 </nav>
-
-<!-- MODAL DE AYUDA -->
-<div class="modal-ayuda" id="modalAyuda" role="dialog" aria-modal="true" aria-labelledby="tituloAyuda" onclick="if(event.target===this)cerrarAyuda()">
-  <div class="modal-ayuda-panel">
-    <div class="modal-ayuda-head">
-      <h2 id="tituloAyuda">❓ Cómo usar Mi Refugio</h2>
-      <button type="button" class="modal-ayuda-cerrar" onclick="cerrarAyuda()" aria-label="Cerrar ayuda">✕ Cerrar</button>
-    </div>
-    <div class="modal-ayuda-body">
-
-      <h3>🌟 ¿Qué es Mi Refugio?</h3>
-      <p>Es tu cuaderno amable de autocuidado diario. No es una app de productividad ni un examen: es una herramienta para mirar cómo estás, anotar lo importante y sostener el día sin presión. Todo se guarda solo en tu móvil.</p>
-
-      <h3>☀️ Pestaña Diario</h3>
-      <ul>
-        <li><strong>Pilas de energía:</strong> 1 (agotado) → 10 (con chispa). Pulsa la pila que mejor te represente. Si marcas 4 o menos, aparece un aviso suave.</li>
-        <li><strong>💧 Beber agua:</strong> pulsa cada vaso que te tomes.</li>
-        <li><strong>🍽️ Comidas:</strong> marca desayuno, almuerzo, comida, merienda y cena según lo hagas.</li>
-        <li><strong>Cómo me siento / Foco / Notas / Dificultades:</strong> anota lo que necesites, sin filtro.</li>
-        <li><strong>Tareas y citas:</strong> añade con hora (van al cuadrante) o sin hora (van a “Pendientes”).</li>
-        <li><strong>Cuadrante de horas:</strong> solo muestra las horas con algo. Pulsa el botón para ver todas las franjas (07:00–22:00).</li>
-      </ul>
-
-      <h3>🔔 Avisos de citas</h3>
-      <p>Puedes activar notificaciones del sistema para que te avisen <strong>10 minutos antes</strong> de cada cita con hora. Pulsa <em>“Activar avisos”</em> en la tarjeta de Tareas y citas.</p>
-      <ul>
-        <li>Aparece un aviso del móvil con el nombre de la cita y el texto “en 10 minutos”.</li>
-        <li>Se lanza una sola vez por cita (no se repite).</li>
-        <li>Si el móvil estaba bloqueado o la app cerrada, verás el aviso la próxima vez que la abras.</li>
-        <li>Si no lo quieres, no actives el permiso: la app sigue funcionando igual.</li>
-      </ul>
-
-      <h3>🗓️ Pestaña Semanal</h3>
-      <p>Vista de lunes a viernes, con prioridades de la semana y días como columnas. Todo lo que marques aquí se sincroniza con Diario y Mensual.</p>
-
-      <h3>📅 Pestaña Mensual</h3>
-      <p>Calendario real del mes. Pulsa un día para ver o editar sus tareas, energía y notas.</p>
-
-      <h3>🏠 Hogar y Recuerda</h3>
-      <ul>
-        <li><strong>Recuerda hacer:</strong> chuleta personal. Pulsa “→ Hoy” para pasar cualquiera al día.</li>
-        <li><strong>Tareas domésticas por área:</strong> Cocina, Baño, Habitación, Colada y Compras. Puedes marcar “Versión mínima” para días justos.</li>
-      </ul>
-
-      <h3>📤 Exportar</h3>
-      <ul>
-        <li><strong>Descargar JSON:</strong> copia completa de todos tus datos.</li>
-        <li><strong>Importar JSON:</strong> restaura esa copia en otro dispositivo.</li>
-        <li><strong>Descargar CSV:</strong> resumen diario para llevar a tu terapeuta.</li>
-        <li><strong>Borrar todo:</strong> elimina los datos de este navegador.</li>
-      </ul>
-
-      <h3>💚 Consejos del día a día</h3>
-
-      <div class="tip"><strong>1. Empieza por la energía, no por las tareas.</strong> Si estás en 1–4, no hace falta cumplir. Un foco amable o la versión mínima basta.</div>
-      <div class="tip"><strong>2. Menos es más.</strong> Dos o tres tareas al día ya es mucho.</div>
-      <div class="tip"><strong>3. Usa “→ Mañana” sin culpa.</strong> Es flexibilidad, no fracaso.</div>
-      <div class="tip"><strong>4. Anota aunque sea una línea.</strong> Con el tiempo verás patrones.</div>
-      <div class="tip"><strong>5. Días de sobrecarga.</strong> Activa <kbd>🌙 Calma</kbd>, baja el tamaño con <kbd>A-</kbd> y usa solo Diario.</div>
-      <div class="tip"><strong>6. Días con más energía.</strong> Aprovecha para ordenar Hogar o adelantar una doméstica.</div>
-      <div class="tip"><strong>7. Copia de seguridad una vez al mes.</strong> Exportar → Descargar JSON y guárdalo fuera del móvil.</div>
-      <div class="tip"><strong>8. Compártelo con tu terapeuta.</strong> El CSV diario sirve como apoyo visual en sesión.</div>
-
-      <div class="cajita"><strong>Recuerda:</strong> esta app no sustituye atención médica ni psicológica. Es una herramienta personal de apoyo y registro.</div>
-
-    </div>
-    <div class="modal-ayuda-foot">
-      <button type="button" onclick="cerrarAyuda()">Cerrar y volver</button>
-    </div>
-  </div>
-</div>
 
 <script>
 const TOTAL_VASOS = 6;
 const NOMBRES_COMIDAS = ['Desayuno', 'Almuerzo', 'Comida', 'Merienda', 'Cena'];
 const ESCALAS = [90, 100, 115, 130, 150];
 let escalaIdx = 1;
-const AVISO_MINUTOS = 10;
 
 let cuadranteExpandido = false;
 try { cuadranteExpandido = localStorage.getItem('cuadranteExpandido') === '1'; } catch(e){}
@@ -1163,221 +1146,155 @@ document.querySelectorAll('.tab').forEach(t=>{
   };
 });
 
-/* ---------- AYUDA (MODAL) ---------- */
-function abrirAyuda(){
-  const modal = document.getElementById('modalAyuda');
-  if(!modal) return;
-  modal.classList.add('abierto');
-  document.body.classList.add('modal-abierto');
-  const body = modal.querySelector('.modal-ayuda-body');
-  if(body) body.scrollTop = 0;
+/* ---------- CALENDARIO (.ics) ---------- */
+function icsEscape(str){
+  return String(str || '')
+    .replace(/\\/g, '\\\\')
+    .replace(/\n/g, '\\n')
+    .replace(/,/g, '\\,')
+    .replace(/;/g, '\\;');
 }
-function cerrarAyuda(){
-  const modal = document.getElementById('modalAyuda');
-  if(!modal) return;
-  modal.classList.remove('abierto');
-  document.body.classList.remove('modal-abierto');
-}
-document.addEventListener('keydown', (e)=>{
-  if(e.key === 'Escape'){
-    const modal = document.getElementById('modalAyuda');
-    if(modal && modal.classList.contains('abierto')) cerrarAyuda();
+function icsFold(line){
+  if(line.length <= 74) return line;
+  let out = line.slice(0, 74);
+  let rest = line.slice(74);
+  while(rest.length > 73){
+    out += '\r\n ' + rest.slice(0, 73);
+    rest = rest.slice(73);
   }
-});
+  if(rest.length) out += '\r\n ' + rest;
+  return out;
+}
+function fechaICS(fecha, hora){
+  const [y,m,d] = fecha.split('-').map(Number);
+  const [hh,mm] = (hora || '09:00').split(':').map(Number);
+  return {
+    y, m, d,
+    hh: Number.isNaN(hh) ? 9 : hh,
+    mm: Number.isNaN(mm) ? 0 : mm
+  };
+}
+function pad2(n){ return String(n).padStart(2,'0'); }
 
-/* ---------- NOTIFICACIONES DE CITAS ---------- */
-function notificacionesSoportadas(){
-  return 'Notification' in window && 'serviceWorker' in navigator;
-}
-function estadoPermisoNotif(){
-  if(!notificacionesSoportadas()) return 'no-soportado';
-  return Notification.permission;
-}
-function esPWAInstalada(){
-  return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
-      || window.navigator.standalone === true;
-}
-function actualizarBannerAvisos(){
-  const banner = document.getElementById('avisoCitasBanner');
-  const estado = document.getElementById('avisoCitasEstado');
-  const btn = document.getElementById('btnAvisosCitas');
-  if(!banner || !estado || !btn) return;
+function buildVEvent(fecha, tarea, uidSuffix){
+  const {y,m,d,hh,mm} = fechaICS(fecha, tarea.hora);
+  const dtStart = `${y}${pad2(m)}${pad2(d)}T${pad2(hh)}${pad2(mm)}00`;
+  let endMin = mm + 30;
+  let endH = hh;
+  if(endMin >= 60){ endMin -= 60; endH += 1; }
+  if(endH >= 24){ endH -= 24; }
+  const dtEnd = `${y}${pad2(m)}${pad2(d)}T${pad2(endH)}${pad2(endMin)}00`;
+  const dtStamp = new Date().toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z';
+  const uid = `mirefugio-${fecha}-${hh}${mm}-${uidSuffix || Math.random().toString(36).slice(2,8)}@mirefugio`;
 
-  const permiso = estadoPermisoNotif();
-  banner.classList.remove('bloqueado');
+  const titulo = tarea.tipo === 'cita'
+    ? `⏰ ${tarea.texto}`
+    : `📝 ${tarea.texto}`;
 
-  if(permiso === 'granted'){
-    estado.textContent = '🔔 Avisos de citas activos (10 min antes)';
-    btn.textContent = 'Probar aviso';
-    btn.onclick = probarNotificacion;
-  } else if(permiso === 'denied'){
-    estado.textContent = '🔕 Avisos bloqueados en el sistema';
-    btn.textContent = 'Cómo activarlos';
-    btn.onclick = mostrarAyudaBloqueado;
-    banner.classList.add('bloqueado');
-  } else if(permiso === 'default'){
-    estado.textContent = esPWAInstalada()
-      ? '🔔 Avisos de citas: pendiente de permiso'
-      : '🔔 Avisos de citas: sin activar';
-    btn.textContent = 'Activar avisos';
-    btn.onclick = pedirPermisoAvisos;
-  } else {
-    estado.textContent = '⚠️ Este navegador no soporta notificaciones';
-    btn.textContent = 'Ocultar';
-    btn.onclick = ()=>{ banner.style.display = 'none'; };
-    banner.classList.add('bloqueado');
-  }
-}
-function mostrarAyudaBloqueado(){
-  const enPWA = esPWAInstalada();
-  let msg = 'Las notificaciones están bloqueadas para Mi Refugio.\n\n';
-  if(enPWA){
-    msg += 'Como la app está instalada:\n\n';
-    msg += '1. Abre los Ajustes del móvil.\n';
-    msg += '2. Ve a Aplicaciones → Mi Refugio → Notificaciones.\n';
-    msg += '3. Activa "Permitir notificaciones".\n';
-    msg += '4. Vuelve a esta pantalla.\n\n';
-    msg += 'Si no aparece Mi Refugio en Aplicaciones, ábrela primero una vez desde el icono de inicio y vuelve a intentarlo.';
-  } else {
-    msg += 'Toca el icono del candado en la barra de direcciones → Permisos → Notificaciones → Permitir.\n\nDespués recarga la página.';
-  }
-  alert(msg);
-}
-async function pedirPermisoAvisos(){
-  if(!notificacionesSoportadas()){
-    alert('Este navegador no soporta notificaciones del sistema.');
-    return;
-  }
-  try {
-    const res = await Notification.requestPermission();
-    actualizarBannerAvisos();
-
-    if(res === 'granted'){
-      lanzarNotificacion('Avisos activados', 'Te avisaremos 10 minutos antes de tus citas.');
-      revisarCitasProximas();
-      return;
-    }
-
-    if(res === 'default' && esPWAInstalada()){
-      setTimeout(()=>{
-        if(Notification.permission === 'default'){
-          mostrarAyudaBloqueado();
-        } else {
-          actualizarBannerAvisos();
-        }
-      }, 1500);
-    }
-  } catch(e){
-    console.warn('Error pidiendo permiso de notificaciones:', e);
-    if(esPWAInstalada()){
-      mostrarAyudaBloqueado();
-    }
-  }
-}
-function probarNotificacion(){
-  if(estadoPermisoNotif() !== 'granted') return;
-  lanzarNotificacion('Prueba de aviso', 'Así se verá el aviso cuando tengas una cita en 10 minutos.');
+  const lines = [
+    'BEGIN:VEVENT',
+    `UID:${uid}`,
+    `DTSTAMP:${dtStamp}`,
+    `DTSTART:${dtStart}`,
+    `DTEND:${dtEnd}`,
+    `SUMMARY:${icsEscape(titulo)}`,
+    `DESCRIPTION:${icsEscape('Añadido desde Mi Refugio · ' + (tarea.tipo === 'cita' ? 'Cita' : 'Tarea'))}`,
+    'BEGIN:VALARM',
+    'TRIGGER:-PT10M',
+    'ACTION:DISPLAY',
+    `DESCRIPTION:${icsEscape('Aviso: ' + tarea.texto)}`,
+    'END:VALARM',
+    'END:VEVENT'
+  ];
+  return lines.map(icsFold).join('\r\n');
 }
 
-async function lanzarNotificacion(titulo, cuerpo, tag){
-  if(estadoPermisoNotif() !== 'granted') return;
-
-  if('serviceWorker' in navigator){
-    try {
-      const reg = await navigator.serviceWorker.ready;
-      if(reg && reg.active){
-        reg.active.postMessage({
-          type: 'MOSTRAR_AVISO',
-          titulo: titulo,
-          cuerpo: cuerpo,
-          tag: tag || ('mi-refugio-' + Date.now())
-        });
-        return;
-      }
-    } catch(e){
-      console.warn('Fallo notificación vía SW, probando directa:', e);
-    }
-  }
-
-  try {
-    const n = new Notification(titulo, {
-      body: cuerpo,
-      icon: 'icon-192.png',
-      badge: 'icon-192.png',
-      tag: tag || ('mi-refugio-' + Date.now()),
-      renotify: true
-    });
-    n.onclick = ()=>{
-      window.focus();
-      n.close();
-    };
-  } catch(e){
-    console.warn('No se pudo lanzar notificación directa:', e);
-  }
+function buildICS(items){
+  const header = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Mi Refugio//Control diario//ES',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'X-WR-CALNAME:Mi Refugio'
+  ];
+  const eventos = items.map((it, i) => buildVEvent(it.fecha, it.tarea, i));
+  const footer = ['END:VCALENDAR'];
+  return [...header, ...eventos, ...footer].join('\r\n') + '\r\n';
 }
 
-function revisarCitasProximas(){
-  if(estadoPermisoNotif() !== 'granted') return;
-
-  const ahora = new Date();
-  const hoyStr = fechaLocalHoy();
-  const reg = DB.dias && DB.dias[hoyStr];
-  if(!reg || !Array.isArray(reg.tareas)) return;
-
-  const avisosLanzados = (()=>{
-    try { return JSON.parse(localStorage.getItem('avisosLanzados') || '{}'); }
-    catch(e){ return {}; }
-  })();
-
-  let cambios = false;
-
-  reg.tareas.forEach((t, idx)=>{
-    if(t.tipo !== 'cita') return;
-    if(t.hecha) return;
-    if(!t.hora) return;
-    const [hh, mm] = t.hora.split(':').map(Number);
-    if(Number.isNaN(hh) || Number.isNaN(mm)) return;
-
-    const cita = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate(), hh, mm, 0, 0);
-    const diffMin = (cita - ahora) / 60000;
-
-    if(diffMin > AVISO_MINUTOS || diffMin < -1) return;
-
-    const clave = `cita_${hoyStr}_${t.hora}_${t.texto.slice(0,40)}_${idx}`;
-    if(avisosLanzados[clave]) return;
-
-    let cuerpo;
-    if(diffMin > 1) cuerpo = `Faltan ${Math.round(diffMin)} min · ${t.hora} ${t.texto}`;
-    else if(diffMin >= -1) cuerpo = `Ahora mismo · ${t.hora} ${t.texto}`;
-    else cuerpo = `${t.hora} ${t.texto}`;
-
-    lanzarNotificacion('⏰ Cita en 10 min', cuerpo, `cita-${hoyStr}-${idx}`);
-    avisosLanzados[clave] = Date.now();
-    cambios = true;
+function recogerCitasDeFecha(fecha){
+  const reg = DB.dias && DB.dias[fecha];
+  if(!reg || !Array.isArray(reg.tareas)) return [];
+  return reg.tareas
+    .map(t => normalizarItem(t))
+    .filter(t => t.tipo === 'cita' && t.hora && !t.hecha)
+    .map(t => ({ fecha, tarea: t }));
+}
+function recogerCitasDeMes(mes){
+  const items = [];
+  const prefijo = mes + '-';
+  const dias = DB.dias || {};
+  Object.keys(dias).sort().forEach(f => {
+    if(!f.startsWith(prefijo)) return;
+    recogerCitasDeFecha(f).forEach(it => items.push(it));
   });
-
-  if(cambios){
-    try {
-      const hace2Dias = Date.now() - 2 * 24 * 60 * 60 * 1000;
-      for(const k of Object.keys(avisosLanzados)){
-        if(avisosLanzados[k] < hace2Dias) delete avisosLanzados[k];
-      }
-      localStorage.setItem('avisosLanzados', JSON.stringify(avisosLanzados));
-    } catch(e){}
-  }
+  return items;
+}
+function recogerTodasLasCitas(){
+  const items = [];
+  const dias = DB.dias || {};
+  Object.keys(dias).sort().forEach(f => {
+    recogerCitasDeFecha(f).forEach(it => items.push(it));
+  });
+  return items;
 }
 
-setInterval(()=>{ revisarCitasProximas(); }, 30 * 1000);
-document.addEventListener('visibilitychange', ()=>{
-  if(document.visibilityState === 'visible'){
-    actualizarBannerAvisos();
-    revisarCitasProximas();
-  }
-});
-window.addEventListener('load', ()=>{
-  actualizarBannerAvisos();
-  revisarCitasProximas();
-});
+function descargarICS(nombre, contenido){
+  const blob = new Blob([contenido], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = nombre;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+function exportarCitaAlCalendario(fecha, idx){
+  const reg = DB.dias && DB.dias[fecha];
+  if(!reg || !Array.isArray(reg.tareas)) return;
+  const raw = reg.tareas[idx];
+  if(!raw) return;
+  const t = normalizarItem(raw);
+  if(!t.hora) return;
+  const items = [{ fecha, tarea: t }];
+  const ics = buildICS(items);
+  const safe = (t.texto || 'cita').replace(/[^a-zA-Z0-9]+/g,'_').slice(0,30);
+  descargarICS(`mi_refugio_${fecha}_${safe}.ics`, ics);
+  flash();
+}
+
+function exportarCalendarioHoy(){
+  const items = recogerCitasDeFecha(hoy());
+  if(!items.length){ alert('No hay citas con hora pendientes hoy.'); return; }
+  descargarICS(`mi_refugio_citas_${hoy()}.ics`, buildICS(items));
+  flash();
+}
+function exportarCalendarioMes(){
+  const mes = document.getElementById('mesInput').value || hoy().slice(0,7);
+  const items = recogerCitasDeMes(mes);
+  if(!items.length){ alert('No hay citas con hora en ' + mes + '.'); return; }
+  descargarICS(`mi_refugio_citas_${mes}.ics`, buildICS(items));
+  flash();
+}
+function exportarCalendarioTodo(){
+  const items = recogerTodasLasCitas();
+  if(!items.length){ alert('No hay citas con hora guardadas.'); return; }
+  descargarICS(`mi_refugio_todas_citas_${hoy()}.ics`, buildICS(items));
+  flash();
+}
 
 /* ---------- DIARIO ---------- */
 const energyBtns=document.getElementById('energyBtns');
@@ -1398,9 +1315,7 @@ function reiniciarMarcasDiarias(){
   d.agua = 0;
   d.comidas = Array(NOMBRES_COMIDAS.length).fill(false);
   DB.recuerda.forEach(r => { r.hechaHoy = false; });
-  guardar();
-  renderTodo();
-  flash();
+  guardar(); renderTodo(); flash();
 }
 
 function moverTareaAManana(idx){
@@ -1409,15 +1324,11 @@ function moverTareaAManana(idx){
   if(!item) return;
   const fManana = manana();
   diaDe(fManana).tareas.push({
-    texto: item.texto,
-    hecha: false,
-    tipo: item.tipo || 'tarea',
-    hora: item.hora || ''
+    texto: item.texto, hecha: false,
+    tipo: item.tipo || 'tarea', hora: item.hora || ''
   });
   actual.tareas.splice(idx, 1);
-  guardar();
-  renderTodo();
-  flash();
+  guardar(); renderTodo(); flash();
 }
 
 function renderAguaYComidas(d){
@@ -1433,9 +1344,7 @@ function renderAguaYComidas(d){
     btn.setAttribute('aria-label', i <= d.agua ? `Vaso ${i} bebido` : `Marcar vaso ${i}`);
     btn.onclick = ()=>{
       d.agua = (d.agua === i) ? i - 1 : i;
-      guardar();
-      renderAguaYComidas(d);
-      flash();
+      guardar(); renderAguaYComidas(d); flash();
     };
     aguaCont.appendChild(btn);
   }
@@ -1453,9 +1362,7 @@ function renderAguaYComidas(d){
     btn.setAttribute('aria-label', d.comidas[idx] ? `${nombre} registrado` : `Marcar ${nombre}`);
     btn.onclick = ()=>{
       d.comidas[idx] = !d.comidas[idx];
-      guardar();
-      renderAguaYComidas(d);
-      flash();
+      guardar(); renderAguaYComidas(d); flash();
     };
     comidasCont.appendChild(btn);
   });
@@ -1500,7 +1407,8 @@ function renderDiario(){
     vacioTexto: 'No hay tareas sin hora fija. Puedes añadir una arriba o asignarla en una hora del cuadrante.',
     onToggle: (idx)=>{ d.tareas[idx].hecha = !d.tareas[idx].hecha; guardar(); renderTodo(); },
     onDelete: (idx)=>{ d.tareas.splice(idx,1); guardar(); renderTodo(); },
-    onMoveTomorrow: (idx)=>moverTareaAManana(idx)
+    onMoveTomorrow: (idx)=>moverTareaAManana(idx),
+    fecha: hoy()
   });
 
   renderCuadranteHoras(d);
@@ -1584,6 +1492,17 @@ function renderCuadranteHoras(d){
       item.appendChild(cb);
       item.appendChild(txt);
 
+      if(t.tipo === 'cita' && !t.hecha){
+        const btnCal = document.createElement('button');
+        btnCal.type = 'button';
+        btnCal.className = 'btn-mini cal-btn';
+        btnCal.textContent = '📅';
+        btnCal.title = 'Pasar esta cita al calendario del móvil';
+        btnCal.setAttribute('aria-label', `Pasar al calendario: ${t.texto}`);
+        btnCal.onclick = ()=> exportarCitaAlCalendario(hoy(), idx);
+        item.appendChild(btnCal);
+      }
+
       if(!t.hecha){
         const btnMan = document.createElement('button');
         btnMan.type = 'button';
@@ -1614,9 +1533,7 @@ function renderCuadranteHoras(d){
       inp.type = 'text';
       inp.placeholder = `Añadir a las ${horaEtiqueta}...`;
       inp.setAttribute('aria-label', `Añadir tarea a las ${horaEtiqueta}`);
-      inp.onkeydown = (e)=>{
-        if(e.key === 'Enter') addTareaEnHoraHoy(horaEtiqueta, inp);
-      };
+      inp.onkeydown = (e)=>{ if(e.key === 'Enter') addTareaEnHoraHoy(horaEtiqueta, inp); };
       const btn = document.createElement('button');
       btn.textContent = '+';
       btn.title = `Añadir a las ${horaEtiqueta}`;
@@ -1638,27 +1555,19 @@ function addTareaEnHoraHoy(hora, inputEl){
   dia().tareas.push({ texto: v, hecha: false, tipo: 'tarea', hora });
   inputEl.value = '';
   guardar(); renderTodo(); flash();
-  revisarCitasProximas();
 }
-
 function addTareaRapidaHora(){
   const inp = document.getElementById('rapidaTexto');
   const sel = document.getElementById('rapidaHora');
   const v = inp.value.trim();
   const hora = horaValida(sel.value);
-  if(!v || !hora){
-    if(!v) inp.focus();
-    else if(!hora) sel.focus();
-    return;
-  }
+  if(!v || !hora){ if(!v) inp.focus(); else if(!hora) sel.focus(); return; }
   dia().tareas.push({ texto: v, hecha: false, tipo: 'tarea', hora });
-  inp.value = '';
-  sel.value = '';
+  inp.value = ''; sel.value = '';
   guardar(); renderTodo(); flash();
-  revisarCitasProximas();
 }
 
-function renderListaIndices(cont, lista, indices, {vacioTexto, onToggle, onDelete, onMoveTomorrow}){
+function renderListaIndices(cont, lista, indices, {vacioTexto, onToggle, onDelete, onMoveTomorrow, fecha}){
   cont.innerHTML='';
   if(!indices.length){
     cont.innerHTML=`<p class="muted">${esc(vacioTexto)}</p>`;
@@ -1692,6 +1601,17 @@ function renderListaIndices(cont, lista, indices, {vacioTexto, onToggle, onDelet
       div.appendChild(hora);
     }
     div.appendChild(span);
+
+    if(fecha && t.tipo === 'cita' && t.hora && !t.hecha){
+      const btnCal = document.createElement('button');
+      btnCal.type = 'button';
+      btnCal.className = 'btn-mini cal-btn';
+      btnCal.textContent = '📅';
+      btnCal.title = 'Pasar esta cita al calendario del móvil';
+      btnCal.setAttribute('aria-label', `Pasar al calendario: ${t.texto}`);
+      btnCal.onclick = ()=> exportarCitaAlCalendario(fecha, idx);
+      div.appendChild(btnCal);
+    }
 
     if(onMoveTomorrow && !t.hecha){
       const btnMan = document.createElement('button');
@@ -1730,7 +1650,6 @@ function addTareaHoy(){
   inp.value='';
   document.getElementById('horaHoy').value='';
   guardar(); renderTodo(); flash();
-  if(tipo === 'cita' && hora) revisarCitasProximas();
 }
 
 ['estado','focoDia','notasDia','dificultades'].forEach(id=>{
@@ -1785,6 +1704,17 @@ function renderSemana(){
         txt.textContent=(t.hora?`${t.hora} `:'')+t.texto;
         item.appendChild(cb);
         item.appendChild(txt);
+        if(t.tipo==='cita' && t.hora && !t.hecha){
+          const btnCal = document.createElement('button');
+          btnCal.type='button';
+          btnCal.className='btn-mini cal-btn';
+          btnCal.textContent='📅';
+          btnCal.title='Pasar al calendario';
+          btnCal.style.padding='2px 6px';
+          btnCal.style.fontSize='.7rem';
+          btnCal.onclick=()=>exportarCitaAlCalendario(f, idx);
+          item.appendChild(btnCal);
+        }
         col.appendChild(item);
       });
     } else {
@@ -1823,7 +1753,6 @@ function addTareaSemanal(){
   inp.value='';
   guardar(); renderTodo(); flash();
 }
-
 function addTareaEnFecha(f, inputEl){
   const v=inputEl.value.trim();
   if(!v) return;
@@ -1920,7 +1849,8 @@ function renderPanelDiaMes(f){
   renderListaEnContenedor(document.getElementById('listaDiaSeleccionado'), d.tareas, {
     vacioTexto: 'Este día no tiene tareas ni citas registradas todavía.',
     onToggle: (idx)=>{ d.tareas[idx].hecha = !d.tareas[idx].hecha; guardar(); renderTodo(); },
-    onDelete: (idx)=>{ d.tareas.splice(idx,1); guardar(); renderTodo(); }
+    onDelete: (idx)=>{ d.tareas.splice(idx,1); guardar(); renderTodo(); },
+    fecha: f
   });
 }
 
@@ -1932,9 +1862,7 @@ function addTareaDiaMes(f){
   if(!v) return;
   diaDe(f).tareas.push({texto:v, hecha:false, tipo, hora});
   guardar(); renderTodo(); flash();
-  if(f === hoy()) revisarCitasProximas();
 }
-
 function addTareaMensual(){
   const mes=document.getElementById('mesInput').value || hoy().slice(0,7);
   const inp=document.getElementById('nuevaTareaMes');
@@ -2080,7 +2008,6 @@ function addRecuerda(){
   inp.value = '';
   guardar(); renderHogar(); flash();
 }
-
 function addDomestica(){
   asegurarHogar();
   const inp = document.getElementById('nuevaDomestica');
@@ -2116,7 +2043,6 @@ function abrirImportJSON(){
 
 function sanearDBImportada(p){
   const out = { dias:{}, semanas:{}, meses:{}, recuerda:[], domesticas:[] };
-
   if(p.dias && typeof p.dias === 'object'){
     for(const [k,v] of Object.entries(p.dias)){
       if(!/^\d{4}-\d{2}-\d{2}$/.test(k)) continue;
@@ -2135,7 +2061,6 @@ function sanearDBImportada(p){
       };
     }
   }
-
   if(p.semanas && typeof p.semanas === 'object'){
     for(const [k,v] of Object.entries(p.semanas)){
       if(!/^\d{4}-\d{2}-\d{2}$/.test(k)) continue;
@@ -2147,7 +2072,6 @@ function sanearDBImportada(p){
       };
     }
   }
-
   if(p.meses && typeof p.meses === 'object'){
     for(const [k,v] of Object.entries(p.meses)){
       if(!/^\d{4}-\d{2}$/.test(k)) continue;
@@ -2159,14 +2083,12 @@ function sanearDBImportada(p){
       };
     }
   }
-
   if(Array.isArray(p.recuerda)){
     out.recuerda = p.recuerda
       .filter(r => r && typeof r === 'object')
       .map(r => ({ texto: String(r.texto || ''), hechaHoy: Boolean(r.hechaHoy) }))
       .filter(r => r.texto.trim().length > 0);
   }
-
   if(Array.isArray(p.domesticas)){
     out.domesticas = p.domesticas
       .filter(d => d && typeof d === 'object')
@@ -2177,7 +2099,6 @@ function sanearDBImportada(p){
       }))
       .filter(d => d.texto.trim().length > 0);
   }
-
   return out;
 }
 
@@ -2205,7 +2126,6 @@ function importarJSON(event){
       guardar();
       renderTodo();
       flash();
-      revisarCitasProximas();
       if(estadoEl) estadoEl.innerHTML = `<span class="saved">✓ Copia restaurada desde "${esc(file.name)}".</span>`;
     } catch (err) {
       if(estadoEl) estadoEl.innerHTML = '<span style="color:var(--bad)">✕ No se pudo leer el archivo. Asegúrate de elegir un JSON válido de Mi Refugio.</span>';
@@ -2216,6 +2136,7 @@ function importarJSON(event){
   };
   reader.readAsText(file);
 }
+
 function exportCSV(){
   let csv='fecha,energia,agua_vasos,comidas_hechas,estado,foco,tareas_hechas,tareas_total,dificultades\n';
   Object.keys(DB.dias||{}).sort().forEach(f=>{
@@ -2294,14 +2215,13 @@ rellenarSelectHoras(document.getElementById('rapidaHora'));
 aplicarPaleta();
 aplicarCalma();
 renderTodo();
-actualizarBannerAvisos();
 
 /* ---------- PWA: registro SW + botón instalar ---------- */
 (function initPWA() {
   let eventoInstalar = null;
   const tools = document.querySelector('header .tools');
   const btnInstalar = document.createElement('button');
-  btnInstalar.textContent = '📲 Instalar';
+  btnInstalar.textContent = '📲';
   btnInstalar.title = 'Instalar Mi Refugio en este dispositivo';
   btnInstalar.setAttribute('aria-label', 'Instalar Mi Refugio en este dispositivo');
   btnInstalar.style.display = 'none';
