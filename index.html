@@ -69,9 +69,52 @@
   textarea{min-height:70px; resize:vertical}
   .row{display:flex; gap:12px; flex-wrap:wrap}
   .row > div{flex:1; min-width:150px}
-  .energy{display:flex; gap:6px; margin-top:6px; flex-wrap:wrap}
-  .energy button{width:38px; height:38px; border-radius:50%; padding:0; font-weight:600; background:#F0ECE5; flex-shrink:0}
-  .energy button.sel{background:var(--accent); color:#fff}
+
+  /* ---------- ENERGÍA (PILAS) ---------- */
+  .energy{
+    display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; align-items:center;
+  }
+  .energy button{
+    width:26px; height:42px; padding:0; border-radius:7px;
+    background:#F2F0EB; border:1px solid var(--line);
+    box-shadow:none; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    transition:transform .12s, background .15s, border-color .15s;
+    position:relative;
+  }
+  .energy button::before{
+    content:'';
+    position:absolute; top:-4px; left:50%; transform:translateX(-50%);
+    width:10px; height:4px; border-radius:2px 2px 0 0;
+    background:var(--line);
+    transition:background .15s;
+  }
+  .energy button .pila-fill{
+    width:100%; height:100%; border-radius:6px;
+    background:#E5E1DA;
+    transition:background .18s, height .18s;
+  }
+  .energy button.sel{
+    background:#E2F1E8; border-color:#9ED0B2;
+    transform:scale(1.05);
+  }
+  .energy button.sel::before{ background:#8FB79B; }
+  .energy button.sel .pila-fill{
+    background:linear-gradient(180deg,#8FB79B,#6FA382);
+  }
+  .energy button.sel.nivel-bajo{
+    background:#F4F8F1; border-color:#B5D5A8;
+  }
+  .energy button.sel.nivel-bajo .pila-fill{
+    background:linear-gradient(180deg,#B5D5A8,#9DBE8F);
+  }
+  .energy button.sel.nivel-medio{
+    background:#E8F4EC; border-color:#9ED0B2;
+  }
+  .energy button.sel.nivel-alto{
+    background:#DCF0E2; border-color:#7FBE98;
+  }
+
   .aviso-baja{margin-top:10px; padding:10px 12px; border-radius:12px; background:#FAF6EE;
     border:1px solid #E8DEC8; font-size:.83rem; color:#574D3C; display:none}
 
@@ -255,8 +298,9 @@
     .agua-btn{ width: 40px; height: 40px; font-size: 1.1rem; }
     .comida-btn{ padding: 6px 9px; font-size: .78rem; }
 
-    .energy{ gap: 4px; }
-    .energy button{ width: 34px; height: 34px; font-size: .8rem; }
+    .energy{ gap: 5px; }
+    .energy button{ width: 22px; height: 38px; }
+    .energy button::before{ width: 8px; height: 3px; top: -3px; }
 
     .addtask{ gap: 6px; }
     .addtask input[type=text]{ flex: 1 1 100%; min-width: 0; }
@@ -317,7 +361,7 @@
     .tools button{ font-size: .72rem; padding: 6px 4px; }
     .tab{ font-size: .75rem; padding: 7px 10px; }
     .agua-btn{ width: 36px; height: 36px; }
-    .energy button{ width: 30px; height: 30px; font-size: .75rem; }
+    .energy button{ width: 19px; height: 34px; }
   }
 </style>
 </head>
@@ -719,8 +763,11 @@ document.querySelectorAll('.tab').forEach(t=>{
 const energyBtns=document.getElementById('energyBtns');
 for(let i=1;i<=10;i++){
   const b=document.createElement('button');
-  b.textContent=i;
+  b.type = 'button';
+  b.dataset.nivel = i;
   b.setAttribute('aria-label', `Nivel de energía ${i} de 10`);
+  b.title = `Energía ${i}/10`;
+  b.innerHTML = '<span class="pila-fill"></span>';
   b.onclick=()=>{ dia().energia=i; guardar(); renderTodo(); flash(); };
   energyBtns.appendChild(b);
 }
@@ -797,7 +844,19 @@ function renderAguaYComidas(d){
 function renderDiario(){
   const d=dia();
   document.getElementById('fechaHoy').textContent=fmt(hoy());
-  [...energyBtns.children].forEach((b,i)=>b.classList.toggle('sel', (i+1)===d.energia));
+
+  [...energyBtns.children].forEach((b,i)=>{
+    const nivel = i + 1;
+    const activo = nivel <= d.energia;
+    b.classList.toggle('sel', activo);
+    b.classList.remove('nivel-bajo','nivel-medio','nivel-alto');
+    if(activo){
+      if(nivel <= 3) b.classList.add('nivel-bajo');
+      else if(nivel <= 6) b.classList.add('nivel-medio');
+      else b.classList.add('nivel-alto');
+    }
+  });
+
   document.getElementById('avisoBaja').style.display = d.energia <= 4 ? 'block' : 'none';
   renderAguaYComidas(d);
   document.getElementById('estado').value=d.estado;
