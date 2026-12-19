@@ -23,12 +23,14 @@
     --bg:#F7F4EF; --card:#FFFFFF; --txt:#3A3A3A; --soft:#6B6B6B;
     --accent:#A8C6B4; --accent2:#E8C9D6; --accent3:#CFC3E3;
     --line:#E6E0D8; --ok:#8FB79B; --warn:#E8B98A; --bad:#D99C9C;
+    --escala: 1;
   }
   *{box-sizing:border-box}
   html, body{ overflow-x:hidden; color-scheme: only light; }
   html{
     background:#F7F4EF !important;
     color:#3A3A3A !important;
+    font-size: 100%;
   }
   body{
     margin:0; font-family:'Segoe UI',Tahoma,sans-serif; background:var(--bg);
@@ -47,7 +49,19 @@
   }
   header h1{font-size:1.25rem; margin:0; font-weight:600; letter-spacing:.3px; line-height:1.2; min-width:0}
   .cat{width:64px; height:64px; flex-shrink:0}
-  .tools{margin-left:auto; display:flex; gap:8px; flex-wrap:wrap}
+  .tools{margin-left:auto; display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+  .font-controls{
+    display:flex; gap:4px; background:rgba(255,255,255,.25);
+    padding:4px; border-radius:12px; align-items:center;
+  }
+  .font-controls button{
+    padding:6px 10px; min-height:34px; font-weight:700; font-size:.85rem;
+    background:#fff; color:var(--txt); border-radius:9px; box-shadow:none;
+  }
+  .font-controls .font-label{
+    font-size:.75rem; color:#fff; font-weight:600; padding:0 4px; min-width:38px; text-align:center;
+  }
+
   button{font-family:inherit; cursor:pointer; border:none; border-radius:12px; padding:8px 14px;
     background:#fff; color:var(--txt); font-size:.85rem; box-shadow:0 2px 6px rgba(0,0,0,.08);}
   button:hover{filter:brightness(.97)}
@@ -227,6 +241,36 @@
   .panel-dia{margin-top:14px; padding:14px; border-radius:12px; background:#FAF8F5; border:1px solid var(--line)}
 
   /* ============================================================
+     ESCALAS DE TAMAÑO (A- / A+)
+     Aplican zoom real al contenido para vista cansada
+     ============================================================ */
+  html[data-escala="1"]{ font-size: 90%; }
+  html[data-escala="2"]{ font-size: 100%; }
+  html[data-escala="3"]{ font-size: 115%; }
+  html[data-escala="4"]{ font-size: 130%; }
+  html[data-escala="5"]{ font-size: 150%; }
+
+  /* En escalas grandes, adaptamos anchos fijos de pilas/vasos para que crezcan */
+  html[data-escala="4"] .energy button,
+  html[data-escala="5"] .energy button{ width: 1.7rem; height: 2.8rem; }
+  html[data-escala="4"] .energy button::before,
+  html[data-escala="5"] .energy button::before{ width: .7rem; height: .25rem; top: -.25rem; }
+
+  html[data-escala="4"] .agua-btn,
+  html[data-escala="5"] .agua-btn{ width: 3rem; height: 3rem; font-size: 1.4rem; }
+
+  html[data-escala="4"] .cat,
+  html[data-escala="5"] .cat{ width: 3.2rem; height: 3.2rem; }
+
+  /* En escalas muy grandes, evitamos que el header o tabs se partan feo */
+  html[data-escala="4"] header,
+  html[data-escala="5"] header{ gap: 10px; padding: 12px 14px; }
+  html[data-escala="4"] .tools,
+  html[data-escala="5"] .tools{ width: 100%; margin-left: 0; }
+  html[data-escala="4"] .font-controls,
+  html[data-escala="5"] .font-controls{ flex: 1 1 auto; justify-content: center; }
+
+  /* ============================================================
      RESPONSIVE — ESCRITORIO / TABLET / MÓVIL
      ============================================================ */
 
@@ -264,15 +308,27 @@
     .tools{
       margin-left: 0;
       width: 100%;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      display: flex;
+      flex-direction: column;
       gap: 6px;
     }
-    .tools button{
+    .font-controls{
       width: 100%;
-      padding: 7px 6px;
-      font-size: .78rem;
-      min-height: 36px;
+      justify-content: space-between;
+    }
+    .font-controls button{
+      flex: 1;
+      min-height: 38px;
+      font-size: .95rem;
+    }
+    .tools > button{
+      width: 100%;
+      padding: 8px 6px;
+      font-size: .82rem;
+      min-height: 38px;
+    }
+    .tools > button:not(.font-controls button){
+      width: 100%;
     }
 
     .tabs{
@@ -318,7 +374,6 @@
     .btn-mini{ padding: 5px 8px; font-size: .74rem; }
     .del{ padding: 4px 6px; }
 
-    /* Cuadrante de horas en móvil */
     .franja{
       grid-template-columns: 56px 1fr;
       gap: 6px;
@@ -332,7 +387,6 @@
     .slot-add input{ flex: 1; width: auto; min-width: 0; }
     .slot-add button{ flex-shrink: 0; }
 
-    /* Calendario mensual compacto */
     .cal{ gap: 3px; }
     .cal .cab{ font-size: .7rem; padding: 2px 0; }
     .cal .celda{
@@ -346,7 +400,6 @@
     .cal .tarea-mini{ font-size: .62rem; padding: 1px 3px; border-radius: 4px; }
     .cal .mas{ font-size: .6rem; }
 
-    /* Semana L-V en 1 columna */
     .semana-lv{ grid-template-columns: 1fr; gap: 8px; }
     .dia-col{ padding: 8px 10px; }
 
@@ -354,7 +407,6 @@
     .filtro-bar{ gap: 4px; }
     .filtro-btn{ padding: 5px 9px; font-size: .74rem; }
 
-    /* Evita zoom automático en iOS */
     input[type=text], input[type=date], input[type=month], input[type=time], textarea, select{
       font-size: 16px;
       padding: 8px 10px;
@@ -364,7 +416,7 @@
 
   @media (max-width: 380px){
     header h1{ font-size: .95rem; }
-    .tools button{ font-size: .72rem; padding: 6px 4px; }
+    .tools button{ font-size: .75rem; padding: 6px 6px; }
     .tab{ font-size: .75rem; padding: 7px 10px; }
     .agua-btn{ width: 36px; height: 36px; }
     .energy button{ width: 19px; height: 34px; }
@@ -388,6 +440,11 @@
   </svg>
   <h1>Mi Refugio · Control diario</h1>
   <div class="tools">
+    <div class="font-controls" role="group" aria-label="Tamaño de letra">
+      <button type="button" id="btnMenosTexto" onclick="cambiarEscala(-1)" aria-label="Reducir tamaño de letra">A-</button>
+      <span class="font-label" id="escalaLabel">100%</span>
+      <button type="button" id="btnMasTexto" onclick="cambiarEscala(+1)" aria-label="Aumentar tamaño de letra">A+</button>
+    </div>
     <button id="btnPaleta" onclick="cambiarPaleta()" aria-label="Cambiar paleta de colores">🎨 Paleta</button>
     <button id="btnCalma" onclick="toggleCalma()" aria-label="Activar o desactivar modo calma">🌙 Calma</button>
   </div>
@@ -609,6 +666,8 @@
 <script>
 const TOTAL_VASOS = 6;
 const NOMBRES_COMIDAS = ['Desayuno', 'Almuerzo', 'Comida', 'Merienda', 'Cena'];
+const ESCALAS = [90, 100, 115, 130, 150];
+let escalaIdx = 1;
 
 /* ---------- FECHAS ---------- */
 function fechaLocalHoy(){
@@ -634,7 +693,7 @@ function lunesDe(fecha){
   return addDias(fecha, -day);
 }
 
-/* Helper escape HTML para evitar XSS en innerHTML */
+/* Helper escape HTML */
 function esc(s){
   return String(s ?? '').replace(/[&<>"']/g, (c)=>({
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
@@ -657,6 +716,26 @@ function rellenarSelectHoras(selectEl){
     opt.textContent = `${hh}:00`;
     selectEl.appendChild(opt);
   }
+}
+
+/* ---------- ESCALA DE TEXTO ---------- */
+function aplicarEscala(){
+  const nivel = Math.max(1, Math.min(5, escalaIdx));
+  escalaIdx = nivel;
+  document.documentElement.setAttribute('data-escala', String(nivel));
+  document.documentElement.style.fontSize = `${ESCALAS[nivel-1]}%`;
+  const lbl = document.getElementById('escalaLabel');
+  if(lbl) lbl.textContent = `${ESCALAS[nivel-1]}%`;
+  const btnMenos = document.getElementById('btnMenosTexto');
+  const btnMas = document.getElementById('btnMasTexto');
+  if(btnMenos) btnMenos.disabled = nivel <= 1;
+  if(btnMas) btnMas.disabled = nivel >= 5;
+}
+function cambiarEscala(delta){
+  escalaIdx = Math.max(1, Math.min(5, escalaIdx + delta));
+  try { localStorage.setItem('escala', String(escalaIdx)); } catch(e){}
+  aplicarEscala();
+  flash();
 }
 
 /* ---------- ESTADO ---------- */
@@ -1609,6 +1688,11 @@ function flash(){
 }
 
 /* ---------- INICIO ---------- */
+try {
+  const e = parseInt(localStorage.getItem('escala') || '2', 10);
+  if(!Number.isNaN(e) && e >= 1 && e <= 5) escalaIdx = e;
+} catch(err){}
+aplicarEscala();
 rellenarSelectHoras(document.getElementById('horaHoy'));
 aplicarPaleta();
 aplicarCalma();
