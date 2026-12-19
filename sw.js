@@ -1,4 +1,4 @@
-const CACHE = 'mi-refugio-v8';
+const CACHE = 'mi-refugio-v9';
 const ASSETS = [
   './',
   './index.html',
@@ -38,42 +38,6 @@ self.addEventListener('fetch', (e) => {
         return res;
       }).catch(() => cached || caches.match('./index.html'));
       return cached || network;
-    })
-  );
-});
-
-/* ---------- NOTIFICACIONES EN PWA ---------- */
-
-// El SW recibe el aviso y muestra la notificación real del sistema
-self.addEventListener('message', (event) => {
-  const data = event.data || {};
-  if (data.type === 'MOSTRAR_AVISO') {
-    const titulo = data.titulo || 'Mi Refugio';
-    const cuerpo = data.cuerpo || '';
-    const tag = data.tag || 'mi-refugio';
-    event.waitUntil(
-      self.registration.showNotification(titulo, {
-        body: cuerpo,
-        icon: './icon-192.png',
-        badge: './icon-192.png',
-        tag: tag,
-        renotify: true,
-        vibrate: [200, 80, 200],
-        data: { url: './index.html' }
-      })
-    );
-  }
-});
-
-// Al pulsar la notificación, abre/enfoca la app
-self.addEventListener('notificationclick', (event) => {
-  event.notification.close();
-  event.waitUntil(
-    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
-      for (const client of clients) {
-        if ('focus' in client) return client.focus();
-      }
-      if (self.clients.openWindow) return self.clients.openWindow('./index.html');
     })
   );
 });
