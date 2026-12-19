@@ -34,11 +34,13 @@
   }
   body{
     margin:0; font-family:'Segoe UI',Tahoma,sans-serif; background:var(--bg);
-    color:var(--txt); line-height:1.5; padding-bottom:60px;
+    color:var(--txt); line-height:1.5;
+    padding-bottom: calc(90px + env(safe-area-inset-bottom));
     transition:background .3s, filter .3s;
     -webkit-text-size-adjust:100%;
   }
   body.calma{ filter:saturate(0.72) brightness(0.97); }
+  body.modal-abierto{ overflow: hidden; }
 
   /* ---------- HEADER ---------- */
   header{
@@ -67,11 +69,46 @@
   button:hover{filter:brightness(.97)}
   button.activo{outline:2px solid var(--txt); outline-offset:2px; font-weight:600}
 
-  /* ---------- TABS ---------- */
-  .tabs{display:flex; gap:6px; padding:14px 22px 0; flex-wrap:wrap; align-items:flex-end}
-  .tab{padding:10px 18px; border-radius:14px 14px 0 0; background:transparent; color:var(--soft);
-    font-size:.9rem; box-shadow:none; border:1px solid transparent; white-space:nowrap}
-  .tab.active{background:var(--card); color:var(--txt); border-color:var(--line); border-bottom:none; font-weight:600}
+  /* ---------- BARRA DE PESTAÑAS INFERIOR FIJA ---------- */
+  .tabs{
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 1000;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    background: rgba(255,255,255,0.97);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -4px 14px rgba(0,0,0,.08);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .tab{
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px;
+    padding: 8px 4px;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--soft);
+    font-size: .7rem;
+    font-weight: 500;
+    line-height: 1.1;
+    box-shadow: none;
+    border: none;
+    white-space: nowrap;
+    min-height: 54px;
+    transition: background .15s, color .15s, transform .1s;
+  }
+  .tab .tab-icon{ font-size: 1.25rem; line-height: 1; }
+  .tab .tab-text{ font-size: .68rem; text-align: center; }
+  .tab.active{
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+  }
+  .tab.active .tab-text{ color: #fff; }
+  .tab:active{ transform: scale(0.96); }
 
   main{padding:16px 22px}
   section{display:none}
@@ -185,8 +222,35 @@
   .filtro-btn{padding:5px 11px; font-size:.78rem; border-radius:999px; background:#F2EFEA; color:var(--soft); box-shadow:none}
   .filtro-btn.activo{background:var(--accent); color:#fff; outline:none}
 
-  /* ---------- CUADRANTE DE HORAS ---------- */
-  .cuadrante{margin-top:12px; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#FDFCFA}
+  /* ---------- CUADRANTE DE HORAS (desplegable) ---------- */
+  .cuadrante-bloque{ margin-top:12px; }
+  .cuadrante-barra{
+    display:flex; justify-content:space-between; align-items:center; gap:8px;
+    margin-bottom:8px; flex-wrap:wrap;
+  }
+  .cuadrante-toggle{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:6px 12px; border-radius:10px;
+    background:#F0ECE5; color:var(--txt);
+    font-size:.8rem; font-weight:600;
+    box-shadow:none; border:1px solid var(--line);
+  }
+  .cuadrante-toggle:hover{ background:#E8E3DA; }
+  .cuadrante-add-rapido{
+    display:flex; gap:6px; align-items:center; flex-wrap:wrap;
+    margin-bottom:8px; padding:8px; border-radius:12px;
+    background:#FAF8F4; border:1px dashed var(--line);
+  }
+  .cuadrante-add-rapido input[type=text]{ flex:2; min-width:140px; font-size:.82rem; padding:7px 9px; }
+  .cuadrante-add-rapido select{ width:auto; min-width:100px; font-size:.82rem; padding:7px 9px; }
+  .cuadrante-add-rapido button{
+    background:var(--accent); color:#fff; padding:7px 12px; font-size:.8rem; white-space:nowrap;
+  }
+  .cuadrante{margin-top:6px; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#FDFCFA}
+  .cuadrante-vacio{
+    padding:14px; text-align:center; font-size:.84rem; color:var(--soft);
+    background:#FAF8F4; border-radius:12px; border:1px dashed var(--line);
+  }
   .franja{display:grid; grid-template-columns:74px 1fr auto; align-items:start; gap:10px;
     padding:8px 12px; border-bottom:1px solid var(--line)}
   .franja:last-child{border-bottom:none}
@@ -240,9 +304,115 @@
 
   .panel-dia{margin-top:14px; padding:14px; border-radius:12px; background:#FAF8F5; border:1px solid var(--line)}
 
+  /* ---------- MODAL DE AYUDA ---------- */
+  .modal-ayuda{
+    position: fixed; inset: 0; z-index: 2000;
+    display: none;
+    align-items: flex-end; justify-content: center;
+    background: rgba(20,20,20,.5);
+    padding: 0;
+  }
+  .modal-ayuda.abierto{ display: flex; }
+  .modal-ayuda-panel{
+    width: 100%;
+    max-width: 720px;
+    max-height: 92vh;
+    background: var(--card);
+    color: var(--txt);
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -8px 30px rgba(0,0,0,.25);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    animation: subir .25s ease-out;
+  }
+  @keyframes subir{
+    from{ transform: translateY(20px); opacity: .6; }
+    to{ transform: translateY(0); opacity: 1; }
+  }
+  .modal-ayuda-head{
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px;
+    background: linear-gradient(90deg, var(--accent), var(--accent3));
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .modal-ayuda-head h2{
+    margin: 0; font-size: 1.05rem; color: #fff; font-weight: 700;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .modal-ayuda-cerrar{
+    background: rgba(255,255,255,.9);
+    color: var(--txt);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: .9rem;
+    box-shadow: none;
+    min-height: 36px;
+  }
+  .modal-ayuda-body{
+    padding: 16px 18px 20px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    flex: 1 1 auto;
+  }
+  .modal-ayuda-body h3{
+    font-size: 1rem;
+    margin: 18px 0 6px;
+    color: var(--txt);
+    font-weight: 700;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .modal-ayuda-body h3:first-child{ margin-top: 0; }
+  .modal-ayuda-body p{ margin: 6px 0; font-size: .92rem; }
+  .modal-ayuda-body ul{
+    margin: 6px 0 10px 18px; padding: 0;
+    font-size: .92rem;
+  }
+  .modal-ayuda-body li{ margin-bottom: 6px; }
+  .modal-ayuda-body .tip{
+    background: #FAF8F4;
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 8px 0 12px;
+    font-size: .9rem;
+  }
+  .modal-ayuda-body .tip strong{ color: var(--txt); }
+  .modal-ayuda-body .cajita{
+    background: #FDFCFA;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin: 8px 0;
+    font-size: .9rem;
+  }
+  .modal-ayuda-body kbd{
+    background: #F0ECE5;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1px 6px;
+    font-family: inherit;
+    font-size: .82rem;
+    font-weight: 600;
+  }
+  .modal-ayuda-foot{
+    padding: 10px 18px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--card);
+    display: flex; justify-content: flex-end; gap: 8px;
+    flex-shrink: 0;
+  }
+  .modal-ayuda-foot button{
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    padding: 10px 18px;
+    min-height: 42px;
+  }
+
   /* ============================================================
      ESCALAS DE TAMAÑO (A- / A+)
-     Aplican zoom real al contenido para vista cansada
      ============================================================ */
   html[data-escala="1"]{ font-size: 90%; }
   html[data-escala="2"]{ font-size: 100%; }
@@ -250,7 +420,6 @@
   html[data-escala="4"]{ font-size: 130%; }
   html[data-escala="5"]{ font-size: 150%; }
 
-  /* En escalas grandes, adaptamos anchos fijos de pilas/vasos para que crezcan */
   html[data-escala="4"] .energy button,
   html[data-escala="5"] .energy button{ width: 1.7rem; height: 2.8rem; }
   html[data-escala="4"] .energy button::before,
@@ -262,7 +431,6 @@
   html[data-escala="4"] .cat,
   html[data-escala="5"] .cat{ width: 3.2rem; height: 3.2rem; }
 
-  /* En escalas muy grandes, evitamos que el header o tabs se partan feo */
   html[data-escala="4"] header,
   html[data-escala="5"] header{ gap: 10px; padding: 12px 14px; }
   html[data-escala="4"] .tools,
@@ -275,12 +443,24 @@
      ============================================================ */
 
   @media (min-width: 900px){
-    .tabs, main { max-width: 1120px; margin-left: auto; margin-right: auto; }
+    main { max-width: 1120px; margin-left: auto; margin-right: auto; }
+    .tabs{
+      max-width: 720px;
+      left: 50%; right: auto;
+      transform: translateX(-50%);
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      box-shadow: 0 -4px 18px rgba(0,0,0,.10);
+    }
+    .modal-ayuda{ align-items: center; padding: 20px; }
+    .modal-ayuda-panel{ border-radius: 20px; max-height: 88vh; }
   }
 
   @media (max-width: 820px){
     header{ padding: 16px 18px; }
-    .tabs, main { padding-left: 18px; padding-right: 18px; }
+    main { padding-left: 18px; padding-right: 18px; }
     .semana-lv{ grid-template-columns: repeat(3, 1fr); }
     .cal .celda{ min-height: 76px; }
   }
@@ -327,25 +507,19 @@
       font-size: .82rem;
       min-height: 38px;
     }
-    .tools > button:not(.font-controls button){
-      width: 100%;
-    }
 
     .tabs{
-      padding: 10px 12px 0;
-      gap: 4px;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
     }
-    .tabs::-webkit-scrollbar{ display: none; }
     .tab{
-      padding: 8px 12px;
-      font-size: .8rem;
-      flex-shrink: 0;
-      border-radius: 12px 12px 0 0;
+      padding: 6px 2px;
+      min-height: 50px;
+      border-radius: 10px;
     }
+    .tab .tab-icon{ font-size: 1.15rem; }
+    .tab .tab-text{ font-size: .62rem; }
 
     main{ padding: 12px 12px 20px; }
     .card{ padding: 14px 12px; border-radius: 14px; }
@@ -368,6 +542,11 @@
     .addtask input[type=text]{ flex: 1 1 100%; min-width: 0; }
     .addtask select, .addtask input[type=time]{ flex: 1 1 calc(50% - 3px); min-width: 0; }
     .addtask button{ flex: 1 1 100%; }
+
+    .cuadrante-add-rapido{ flex-direction: column; align-items: stretch; gap: 6px; }
+    .cuadrante-add-rapido input[type=text],
+    .cuadrante-add-rapido select,
+    .cuadrante-add-rapido button{ width: 100%; min-width: 0; }
 
     .task{ gap: 8px; padding: 8px 4px; }
     .task span.texto-item{ min-width: 0; font-size: .88rem; }
@@ -417,9 +596,10 @@
   @media (max-width: 380px){
     header h1{ font-size: .95rem; }
     .tools button{ font-size: .75rem; padding: 6px 6px; }
-    .tab{ font-size: .75rem; padding: 7px 10px; }
     .agua-btn{ width: 36px; height: 36px; }
     .energy button{ width: 19px; height: 34px; }
+    .tab .tab-icon{ font-size: 1.05rem; }
+    .tab .tab-text{ font-size: .58rem; }
   }
 </style>
 </head>
@@ -447,16 +627,9 @@
     </div>
     <button id="btnPaleta" onclick="cambiarPaleta()" aria-label="Cambiar paleta de colores">🎨 Paleta</button>
     <button id="btnCalma" onclick="toggleCalma()" aria-label="Activar o desactivar modo calma">🌙 Calma</button>
+    <button id="btnAyuda" onclick="abrirAyuda()" aria-label="Abrir ayuda">❓ Ayuda</button>
   </div>
 </header>
-
-<div class="tabs" role="tablist">
-  <button class="tab active" data-tab="diario" role="tab" aria-selected="true">☀️ Diario</button>
-  <button class="tab" data-tab="semanal" role="tab" aria-selected="false">🗓️ Semanal (L-V)</button>
-  <button class="tab" data-tab="mensual" role="tab" aria-selected="false">📅 Mensual</button>
-  <button class="tab" data-tab="hogar" role="tab" aria-selected="false">🏠 Hogar y Recuerda</button>
-  <button class="tab" data-tab="exportar" role="tab" aria-selected="false">📤 Exportar</button>
-</div>
 
 <main>
 
@@ -534,9 +707,27 @@
       <p class="muted" style="margin-top:0">Las tareas con hora fuera de 07:00–22:00 también se muestran aquí.</p>
       <div id="listaTareas"></div>
 
-      <h3 class="sub">Cuadrante de horas (07:00 – 22:00)</h3>
-      <p class="muted" style="margin-top:0">Las tareas o citas con hora quedan fijadas en su franja para saber qué hay previsto o pendiente.</p>
-      <div id="cuadranteHoras" class="cuadrante"></div>
+      <!-- CUADRANTE DE HORAS DESPLEGABLE -->
+      <div class="cuadrante-bloque">
+        <h3 class="sub">Cuadrante de horas (07:00 – 22:00)</h3>
+        <p class="muted" style="margin-top:0">Solo se muestran las horas con algo programado. Pulsa para ver todas.</p>
+
+        <div class="cuadrante-barra">
+          <button type="button" class="cuadrante-toggle" id="btnToggleCuadrante" onclick="toggleCuadrante()">
+            ▾ Mostrar todas las horas
+          </button>
+        </div>
+
+        <div class="cuadrante-add-rapido" id="cuadranteAddRapido">
+          <input type="text" id="rapidaTexto" placeholder="Añadir a una hora concreta..." aria-label="Texto de la tarea rápida">
+          <select id="rapidaHora" aria-label="Hora rápida">
+            <option value="">Hora...</option>
+          </select>
+          <button type="button" onclick="addTareaRapidaHora()">+ Añadir</button>
+        </div>
+
+        <div id="cuadranteHoras" class="cuadrante"></div>
+      </div>
     </div>
 
     <div class="card">
@@ -663,11 +854,147 @@
   </section>
 </main>
 
+<!-- BARRA DE PESTAÑAS INFERIOR FIJA -->
+<nav class="tabs" role="tablist" aria-label="Secciones">
+  <button class="tab active" data-tab="diario" role="tab" aria-selected="true">
+    <span class="tab-icon" aria-hidden="true">☀️</span>
+    <span class="tab-text">Diario</span>
+  </button>
+  <button class="tab" data-tab="semanal" role="tab" aria-selected="false">
+    <span class="tab-icon" aria-hidden="true">🗓️</span>
+    <span class="tab-text">Semanal</span>
+  </button>
+  <button class="tab" data-tab="mensual" role="tab" aria-selected="false">
+    <span class="tab-icon" aria-hidden="true">📅</span>
+    <span class="tab-text">Mensual</span>
+  </button>
+  <button class="tab" data-tab="hogar" role="tab" aria-selected="false">
+    <span class="tab-icon" aria-hidden="true">🏠</span>
+    <span class="tab-text">Hogar</span>
+  </button>
+  <button class="tab" data-tab="exportar" role="tab" aria-selected="false">
+    <span class="tab-icon" aria-hidden="true">📤</span>
+    <span class="tab-text">Exportar</span>
+  </button>
+</nav>
+
+<!-- MODAL DE AYUDA -->
+<div class="modal-ayuda" id="modalAyuda" role="dialog" aria-modal="true" aria-labelledby="tituloAyuda" onclick="if(event.target===this)cerrarAyuda()">
+  <div class="modal-ayuda-panel">
+    <div class="modal-ayuda-head">
+      <h2 id="tituloAyuda">❓ Cómo usar Mi Refugio</h2>
+      <button type="button" class="modal-ayuda-cerrar" onclick="cerrarAyuda()" aria-label="Cerrar ayuda">✕ Cerrar</button>
+    </div>
+    <div class="modal-ayuda-body">
+
+      <h3>🌟 ¿Qué es Mi Refugio?</h3>
+      <p>Es tu cuaderno amable de autocuidado diario. No es una app de productividad ni un examen: es una herramienta para mirar cómo estás, anotar lo importante y sostener el día sin presión. Todo se guarda solo en tu móvil.</p>
+
+      <h3>☀️ Pestaña Diario</h3>
+      <p>Es la que más vas a usar. Refleja tu día de hoy:</p>
+      <ul>
+        <li><strong>Pilas de energía:</strong> 1 (agotado) → 10 (con chispa). Pulsa la pila que mejor te represente. Si marcas 4 o menos, aparece un aviso suave recordándote que hoy basta con poco.</li>
+        <li><strong>💧 Beber agua:</strong> pulsa cada vaso que te tomes. Se reinicia con el botón “Reiniciar marcas de hoy”.</li>
+        <li><strong>🍽️ Comidas:</strong> marca desayuno, almuerzo, comida, merienda y cena según lo hagas.</li>
+        <li><strong>Cómo me siento:</strong> elige el emoji que mejor refleje tu estado general.</li>
+        <li><strong>Foco del día:</strong> una sola cosa importante. No una lista: una cosa.</li>
+        <li><strong>Notas del día:</strong> sensaciones, logros pequeños, algo que necesitaste… sin filtro.</li>
+        <li><strong>Tareas y citas:</strong> puedes añadirlas con hora (quedan fijadas en el cuadrante) o sin hora (quedan en “Pendientes”).</li>
+        <li><strong>Cuadrante de horas:</strong> solo muestra las horas con algo programado para no ocupar espacio. Pulsa “Mostrar todas las horas” si quieres ver el día entero. Ahí puedes añadir a cualquier hora concreta con el cuadro “Añadir a una hora concreta”.</li>
+        <li><strong>Dificultades de hoy:</strong> ¿qué fue difícil? ¿qué ayudó? ¿qué harías distinto?</li>
+      </ul>
+
+      <h3>🗓️ Pestaña Semanal (L-V)</h3>
+      <p>Vista de lunes a viernes. Útil para ver la semana completa sin abrumarte con el fin de semana. Arriba puedes anotar <strong>prioridades de la semana</strong> y tareas generales sin día fijo. Debajo ves cada día como una columna, sincronizada con Diario y Mensual.</p>
+
+      <h3>📅 Pestaña Mensual</h3>
+      <p>Calendario real del mes. Pulsa cualquier día para ver o editar sus tareas, energía y notas. Ideal para citas médicas, objetivos amables del mes y para ver patrones (por ejemplo, días con más sobrecarga).</p>
+
+      <h3>🏠 Pestaña Hogar y Recuerda</h3>
+      <ul>
+        <li><strong>Recuerda hacer:</strong> tu chuleta personal (cascos, llaves, agua, comer algo antes de notar hambre…). Con el botón “→ Hoy” pasas cualquiera al plan de hoy.</li>
+        <li><strong>Tareas domésticas por área:</strong> Cocina, Baño, Habitación, Colada y Compras. Puedes marcar cada tarea como “Versión mínima” para los días justos. El botón “→ Hoy” la envía al Diario con su etiqueta de área.</li>
+      </ul>
+
+      <h3>📤 Pestaña Exportar</h3>
+      <ul>
+        <li><strong>Descargar JSON:</strong> copia completa de todos tus datos. Guárdala en Drive, correo o donde quieras.</li>
+        <li><strong>Importar JSON:</strong> restaura esa copia en otro móvil u ordenador. Reemplaza los datos actuales.</li>
+        <li><strong>Descargar CSV:</strong> hoja simple con un resumen diario, útil para llevar a tu terapeuta o profesional.</li>
+        <li><strong>Borrar todo:</strong> elimina los datos guardados en este navegador. Úsalo con calma.</li>
+      </ul>
+
+      <h3>🎨 Botones de la barra superior</h3>
+      <ul>
+        <li><strong>A- / A+:</strong> ajusta el tamaño de letra e interfaz (5 niveles). Se guarda en tu móvil.</li>
+        <li><strong>🎨 Paleta:</strong> cambia entre 4 combinaciones de colores suaves.</li>
+        <li><strong>🌙 Calma:</strong> reduce el contraste y la saturación para los días con sobrecarga visual.</li>
+        <li><strong>❓ Ayuda:</strong> abre esta ventana.</li>
+        <li><strong>📲 Instalar:</strong> aparece cuando el móvil permite instalar la app como PWA. Una vez instalada, se abre como una app normal.</li>
+      </ul>
+
+      <h3>💚 Consejos del día a día</h3>
+
+      <div class="tip">
+        <strong>1. Empieza por la energía, no por las tareas.</strong><br>
+        Pulsa primero cómo estás hoy. Si estás en 1–4, no hace falta “cumplir”. Elige un solo foco amable o la versión mínima de una tarea. Está bien.
+      </div>
+
+      <div class="tip">
+        <strong>2. Menos es más.</strong><br>
+        Dos o tres tareas al día ya es mucho. Si te ves con 8 cosas escritas, prueba a dejar solo las que de verdad muevan tu día.
+      </div>
+
+      <div class="tip">
+        <strong>3. Usa “→ Mañana” sin culpa.</strong><br>
+        El botón “→ Mañana” mueve la tarea al día siguiente sin perderla. Es una herramienta de flexibilidad, no un fracaso.
+      </div>
+
+      <div class="tip">
+        <strong>4. Anota aunque sea una línea.</strong><br>
+        En “Notas del día” o “Dificultades”, una frase basta. Con el tiempo verás patrones: qué días fueron más llevaderos y por qué.
+      </div>
+
+      <div class="tip">
+        <strong>5. Días de sobrecarga o poca batería.</strong><br>
+        Activa <kbd>🌙 Calma</kbd>, baja el tamaño con <kbd>A-</kbd> y usa solo la pestaña Diario. Marca el agua y las comidas que puedas. Con eso ya estás cuidándote.
+      </div>
+
+      <div class="tip">
+        <strong>6. Días con más energía.</strong><br>
+        Aprovecha para ordenar tus recordatorios en Hogar, adelantar una tarea doméstica y revisar la semana. No por obligación: porque hoy puedes.
+      </div>
+
+      <div class="tip">
+        <strong>7. Copia de seguridad una vez al mes.</strong><br>
+        Entra en Exportar → Descargar JSON. Guárdalo en algún sitio a mano (Drive, correo a ti mismo). Si cambias de móvil o borras datos del navegador, podrás recuperarlo.
+      </div>
+
+      <div class="tip">
+        <strong>8. Compártelo con tu terapeuta o profesional.</strong><br>
+        El CSV diario resume energía, agua, comidas, tareas y dificultades. Sirve como apoyo visual en sesión sin tener que explicarlo todo de memoria.
+      </div>
+
+      <div class="cajita">
+        <strong>Recuerda:</strong> esta app no sustituye atención médica ni psicológica. Es una herramienta personal de apoyo y registro. Si algo te preocupa, coméntalo con tu profesional de referencia.
+      </div>
+
+    </div>
+    <div class="modal-ayuda-foot">
+      <button type="button" onclick="cerrarAyuda()">Cerrar y volver</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const TOTAL_VASOS = 6;
 const NOMBRES_COMIDAS = ['Desayuno', 'Almuerzo', 'Comida', 'Merienda', 'Cena'];
 const ESCALAS = [90, 100, 115, 130, 150];
 let escalaIdx = 1;
+
+/* Estado del cuadrante desplegable */
+let cuadranteExpandido = false;
+try { cuadranteExpandido = localStorage.getItem('cuadranteExpandido') === '1'; } catch(e){}
 
 /* ---------- FECHAS ---------- */
 function fechaLocalHoy(){
@@ -693,21 +1020,17 @@ function lunesDe(fecha){
   return addDias(fecha, -day);
 }
 
-/* Helper escape HTML */
 function esc(s){
   return String(s ?? '').replace(/[&<>"']/g, (c)=>({
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
   }[c]));
 }
-
-/* Validación de hora HH:MM */
 function horaValida(h){
   return /^([01]\d|2[0-3]):[0-5]\d$/.test(h || '') ? h : '';
 }
-
-/* Rellena un <select> con horas 00:00–23:00 */
 function rellenarSelectHoras(selectEl){
   if(!selectEl) return;
+  const valorPrevio = selectEl.value || '';
   while(selectEl.options.length > 1) selectEl.remove(1);
   for(let h = 0; h <= 23; h++){
     const hh = String(h).padStart(2,'0');
@@ -715,6 +1038,9 @@ function rellenarSelectHoras(selectEl){
     opt.value = `${hh}:00`;
     opt.textContent = `${hh}:00`;
     selectEl.appendChild(opt);
+  }
+  if(valorPrevio && [...selectEl.options].some(o=>o.value===valorPrevio)){
+    selectEl.value = valorPrevio;
   }
 }
 
@@ -841,7 +1167,30 @@ document.querySelectorAll('.tab').forEach(t=>{
     t.setAttribute('aria-selected','true');
     document.getElementById(t.dataset.tab).classList.add('active');
     renderTodo();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+});
+
+/* ---------- AYUDA (MODAL) ---------- */
+function abrirAyuda(){
+  const modal = document.getElementById('modalAyuda');
+  if(!modal) return;
+  modal.classList.add('abierto');
+  document.body.classList.add('modal-abierto');
+  const body = modal.querySelector('.modal-ayuda-body');
+  if(body) body.scrollTop = 0;
+}
+function cerrarAyuda(){
+  const modal = document.getElementById('modalAyuda');
+  if(!modal) return;
+  modal.classList.remove('abierto');
+  document.body.classList.remove('modal-abierto');
+}
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'Escape'){
+    const modal = document.getElementById('modalAyuda');
+    if(modal && modal.classList.contains('abierto')) cerrarAyuda();
+  }
 });
 
 /* ---------- DIARIO ---------- */
@@ -971,18 +1320,56 @@ function renderDiario(){
   renderCuadranteHoras(d);
 }
 
+/* ---------- CUADRANTE DESPLEGABLE ---------- */
+function toggleCuadrante(){
+  cuadranteExpandido = !cuadranteExpandido;
+  try { localStorage.setItem('cuadranteExpandido', cuadranteExpandido ? '1' : '0'); } catch(e){}
+  renderCuadranteHoras(dia());
+}
+
 function renderCuadranteHoras(d){
   const cont = document.getElementById('cuadranteHoras');
+  const btnToggle = document.getElementById('btnToggleCuadrante');
   cont.innerHTML = '';
+
+  const horasConContenido = [];
+  const horasVacias = [];
 
   for(let h = 7; h <= 22; h++){
     const hh = String(h).padStart(2, '0');
-    const horaEtiqueta = `${hh}:00`;
     const indicesHora = [];
     d.tareas.forEach((t, idx)=>{
       if((t.hora || '').startsWith(hh + ':')) indicesHora.push(idx);
     });
+    if(indicesHora.length) horasConContenido.push({h, hh, indicesHora});
+    else horasVacias.push({h, hh, indicesHora});
+  }
 
+  if(btnToggle){
+    if(cuadranteExpandido){
+      btnToggle.textContent = '▴ Ocultar horas vacías';
+    } else {
+      const n = horasConContenido.length;
+      btnToggle.textContent = n
+        ? `▾ Mostrar todas las horas (${n} con algo)`
+        : `▾ Mostrar todas las horas`;
+    }
+  }
+
+  const franjasAMostrar = cuadranteExpandido
+    ? [...horasConContenido, ...horasVacias].sort((a,b)=>a.h-b.h)
+    : horasConContenido;
+
+  if(!franjasAMostrar.length){
+    const vac = document.createElement('div');
+    vac.className = 'cuadrante-vacio';
+    vac.textContent = 'Sin horas ocupadas hoy. Añade una tarea arriba o usa el cuadro de arriba para programarla en una hora.';
+    cont.appendChild(vac);
+    return;
+  }
+
+  franjasAMostrar.forEach(({h, hh, indicesHora})=>{
+    const horaEtiqueta = `${hh}:00`;
     const franja = document.createElement('div');
     franja.className = 'franja' + (indicesHora.length ? ' ocupada' : '');
 
@@ -1034,27 +1421,29 @@ function renderCuadranteHoras(d){
 
     franja.appendChild(itemsBox);
 
-    const addBox = document.createElement('div');
-    addBox.className = 'slot-add';
-    const inp = document.createElement('input');
-    inp.type = 'text';
-    inp.placeholder = `Añadir a las ${horaEtiqueta}...`;
-    inp.setAttribute('aria-label', `Añadir tarea a las ${horaEtiqueta}`);
-    inp.onkeydown = (e)=>{
-      if(e.key === 'Enter') addTareaEnHoraHoy(horaEtiqueta, inp);
-    };
-    const btn = document.createElement('button');
-    btn.textContent = '+';
-    btn.title = `Añadir a las ${horaEtiqueta}`;
-    btn.setAttribute('aria-label', `Añadir tarea a las ${horaEtiqueta}`);
-    btn.onclick = ()=>addTareaEnHoraHoy(horaEtiqueta, inp);
+    if(cuadranteExpandido){
+      const addBox = document.createElement('div');
+      addBox.className = 'slot-add';
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.placeholder = `Añadir a las ${horaEtiqueta}...`;
+      inp.setAttribute('aria-label', `Añadir tarea a las ${horaEtiqueta}`);
+      inp.onkeydown = (e)=>{
+        if(e.key === 'Enter') addTareaEnHoraHoy(horaEtiqueta, inp);
+      };
+      const btn = document.createElement('button');
+      btn.textContent = '+';
+      btn.title = `Añadir a las ${horaEtiqueta}`;
+      btn.setAttribute('aria-label', `Añadir tarea a las ${horaEtiqueta}`);
+      btn.onclick = ()=>addTareaEnHoraHoy(horaEtiqueta, inp);
 
-    addBox.appendChild(inp);
-    addBox.appendChild(btn);
-    franja.appendChild(addBox);
+      addBox.appendChild(inp);
+      addBox.appendChild(btn);
+      franja.appendChild(addBox);
+    }
 
     cont.appendChild(franja);
-  }
+  });
 }
 
 function addTareaEnHoraHoy(hora, inputEl){
@@ -1062,6 +1451,22 @@ function addTareaEnHoraHoy(hora, inputEl){
   if(!v) return;
   dia().tareas.push({ texto: v, hecha: false, tipo: 'tarea', hora });
   inputEl.value = '';
+  guardar(); renderTodo(); flash();
+}
+
+function addTareaRapidaHora(){
+  const inp = document.getElementById('rapidaTexto');
+  const sel = document.getElementById('rapidaHora');
+  const v = inp.value.trim();
+  const hora = horaValida(sel.value);
+  if(!v || !hora){
+    if(!v) inp.focus();
+    else if(!hora) sel.focus();
+    return;
+  }
+  dia().tareas.push({ texto: v, hecha: false, tipo: 'tarea', hora });
+  inp.value = '';
+  sel.value = '';
   guardar(); renderTodo(); flash();
 }
 
@@ -1694,6 +2099,7 @@ try {
 } catch(err){}
 aplicarEscala();
 rellenarSelectHoras(document.getElementById('horaHoy'));
+rellenarSelectHoras(document.getElementById('rapidaHora'));
 aplicarPaleta();
 aplicarCalma();
 renderTodo();
@@ -1716,7 +2122,7 @@ renderTodo();
   });
 
   btnInstalar.addEventListener('click', async () => {
-    if (!eventoInstalar) return;
+    if(!eventoInstalar) return;
     eventoInstalar.prompt();
     await eventoInstalar.userChoice;
     eventoInstalar = null;
