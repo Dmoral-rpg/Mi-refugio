@@ -40,7 +40,6 @@
   body.calma{ filter:saturate(0.72) brightness(0.97); }
   body.modal-abierto{ overflow: hidden; }
 
-  /* ---------- HEADER ---------- */
   header{
     display:flex; align-items:center; gap:16px; padding:18px 22px;
     background:linear-gradient(90deg,var(--accent),var(--accent3));
@@ -67,7 +66,6 @@
   button:hover{filter:brightness(.97)}
   button.activo{outline:2px solid var(--txt); outline-offset:2px; font-weight:600}
 
-  /* ---------- BARRA DE PESTAÑAS INFERIOR FIJA (6 columnas) ---------- */
   .tabs{
     position: fixed;
     left: 0; right: 0; bottom: 0;
@@ -100,11 +98,7 @@
   }
   .tab .tab-icon{ font-size: 1.2rem; line-height: 1; }
   .tab .tab-text{ font-size: .64rem; text-align: center; }
-  .tab.active{
-    background: var(--accent);
-    color: #fff;
-    font-weight: 700;
-  }
+  .tab.active{ background: var(--accent); color: #fff; font-weight: 700; }
   .tab.active .tab-text{ color: #fff; }
   .tab:active{ transform: scale(0.96); }
 
@@ -125,7 +119,6 @@
   .row{display:flex; gap:12px; flex-wrap:wrap}
   .row > div{flex:1; min-width:150px}
 
-  /* ---------- ENERGÍA (PILAS) ---------- */
   .energy{ display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; align-items:center; }
   .energy button{
     width:26px; height:42px; padding:0; border-radius:7px;
@@ -158,7 +151,6 @@
   .aviso-baja{margin-top:10px; padding:10px 12px; border-radius:12px; background:#FAF6EE;
     border:1px solid #E8DEC8; font-size:.83rem; color:#574D3C; display:none}
 
-  /* ---------- AUTOCUIDADO ---------- */
   .autocuidado-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px}
   .tracker-box{background:#FDFCFA; border:1px solid var(--line); border-radius:12px; padding:12px}
   .tracker-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:.85rem; font-weight:600; gap:8px}
@@ -206,7 +198,6 @@
   .filtro-btn{padding:5px 11px; font-size:.78rem; border-radius:999px; background:#F2EFEA; color:var(--soft); box-shadow:none}
   .filtro-btn.activo{background:var(--accent); color:#fff; outline:none}
 
-  /* ---------- CUADRANTE DE HORAS (desplegable) ---------- */
   .cuadrante-bloque{ margin-top:12px; }
   .cuadrante-barra{
     display:flex; justify-content:space-between; align-items:center; gap:8px;
@@ -251,7 +242,6 @@
   .slot-add input{width:150px; padding:4px 7px; font-size:.76rem; border-radius:8px}
   .slot-add button{padding:4px 8px; font-size:.76rem; border-radius:8px; background:var(--accent); color:#fff; box-shadow:none}
 
-  /* ---------- CALENDARIO MENSUAL ---------- */
   .cal{display:grid; grid-template-columns:repeat(7,1fr); gap:5px; margin-top:10px}
   .cal .cab{text-align:center; font-weight:600; font-size:.78rem; color:var(--soft); padding:4px 0}
   .cal .celda{background:#FDFCFA; border:1px solid var(--line); border-radius:10px;
@@ -269,7 +259,6 @@
   .cal .tarea-mini.hecha{opacity:.55; text-decoration:line-through}
   .cal .mas{font-size:.68rem; color:var(--soft)}
 
-  /* ---------- SEMANA L-V ---------- */
   .semana-lv{display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-top:12px}
   .dia-col{background:#FDFCFA; border:1px solid var(--line); border-radius:12px; padding:10px}
   .dia-col.hoy{border:2px solid var(--accent); background:#F4FAF6}
@@ -288,7 +277,6 @@
 
   .panel-dia{margin-top:14px; padding:14px; border-radius:12px; background:#FAF8F5; border:1px solid var(--line)}
 
-  /* ---------- MODAL DE AYUDA ---------- */
   .modal-ayuda{
     position: fixed; inset: 0; z-index: 2000;
     display: none;
@@ -391,9 +379,6 @@
     min-height: 42px;
   }
 
-  /* ============================================================
-     ESCALAS DE TAMAÑO (A- / A+)
-     ============================================================ */
   html[data-escala="1"]{ font-size: 90%; }
   html[data-escala="2"]{ font-size: 100%; }
   html[data-escala="3"]{ font-size: 115%; }
@@ -418,9 +403,6 @@
   html[data-escala="4"] .font-controls,
   html[data-escala="5"] .font-controls{ flex: 1 1 auto; justify-content: center; }
 
-  /* ============================================================
-     RESPONSIVE
-     ============================================================ */
   @media (min-width: 900px){
     main { max-width: 1120px; margin-left: auto; margin-right: auto; }
     .tabs{
@@ -445,7 +427,6 @@
   }
 
   @media (max-width: 600px){
-    /* Header compacto: logo y título en una fila pequeña, controles en fila reducida */
     header{
       padding: 8px 12px;
       padding-top: max(8px, env(safe-area-inset-top));
@@ -507,7 +488,6 @@
       box-shadow: none;
     }
 
-    /* Barra inferior 6 columnas */
     .tabs{
       grid-template-columns: repeat(6, 1fr);
       gap: 2px;
@@ -635,7 +615,6 @@
 
 <main>
 
-  <!-- ===== DIARIO ===== -->
   <section id="diario" class="active">
     <div class="card">
       <h2>Hoy <span class="pill" id="fechaHoy"></span> <span class="saved" id="savedMsg"></span></h2>
@@ -706,9 +685,10 @@
         <button onclick="addTareaHoy()">+ Añadir</button>
       </div>
 
+      <!-- Botón para exportar TODO lo que tiene hora de hoy (tareas y citas) -->
       <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn-mini cal-btn" onclick="exportarCalendarioHoy()" title="Enviar todas las citas con hora de hoy al calendario del móvil">
-          📅 Pasar citas de hoy al calendario
+        <button type="button" class="btn-mini cal-btn" onclick="exportarCalendarioHoy()" title="Enviar todo lo que tiene hora de hoy (tareas y citas) al calendario del móvil">
+          📅 Pasar tareas y citas de hoy al calendario
         </button>
       </div>
 
@@ -716,7 +696,6 @@
       <p class="muted" style="margin-top:0">Las tareas con hora fuera de 07:00–22:00 también se muestran aquí.</p>
       <div id="listaTareas"></div>
 
-      <!-- CUADRANTE DE HORAS DESPLEGABLE -->
       <div class="cuadrante-bloque">
         <h3 class="sub">Cuadrante de horas (07:00 – 22:00)</h3>
         <p class="muted" style="margin-top:0">Solo se muestran las horas con algo programado. Pulsa para ver todas.</p>
@@ -745,7 +724,6 @@
     </div>
   </section>
 
-  <!-- ===== SEMANAL L-V ===== -->
   <section id="semanal">
     <div class="card">
       <h2>Semana (lunes a viernes)</h2>
@@ -776,7 +754,6 @@
     </div>
   </section>
 
-  <!-- ===== MENSUAL ===== -->
   <section id="mensual">
     <div class="card">
       <h2>Calendario mensual</h2>
@@ -808,7 +785,6 @@
     </div>
   </section>
 
-  <!-- ===== HOGAR Y RECUERDA ===== -->
   <section id="hogar">
     <div class="card">
       <h2>💡 Recuerda hacer (chuleta de referencia)</h2>
@@ -846,7 +822,6 @@
     </div>
   </section>
 
-  <!-- ===== EXPORTAR ===== -->
   <section id="exportar">
     <div class="card">
       <h2>Copias de seguridad y exportar</h2>
@@ -859,10 +834,10 @@
       </div>
 
       <h3 class="sub">📅 Calendario del móvil</h3>
-      <p class="muted">Exporta tus citas y tareas con hora como archivo <code>.ics</code> para abrirlo con Google Calendar, Apple Calendar, Samsung Calendar, Outlook… Cada evento incluye una alarma 10 minutos antes.</p>
+      <p class="muted">Exporta tus <strong>tareas y citas con hora</strong> como archivo <code>.ics</code> para abrirlo con Google Calendar, Apple Calendar, Samsung Calendar, Outlook… Cada evento incluye una alarma 10 minutos antes.</p>
       <div class="exportrow" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
-        <button onclick="exportarCalendarioMes()" style="background:#E3EEF7;color:#2A4E6B;font-weight:600">📅 Exportar citas de este mes (.ics)</button>
-        <button onclick="exportarCalendarioTodo()" style="background:#E3EEF7;color:#2A4E6B;font-weight:600">📅 Exportar todas las citas (.ics)</button>
+        <button onclick="exportarCalendarioMes()" style="background:#E3EEF7;color:#2A4E6B;font-weight:600">📅 Exportar tareas y citas del mes (.ics)</button>
+        <button onclick="exportarCalendarioTodo()" style="background:#E3EEF7;color:#2A4E6B;font-weight:600">📅 Exportar todas las tareas y citas (.ics)</button>
       </div>
 
       <input type="file" id="inputImportJSON" accept=".json,application/json" style="display:none" onchange="importarJSON(event)">
@@ -870,7 +845,6 @@
     </div>
   </section>
 
-  <!-- ===== AYUDA (pestaña) ===== -->
   <section id="ayuda">
     <div class="card">
       <h2>❓ Cómo usar Mi Refugio</h2>
@@ -888,12 +862,12 @@
           <li><strong>Cuadrante de horas:</strong> solo muestra las horas con algo. Pulsa el botón para ver todas las franjas (07:00–22:00).</li>
         </ul>
 
-        <h3>📅 Pasar citas al calendario del móvil</h3>
-        <p>Cada cita o tarea con hora se puede enviar al calendario del móvil para que te avise el propio calendario (aunque la app esté cerrada).</p>
+        <h3>📅 Pasar tareas y citas al calendario del móvil</h3>
+        <p>Todo lo que tenga hora (seas tarea o cita) se puede enviar al calendario del móvil para que te avise el propio calendario, aunque la app esté cerrada.</p>
         <ul>
-          <li>En cada cita con hora verás un botón <strong>📅</strong>.</li>
-          <li>También tienes <strong>“Pasar citas de hoy al calendario”</strong> para todas las de hoy de golpe.</li>
-          <li>En la pestaña Exportar puedes bajar <strong>todas las citas del mes</strong> o <strong>todas las citas</strong> como archivo .ics.</li>
+          <li>En cada tarea o cita con hora verás un botón <strong>📅</strong>.</li>
+          <li>También tienes <strong>“Pasar tareas y citas de hoy al calendario”</strong> para todas las de hoy de golpe.</li>
+          <li>En la pestaña Exportar puedes bajar <strong>todo lo del mes</strong> o <strong>todo lo guardado</strong> como archivo .ics.</li>
           <li>El archivo incluye una alarma <strong>10 minutos antes</strong> configurada en el propio calendario.</li>
         </ul>
 
@@ -914,7 +888,7 @@
           <li><strong>Descargar JSON:</strong> copia completa de todos tus datos.</li>
           <li><strong>Importar JSON:</strong> restaura esa copia en otro dispositivo.</li>
           <li><strong>Descargar CSV:</strong> resumen diario para llevar a tu terapeuta.</li>
-          <li><strong>Exportar citas (.ics):</strong> para el calendario del móvil.</li>
+          <li><strong>Exportar tareas y citas (.ics):</strong> para el calendario del móvil.</li>
           <li><strong>Borrar todo:</strong> elimina los datos de este navegador.</li>
         </ul>
 
@@ -934,7 +908,6 @@
   </section>
 </main>
 
-<!-- BARRA DE PESTAÑAS INFERIOR FIJA (6 columnas con Ayuda) -->
 <nav class="tabs" role="tablist" aria-label="Secciones">
   <button class="tab active" data-tab="diario" role="tab" aria-selected="true">
     <span class="tab-icon" aria-hidden="true">☀️</span>
@@ -971,7 +944,6 @@ let escalaIdx = 1;
 let cuadranteExpandido = false;
 try { cuadranteExpandido = localStorage.getItem('cuadranteExpandido') === '1'; } catch(e){}
 
-/* ---------- FECHAS ---------- */
 function fechaLocalHoy(){
   const now = new Date();
   const y = now.getFullYear();
@@ -994,7 +966,6 @@ function lunesDe(fecha){
   const day=(dt.getDay()+6)%7;
   return addDias(fecha, -day);
 }
-
 function esc(s){
   return String(s ?? '').replace(/[&<>"']/g, (c)=>({
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
@@ -1019,7 +990,6 @@ function rellenarSelectHoras(selectEl){
   }
 }
 
-/* ---------- ESCALA DE TEXTO ---------- */
 function aplicarEscala(){
   const nivel = Math.max(1, Math.min(5, escalaIdx));
   escalaIdx = nivel;
@@ -1039,7 +1009,6 @@ function cambiarEscala(delta){
   flash();
 }
 
-/* ---------- ESTADO ---------- */
 let DB = {};
 try {
   DB = JSON.parse(localStorage.getItem('miRefugio') || '{}') || {};
@@ -1085,14 +1054,9 @@ function diaDe(f){
   if(!DB.dias) DB.dias={};
   if(!DB.dias[f]){
     DB.dias[f]={
-      energia:5,
-      agua:0,
+      energia:5, agua:0,
       comidas:Array(NOMBRES_COMIDAS.length).fill(false),
-      estado:'😐 Neutro',
-      foco:'',
-      notas:'',
-      dificultades:'',
-      tareas:[]
+      estado:'😐 Neutro', foco:'', notas:'', dificultades:'', tareas:[]
     };
   }
   DB.dias[f].energia = Math.max(1, Math.min(10, Number(DB.dias[f].energia) || 5));
@@ -1119,7 +1083,6 @@ function semanaDe(lunes){
   DB.semanas[lunes].tareas = (DB.semanas[lunes].tareas || []).map(normalizarItem);
   return DB.semanas[lunes];
 }
-
 function mesDe(mes){
   if(!DB.meses) DB.meses={};
   if(!DB.meses[mes]) DB.meses[mes]={objetivo:'',notas:'',tareas:[]};
@@ -1130,7 +1093,6 @@ function mesDe(mes){
 let diaSeleccionadoMes = hoy();
 let areaFiltro = 'Todas';
 
-/* ---------- PESTAÑAS ---------- */
 document.querySelectorAll('.tab').forEach(t=>{
   t.onclick=()=>{
     document.querySelectorAll('.tab').forEach(x=>{
@@ -1187,9 +1149,8 @@ function buildVEvent(fecha, tarea, uidSuffix){
   const dtStamp = new Date().toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z';
   const uid = `mirefugio-${fecha}-${hh}${mm}-${uidSuffix || Math.random().toString(36).slice(2,8)}@mirefugio`;
 
-  const titulo = tarea.tipo === 'cita'
-    ? `⏰ ${tarea.texto}`
-    : `📝 ${tarea.texto}`;
+  const esCita = tarea.tipo === 'cita';
+  const titulo = esCita ? `⏰ ${tarea.texto}` : `📝 ${tarea.texto}`;
 
   const lines = [
     'BEGIN:VEVENT',
@@ -1198,7 +1159,7 @@ function buildVEvent(fecha, tarea, uidSuffix){
     `DTSTART:${dtStart}`,
     `DTEND:${dtEnd}`,
     `SUMMARY:${icsEscape(titulo)}`,
-    `DESCRIPTION:${icsEscape('Añadido desde Mi Refugio · ' + (tarea.tipo === 'cita' ? 'Cita' : 'Tarea'))}`,
+    `DESCRIPTION:${icsEscape('Añadido desde Mi Refugio · ' + (esCita ? 'Cita' : 'Tarea'))}`,
     'BEGIN:VALARM',
     'TRIGGER:-PT10M',
     'ACTION:DISPLAY',
@@ -1223,29 +1184,30 @@ function buildICS(items){
   return [...header, ...eventos, ...footer].join('\r\n') + '\r\n';
 }
 
-function recogerCitasDeFecha(fecha){
+/* Recoge tareas y citas con hora (no hechas) de una fecha */
+function recogerConHoraDeFecha(fecha){
   const reg = DB.dias && DB.dias[fecha];
   if(!reg || !Array.isArray(reg.tareas)) return [];
   return reg.tareas
     .map(t => normalizarItem(t))
-    .filter(t => t.tipo === 'cita' && t.hora && !t.hecha)
+    .filter(t => t.hora && !t.hecha)
     .map(t => ({ fecha, tarea: t }));
 }
-function recogerCitasDeMes(mes){
+function recogerConHoraDeMes(mes){
   const items = [];
   const prefijo = mes + '-';
   const dias = DB.dias || {};
   Object.keys(dias).sort().forEach(f => {
     if(!f.startsWith(prefijo)) return;
-    recogerCitasDeFecha(f).forEach(it => items.push(it));
+    recogerConHoraDeFecha(f).forEach(it => items.push(it));
   });
   return items;
 }
-function recogerTodasLasCitas(){
+function recogerTodoConHora(){
   const items = [];
   const dias = DB.dias || {};
   Object.keys(dias).sort().forEach(f => {
-    recogerCitasDeFecha(f).forEach(it => items.push(it));
+    recogerConHoraDeFecha(f).forEach(it => items.push(it));
   });
   return items;
 }
@@ -1262,7 +1224,7 @@ function descargarICS(nombre, contenido){
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
-function exportarCitaAlCalendario(fecha, idx){
+function exportarItemAlCalendario(fecha, idx){
   const reg = DB.dias && DB.dias[fecha];
   if(!reg || !Array.isArray(reg.tareas)) return;
   const raw = reg.tareas[idx];
@@ -1271,28 +1233,28 @@ function exportarCitaAlCalendario(fecha, idx){
   if(!t.hora) return;
   const items = [{ fecha, tarea: t }];
   const ics = buildICS(items);
-  const safe = (t.texto || 'cita').replace(/[^a-zA-Z0-9]+/g,'_').slice(0,30);
+  const safe = (t.texto || 'item').replace(/[^a-zA-Z0-9]+/g,'_').slice(0,30);
   descargarICS(`mi_refugio_${fecha}_${safe}.ics`, ics);
   flash();
 }
 
 function exportarCalendarioHoy(){
-  const items = recogerCitasDeFecha(hoy());
-  if(!items.length){ alert('No hay citas con hora pendientes hoy.'); return; }
-  descargarICS(`mi_refugio_citas_${hoy()}.ics`, buildICS(items));
+  const items = recogerConHoraDeFecha(hoy());
+  if(!items.length){ alert('No hay tareas ni citas con hora pendientes hoy.'); return; }
+  descargarICS(`mi_refugio_hoy_${hoy()}.ics`, buildICS(items));
   flash();
 }
 function exportarCalendarioMes(){
   const mes = document.getElementById('mesInput').value || hoy().slice(0,7);
-  const items = recogerCitasDeMes(mes);
-  if(!items.length){ alert('No hay citas con hora en ' + mes + '.'); return; }
-  descargarICS(`mi_refugio_citas_${mes}.ics`, buildICS(items));
+  const items = recogerConHoraDeMes(mes);
+  if(!items.length){ alert('No hay tareas ni citas con hora en ' + mes + '.'); return; }
+  descargarICS(`mi_refugio_${mes}.ics`, buildICS(items));
   flash();
 }
 function exportarCalendarioTodo(){
-  const items = recogerTodasLasCitas();
-  if(!items.length){ alert('No hay citas con hora guardadas.'); return; }
-  descargarICS(`mi_refugio_todas_citas_${hoy()}.ics`, buildICS(items));
+  const items = recogerTodoConHora();
+  if(!items.length){ alert('No hay tareas ni citas con hora guardadas.'); return; }
+  descargarICS(`mi_refugio_todo_${hoy()}.ics`, buildICS(items));
   flash();
 }
 
@@ -1492,14 +1454,14 @@ function renderCuadranteHoras(d){
       item.appendChild(cb);
       item.appendChild(txt);
 
-      if(t.tipo === 'cita' && !t.hecha){
+      if(!t.hecha){
         const btnCal = document.createElement('button');
         btnCal.type = 'button';
         btnCal.className = 'btn-mini cal-btn';
         btnCal.textContent = '📅';
-        btnCal.title = 'Pasar esta cita al calendario del móvil';
+        btnCal.title = 'Pasar al calendario del móvil';
         btnCal.setAttribute('aria-label', `Pasar al calendario: ${t.texto}`);
-        btnCal.onclick = ()=> exportarCitaAlCalendario(hoy(), idx);
+        btnCal.onclick = ()=> exportarItemAlCalendario(hoy(), idx);
         item.appendChild(btnCal);
       }
 
@@ -1508,7 +1470,7 @@ function renderCuadranteHoras(d){
         btnMan.type = 'button';
         btnMan.className = 'btn-mini manana-btn';
         btnMan.textContent = '→ Mañana';
-        btnMan.title = 'Mover esta tarea o cita a mañana';
+        btnMan.title = 'Mover a mañana';
         btnMan.onclick = ()=>moverTareaAManana(idx);
         item.appendChild(btnMan);
       }
@@ -1602,14 +1564,14 @@ function renderListaIndices(cont, lista, indices, {vacioTexto, onToggle, onDelet
     }
     div.appendChild(span);
 
-    if(fecha && t.tipo === 'cita' && t.hora && !t.hecha){
+    if(fecha && t.hora && !t.hecha){
       const btnCal = document.createElement('button');
       btnCal.type = 'button';
       btnCal.className = 'btn-mini cal-btn';
       btnCal.textContent = '📅';
-      btnCal.title = 'Pasar esta cita al calendario del móvil';
+      btnCal.title = 'Pasar al calendario del móvil';
       btnCal.setAttribute('aria-label', `Pasar al calendario: ${t.texto}`);
-      btnCal.onclick = ()=> exportarCitaAlCalendario(fecha, idx);
+      btnCal.onclick = ()=> exportarItemAlCalendario(fecha, idx);
       div.appendChild(btnCal);
     }
 
@@ -1618,7 +1580,7 @@ function renderListaIndices(cont, lista, indices, {vacioTexto, onToggle, onDelet
       btnMan.type = 'button';
       btnMan.className = 'btn-mini manana-btn';
       btnMan.textContent = '→ Mañana';
-      btnMan.title = 'Mover esta tarea o cita a mañana';
+      btnMan.title = 'Mover a mañana';
       btnMan.onclick = ()=>onMoveTomorrow(idx);
       div.appendChild(btnMan);
     }
@@ -1659,7 +1621,7 @@ function addTareaHoy(){
   });
 });
 
-/* ---------- SEMANAL L-V ---------- */
+/* ---------- SEMANAL ---------- */
 document.getElementById('semanaFecha').value=hoy();
 function renderSemana(){
   const ref=document.getElementById('semanaFecha').value || hoy();
@@ -1704,7 +1666,7 @@ function renderSemana(){
         txt.textContent=(t.hora?`${t.hora} `:'')+t.texto;
         item.appendChild(cb);
         item.appendChild(txt);
-        if(t.tipo==='cita' && t.hora && !t.hecha){
+        if(t.hora && !t.hecha){
           const btnCal = document.createElement('button');
           btnCal.type='button';
           btnCal.className='btn-mini cal-btn';
@@ -1712,7 +1674,7 @@ function renderSemana(){
           btnCal.title='Pasar al calendario';
           btnCal.style.padding='2px 6px';
           btnCal.style.fontSize='.7rem';
-          btnCal.onclick=()=>exportarCitaAlCalendario(f, idx);
+          btnCal.onclick=()=>exportarItemAlCalendario(f, idx);
           item.appendChild(btnCal);
         }
         col.appendChild(item);
@@ -1802,9 +1764,7 @@ function renderMes(){
     const reg=DB.dias&&DB.dias[f];
     const tareas=(reg&&reg.tareas||[]).map(normalizarItem);
     const celda=document.createElement('div');
-    celda.className='celda'
-      +(f===hoy()?' hoy':'')
-      +(f===diaSeleccionadoMes?' seleccionada':'');
+    celda.className='celda'+(f===hoy()?' hoy':'')+(f===diaSeleccionadoMes?' seleccionada':'');
 
     let tareasHTML='';
     if(tareas.length){
@@ -1881,7 +1841,7 @@ document.getElementById('mesInput').addEventListener('change',renderMes);
   guardar(); flash();
 }));
 
-/* ---------- HOGAR Y RECUERDA ---------- */
+/* ---------- HOGAR ---------- */
 function renderHogar(){
   asegurarHogar();
 
@@ -1979,9 +1939,7 @@ function renderHogar(){
     btnHoy.onclick = ()=>{
       dia().tareas.push({
         texto: `[${item.area}] ${item.texto}`,
-        hecha: false,
-        tipo: 'tarea',
-        hora: ''
+        hecha: false, tipo: 'tarea', hora: ''
       });
       guardar(); renderTodo(); flash();
     };
@@ -2020,7 +1978,6 @@ function addDomestica(){
   guardar(); renderHogar(); flash();
 }
 
-/* ---------- RENDER GLOBAL ---------- */
 function renderTodo(){
   asegurarHogar();
   renderDiario();
@@ -2029,7 +1986,7 @@ function renderTodo(){
   renderHogar();
 }
 
-/* ---------- EXPORTAR E IMPORTAR ---------- */
+/* ---------- EXPORTAR / IMPORTAR ---------- */
 function descargar(nombre, contenido, tipo){
   const blob=new Blob([contenido],{type:tipo});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=nombre; a.click();
@@ -2195,7 +2152,6 @@ function cambiarPaleta(){
   flash();
 }
 
-/* ---------- FLASH ---------- */
 function flash(){
   const m=document.getElementById('savedMsg');
   if(!m) return;
@@ -2204,7 +2160,6 @@ function flash(){
   flash._t=setTimeout(()=>m.textContent='',1200);
 }
 
-/* ---------- INICIO ---------- */
 try {
   const e = parseInt(localStorage.getItem('escala') || '2', 10);
   if(!Number.isNaN(e) && e >= 1 && e <= 5) escalaIdx = e;
@@ -2216,7 +2171,7 @@ aplicarPaleta();
 aplicarCalma();
 renderTodo();
 
-/* ---------- PWA: registro SW + botón instalar ---------- */
+/* ---------- PWA ---------- */
 (function initPWA() {
   let eventoInstalar = null;
   const tools = document.querySelector('header .tools');
